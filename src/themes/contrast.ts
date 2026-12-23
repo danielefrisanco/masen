@@ -86,6 +86,34 @@ export const contrast = compose({
   --anno-ink: #FFFFFF;
   --pressure-low: #000000;
   --pressure-high: #7A7A7A;
+  /* Black and white like the rest of the theme: the shape says the weather. The
+     storm is the one mid-grey, so its cloud and its bolt are not one blot. */
+  --weather-white: #FFFFFF;
+  --weather-sun: #000000;
+  --weather-cloud: #FFFFFF;
+  --weather-edge: #000000;
+  --weather-storm: #BDBDBD;
+  --weather-storm-edge: #000000;
+  --weather-rain: #000000;
+  --weather-wind: #000000;
+  --badge-sun: #000000;
+  --badge-sun-ink: #FFFFFF;
+  --badge-partly-cloudy: #000000;
+  --badge-partly-cloudy-ink: #FFFFFF;
+  --badge-cloud: #000000;
+  --badge-cloud-ink: #FFFFFF;
+  --badge-rain: #000000;
+  --badge-rain-ink: #FFFFFF;
+  --badge-snow: #000000;
+  --badge-snow-ink: #FFFFFF;
+  --badge-storm: #BDBDBD;
+  --badge-storm-ink: #000000;
+  --badge-wind: #000000;
+  --badge-wind-ink: #FFFFFF;
+  --badge-fog: #000000;
+  --badge-fog-ink: #FFFFFF;
+  --badge-frost: #000000;
+  --badge-frost-ink: #FFFFFF;
   --pin-size: 7;
   --furniture-ink: #000000;`,
   dark: `
@@ -120,6 +148,31 @@ export const contrast = compose({
    */
   --sea-ink: #FFFFFF;
   --water: #FFFFFF;
+  --weather-sun: #FFFFFF;
+  --weather-cloud: #000000;
+  --weather-edge: #FFFFFF;
+  --weather-storm: #5A5A5A;
+  --weather-storm-edge: #FFFFFF;
+  --weather-rain: #FFFFFF;
+  --weather-wind: #FFFFFF;
+  --badge-sun: #FFFFFF;
+  --badge-sun-ink: #000000;
+  --badge-partly-cloudy: #FFFFFF;
+  --badge-partly-cloudy-ink: #000000;
+  --badge-cloud: #FFFFFF;
+  --badge-cloud-ink: #000000;
+  --badge-rain: #FFFFFF;
+  --badge-rain-ink: #000000;
+  --badge-snow: #FFFFFF;
+  --badge-snow-ink: #000000;
+  --badge-storm: #5A5A5A;
+  --badge-storm-ink: #FFFFFF;
+  --badge-wind: #FFFFFF;
+  --badge-wind-ink: #000000;
+  --badge-fog: #FFFFFF;
+  --badge-fog-ink: #000000;
+  --badge-frost: #FFFFFF;
+  --badge-frost-ink: #000000;
   /* Inherited #000000 from the light block, which is this theme's dark land —
      a route drawn in the colour of the ground it crosses. Light enough to read
      on black, and short of the white the water uses, so a road is not a river. */

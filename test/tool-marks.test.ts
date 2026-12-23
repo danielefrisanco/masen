@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ICON_NAMES,
+  WEATHER_ICON_STYLES,
   masen,
   PALETTE_NAMES,
   PROJECTION_NAMES,
@@ -42,6 +43,7 @@ const VOCABULARY: Vocabulary = {
   palettes: PALETTE_NAMES,
   typefaces: TYPEFACE_NAMES,
   icons: ICON_NAMES,
+  weatherIcons: WEATHER_ICON_STYLES,
 };
 
 const round = (search: string): Config => decode(search, VOCABULARY);

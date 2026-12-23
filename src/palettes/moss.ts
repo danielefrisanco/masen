@@ -1,3 +1,5 @@
+import { WEATHER_COLOURS } from "../themes/weather-colours.js";
+
 /**
  * Warm greens on a stone ground, the colouring of a walking map. The sea is a
  * grey-green rather than a blue, which is what keeps the land's greens from
@@ -46,6 +48,6 @@ export const moss = `
   --anno-ink: #EDEBDD;
   --pressure-low: #9C4A26;
   --pressure-high: #2F5F80;
-  --furniture-ink: #6E735E;
+  --furniture-ink: #6E735E;${WEATHER_COLOURS}
 }
 `.trim();

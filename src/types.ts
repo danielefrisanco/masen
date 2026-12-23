@@ -1,3 +1,4 @@
+import type { WeatherIconStyle } from "./weather-icons.js";
 import type { Distortion } from "./distortion.js";
 import type { Omissions } from "./omissions.js";
 import type { LayerName } from "./taxonomy.js";
@@ -740,6 +741,15 @@ export interface MapOptions {
    * looking at it, and the stylesheet decides what to do about that.
    */
   readonly pins?: readonly Pin[];
+  /**
+   * How pins whose `kind` is a weather icon are drawn — `"sun"`, `"rain"`,
+   * `"storm"` and the rest. `"colour"` by default. `"solid"`, `"soft"`,
+   * `"outline"` and `"bold"` draw them in one ink, and `"white"` is the solid
+   * set in white, which needs a dark map. Those six stand on the map with no
+   * disc under them; `"badge"` is the one that has a disc, coloured by the
+   * weather. Nothing else on the map changes.
+   */
+  readonly weatherIcons?: WeatherIconStyle;
   /**
    * Captions tied to a coordinate by a leader line.
    *

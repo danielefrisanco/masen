@@ -201,6 +201,11 @@ export const RESERVED_CLASSES: readonly string[] = Object.freeze([
   // The glyph inside a mark. `data-icon` names which one, so a theme can style
   // a single kind without knowing the path data.
   "mp-icon",
+  // A weather icon is drawn in parts, filled or stroked, each carrying
+  // `data-paint` for the thing it depicts. The mark carries it too when the
+  // disc is coloured by the weather.
+  "mp-icon-part",
+  "mp-icon-line",
   // An arrow is a group holding one curve; the head is a marker in the defs
   // block, and its fill comes from a class because a marker resolves colour
   // where it sits rather than where it is used.

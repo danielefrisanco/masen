@@ -118,6 +118,17 @@ function select(
   return element;
 }
 
+/** What each style looks like, since its name alone does not say. */
+const WEATHER_ICON_LABELS: Readonly<Record<string, string>> = {
+  solid: "Solid, square-cut",
+  white: "Solid white",
+  soft: "Soft solid",
+  outline: "Outline",
+  bold: "One bold shape",
+  colour: "Colour, no disc",
+  badge: "A colour per weather",
+};
+
 const named = (names: readonly string[]): { value: string; label: string }[] =>
   names.map((name) => ({ value: name, label: name }));
 
@@ -178,6 +189,7 @@ export interface Vocabularies {
   readonly typefaces: readonly string[];
   /** Maki icon names, which double as a pin's `kind`. */
   readonly icons: readonly string[];
+  readonly weatherIcons: readonly string[];
   /**
    * Every country the current detail can draw. Empty until the first render
    * has loaded the data — the form is built before that, and a picker with
@@ -525,6 +537,18 @@ export function buildForm(
           config.typeface,
           (value) => onChange({ typeface: value }),
         ),
+      ),
+      field(
+        "Weather icons",
+        select(
+          vocabulary.weatherIcons.map((value) => ({
+            value,
+            label: WEATHER_ICON_LABELS[value] ?? value,
+          })),
+          config.weatherIcons,
+          (value) => onChange({ weatherIcons: value }),
+        ),
+        "For pins with a weather icon, such as sun, rain or storm",
       ),
       field(
         "Border width",

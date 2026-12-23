@@ -1,0 +1,7 @@
+<!--
+  partly-cloudy — drawn for masen, dedicated to the public domain (CC0 1.0).
+
+  The sun behind a cloud, cut back along the cloud's own curve so a gap keeps
+  the two shapes apart when they are drawn in one ink.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 15"><path d="M3.2,14.2 A2.7,2.7 0 0 1 3,8.8 A3.5,3.5 0 0 1 9.6,8.6 A2.8,2.8 0 0 1 9.7,14.2 Z M7.24,5.46 A2.6,2.6 0 1 1 10.21,7.57 A4.5,4.5 0 0 0 7.24,5.46 Z M6.3,5.65 L4.8,5.65 L4.8,4.35 L6.3,4.35 Z M6.87,2.98 L5.8,1.92 L6.72,1 L7.78,2.07 Z M9.15,1.5 L9.15,0 L10.45,0 L10.45,1.5 Z M11.82,2.07 L12.88,1 L13.8,1.92 L12.73,2.98 Z M13.3,4.35 L14.8,4.35 L14.8,5.65 L13.3,5.65 Z M12.73,7.02 L13.8,8.08 L12.88,9 L11.82,7.93 Z"/></svg>

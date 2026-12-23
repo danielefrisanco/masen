@@ -1,3 +1,5 @@
+import { WEATHER_COLOURS } from "../themes/weather-colours.js";
+
 /**
  * Editorial colour, in the manner of a geopolitical review.
  *
@@ -59,6 +61,6 @@ export const patina = `
   --anno-ink: #F2E7CE;
   --pressure-low: #B03A2A;
   --pressure-high: #1E3F8A;
-  --furniture-ink: #D9C7A0;
+  --furniture-ink: #D9C7A0;${WEATHER_COLOURS}
 }
 `.trim();

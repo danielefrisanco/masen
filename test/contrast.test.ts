@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { masen, PALETTE_NAMES, THEME_NAMES } from "../src/index.js";
+import { WEATHER_ICON_NAMES, masen, PALETTE_NAMES, THEME_NAMES } from "../src/index.js";
 
 /**
  * A floor under how close two colours a map puts side by side may be.
@@ -250,6 +250,46 @@ describe("every preset tints a pressure system visibly", () => {
         over(rgb(tokens["--pressure-high"]) as Rgb, land, DEEPEST),
       );
       expect(apart, `${theme}/${palette} ${scheme}: a low and a high are ${apart.toFixed(1)} apart`).toBeGreaterThanOrEqual(FLOOR);
+    }
+  });
+});
+
+/**
+ * A weather icon in the `colour` style has no disc under it, so each colour
+ * meets the land or the sea directly. The cloud's body is not in the list: it
+ * is white on what may be white land, and its edge is what draws it.
+ */
+describe("every preset shows a weather icon on the map itself", () => {
+  it.each(presets)("%s with palette %s", async (theme, palette) => {
+    const map = await masen({
+      region: ["CH"],
+      detail: "110m",
+      size: [10, 10],
+      theme,
+      ...(palette === null ? {} : { palette }),
+    });
+    const both = schemes(map.css);
+    for (const scheme of ["light", "dark"] as const) {
+      const tokens = both[scheme];
+      const apart = (a: string, b: string): number => {
+        const [one, two] = [rgb(tokens[a]), rgb(tokens[b])];
+        expect(one, `${a} is not a colour`).not.toBeNull();
+        expect(two, `${b} is not a colour`).not.toBeNull();
+        return difference(one as Rgb, two as Rgb);
+      };
+      const PAIRS: ReadonlyArray<readonly [string, string]> = [
+        ...["sun", "edge", "storm-edge", "rain", "wind"].flatMap((role) => [
+          [`--weather-${role}`, "--land"] as const,
+          [`--weather-${role}`, "--sea"] as const,
+        ]),
+        // The lightning on its cloud, and the glyph on each badge.
+        ["--weather-sun", "--weather-storm"],
+        ...WEATHER_ICON_NAMES.map((kind) => [`--badge-${kind}-ink`, `--badge-${kind}`] as const),
+      ];
+      for (const [a, b] of PAIRS) {
+        const gap = apart(a, b);
+        expect(gap, `${theme}/${palette} ${scheme}: ${a} on ${b} is ${gap.toFixed(1)}`).toBeGreaterThanOrEqual(FLOOR);
+      }
     }
   });
 });

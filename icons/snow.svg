@@ -1,0 +1,7 @@
+<!--
+  snow — drawn for masen, dedicated to the public domain (CC0 1.0).
+
+  The cloud over three dots. Small six-armed flakes were drawn too and turned
+  to specks at pin size; `frost` is where the flake is large enough to read.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 15"><path d="M3.7,8.6 A2.9,2.9 0 0 1 3.5,2.9 A4,4 0 0 1 11,2.7 A2.96,2.96 0 0 1 11.1,8.6 Z M2.35,11.2 A1.25,1.25 0 1 1 4.85,11.2 A1.25,1.25 0 1 1 2.35,11.2 Z M6.25,13.3 A1.25,1.25 0 1 1 8.75,13.3 A1.25,1.25 0 1 1 6.25,13.3 Z M10.15,11.2 A1.25,1.25 0 1 1 12.65,11.2 A1.25,1.25 0 1 1 10.15,11.2 Z"/></svg>

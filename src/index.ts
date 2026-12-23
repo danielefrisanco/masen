@@ -1,5 +1,6 @@
 import { geoBounds, geoContains, geoPath } from "d3-geo";
 import { assignBins, DEFAULT_BINS } from "./bins.js";
+import { WEATHER_ICON_STYLES, isWeatherIconStyle } from "./weather-icons.js";
 import { arrowLayer, calloutLayer, pinLayer, routeLayer } from "./annotations.js";
 import { markBoxes, weatherLayer } from "./weather.js";
 import { compassLayer, creditBox, creditLayer, scaleLayer } from "./furniture.js";
@@ -101,6 +102,12 @@ export { PATTERN_NAMES } from "./patterns.js";
 export { ANCHORS, isAnchor } from "./furniture.js";
 export type { Distortion } from "./distortion.js";
 export { ICONS, ICON_NAMES, ICON_GRID, isIconName } from "./icons.js";
+export {
+  WEATHER_ICON_NAMES,
+  WEATHER_ICON_STYLES,
+  isWeatherIconStyle,
+  type WeatherIconStyle,
+} from "./weather-icons.js";
 export { MARKER_NAMES } from "./markers.js";
 export {
   PALETTE_NAMES,
@@ -1259,10 +1266,16 @@ export async function masen(options: MapOptions): Promise<MapResult> {
   // Built even when the layer is switched off, so a coordinate that cannot be
   // one is still rejected rather than quietly ignored: turning a layer off
   // controls what is drawn, never whether the options were valid.
+  const weatherIcons = options.weatherIcons;
+  if (weatherIcons !== undefined && !isWeatherIconStyle(weatherIcons)) {
+    throw new Error(
+      `masen: weatherIcons "${String(weatherIcons)}" is not one of ${WEATHER_ICON_STYLES.join(", ")}`,
+    );
+  }
   const marks =
     pins.length === 0
       ? { nodes: [], labels: [] }
-      : pinLayer(pins, projectPoint, invertPoint, [width, height], sizes.pin);
+      : pinLayer(pins, projectPoint, invertPoint, [width, height], sizes.pin, weatherIcons);
   // Captions last, so a box is never drawn under a mark it sits beside.
   const captions =
     callouts.length === 0

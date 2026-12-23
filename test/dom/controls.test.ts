@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ICON_NAMES,
+  WEATHER_ICON_STYLES,
   PALETTE_NAMES,
   PROJECTION_NAMES,
   REGION_PRESET_NAMES,
@@ -34,6 +35,7 @@ const VOCABULARY: Vocabularies = {
   palettes: PALETTE_NAMES,
   typefaces: TYPEFACE_NAMES,
   icons: ICON_NAMES,
+  weatherIcons: WEATHER_ICON_STYLES,
   countries: [
     { code: "FR", name: "France" },
     { code: "DE", name: "Germany" },

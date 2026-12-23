@@ -104,6 +104,36 @@ export const TOKENS: readonly TokenSpec[] = Object.freeze([
   // barely there. Each preset picks the two against its own sea and land.
   { name: "--pressure-low", status: "live", controls: "A low's L and the tint around it" },
   { name: "--pressure-high", status: "live", controls: "A high's H and the tint around it" },
+  // The weather icons' own colours. `--weather-*` are the parts of an icon in the
+  // `colour` style, named for what they are a picture of; `--badge-*` are the
+  // disc for each kind of weather and the ink on it. The other four styles are
+  // drawn in --ink, straight on the map.
+  { name: "--weather-white", status: "live", controls: "Every weather icon in the `white` style" },
+  { name: "--weather-sun", status: "live", controls: "A weather icon's sun, and its lightning" },
+  { name: "--weather-cloud", status: "live", controls: "A weather icon's cloud" },
+  { name: "--weather-edge", status: "live", controls: "The outline of that cloud, and fog" },
+  { name: "--weather-storm", status: "live", controls: "A storm's cloud" },
+  { name: "--weather-storm-edge", status: "live", controls: "The outline of a storm's cloud" },
+  { name: "--weather-rain", status: "live", controls: "Raindrops, snow and frost" },
+  { name: "--weather-wind", status: "live", controls: "Wind" },
+  { name: "--badge-sun", status: "live", controls: "The disc under sun" },
+  { name: "--badge-sun-ink", status: "live", controls: "The glyph on that disc" },
+  { name: "--badge-partly-cloudy", status: "live", controls: "The disc under partly-cloudy" },
+  { name: "--badge-partly-cloudy-ink", status: "live", controls: "The glyph on that disc" },
+  { name: "--badge-cloud", status: "live", controls: "The disc under cloud" },
+  { name: "--badge-cloud-ink", status: "live", controls: "The glyph on that disc" },
+  { name: "--badge-rain", status: "live", controls: "The disc under rain" },
+  { name: "--badge-rain-ink", status: "live", controls: "The glyph on that disc" },
+  { name: "--badge-snow", status: "live", controls: "The disc under snow" },
+  { name: "--badge-snow-ink", status: "live", controls: "The glyph on that disc" },
+  { name: "--badge-storm", status: "live", controls: "The disc under storm" },
+  { name: "--badge-storm-ink", status: "live", controls: "The glyph on that disc" },
+  { name: "--badge-wind", status: "live", controls: "The disc under wind" },
+  { name: "--badge-wind-ink", status: "live", controls: "The glyph on that disc" },
+  { name: "--badge-fog", status: "live", controls: "The disc under fog" },
+  { name: "--badge-fog-ink", status: "live", controls: "The glyph on that disc" },
+  { name: "--badge-frost", status: "live", controls: "The disc under frost" },
+  { name: "--badge-frost-ink", status: "live", controls: "The glyph on that disc" },
   { name: "--furniture-ink", status: "live", controls: "Credit lines, watermarks and legends, on the canvas" },
 ]);
 

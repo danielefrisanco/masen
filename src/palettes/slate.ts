@@ -1,3 +1,5 @@
+import { WEATHER_COLOURS } from "../themes/weather-colours.js";
+
 /**
  * Cool neutral grey, one cold blue accent — a palette for a report rather than
  * a story. Its political fills are six greys of stepped lightness with barely
@@ -46,6 +48,6 @@ export const slate = `
   --anno-ink: #FFFFFF;
   --pressure-low: #A5452F;
   --pressure-high: #1F5599;
-  --furniture-ink: #6F7B89;
+  --furniture-ink: #6F7B89;${WEATHER_COLOURS}
 }
 `.trim();

@@ -1,4 +1,5 @@
 import { compose } from "./structure.js";
+import { WEATHER_COLOURS } from "./weather-colours.js";
 
 /**
  * White linework on drafting blue, set in a monospaced face, with dashed
@@ -68,7 +69,7 @@ export const blueprint = compose({
   --pressure-low: #EF8A3C;
   --pressure-high: #E8F2FF;
   --pin-size: 7;
-  --furniture-ink: #8FB4D4;`,
+  --furniture-ink: #8FB4D4;${WEATHER_COLOURS}`,
   dark: `
   --bg: #081F35;
   --sea: #081F35;

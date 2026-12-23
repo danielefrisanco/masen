@@ -1,4 +1,5 @@
 import { compose } from "./structure.js";
+import { WEATHER_COLOURS } from "./weather-colours.js";
 
 /**
  * The default. Flat fills, hairline edges, no ocean — designed to be dropped
@@ -65,7 +66,7 @@ export const minimal = compose({
   --pressure-low: #B8412B;
   --pressure-high: #2F6FA8;
   --pin-size: 7;
-  --furniture-ink: #80807A;`,
+  --furniture-ink: #80807A;${WEATHER_COLOURS}`,
   dark: `
   --land: #2E3134;
   --sea: #16242C;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ICON_NAMES,
+  WEATHER_ICON_STYLES,
   masen,
   PALETTE_NAMES,
   PROJECTION_NAMES,
@@ -33,6 +34,7 @@ const VOCABULARY: Vocabulary = {
   palettes: PALETTE_NAMES,
   typefaces: TYPEFACE_NAMES,
   icons: ICON_NAMES,
+  weatherIcons: WEATHER_ICON_STYLES,
 };
 
 const CHOSEN: Config = {
@@ -59,6 +61,7 @@ const CHOSEN: Config = {
   labelSize: 17,
   pinIcon: "airport",
   pinSize: 11,
+  weatherIcons: "badge",
   scaleBar: true,
   credit: "Made by someone",
   highlight: ["GR"],
@@ -75,6 +78,18 @@ const CHOSEN: Config = {
 };
 
 const round = (search: string): Config => decode(search, VOCABULARY);
+
+describe("the weather icon style", () => {
+  it("reaches the library only when it was changed", () => {
+    expect(toOptions(DEFAULTS).weatherIcons).toBeUndefined();
+    expect(toOptions({ ...DEFAULTS, weatherIcons: "outline" }).weatherIcons).toBe("outline");
+  });
+
+  it("falls back to the default for a style that does not exist", () => {
+    expect(round("weatherIcons=bold").weatherIcons).toBe("bold");
+    expect(round("weatherIcons=neon").weatherIcons).toBe("colour");
+  });
+});
 
 describe("pressure centres in the URL", () => {
   it("drop a value the library would refuse rather than failing the map", () => {
