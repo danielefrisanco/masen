@@ -1,4 +1,5 @@
 import { ICON_GRID, ICONS } from "./icons.js";
+import { weatherIcon, type IconPart, type WeatherIconStyle } from "./weather-icons.js";
 import { textWidth } from "./labels.js";
 import { el, text, type SvgNode } from "./svg.js";
 import type { Arrow, Callout, Pin, Point, Position, Route, Size } from "./types.js";
@@ -55,6 +56,17 @@ const PIN_ICON_RADIUS = 13;
  * the column — and a unit of margin costs nothing a fifteen would not.
  */
 const ICON_SIZE = 16;
+
+/**
+ * How wide a weather icon is drawn when it has no disc, in user units.
+ *
+ * Twice the glyph on a disc, because it has to hold the map on its own and its
+ * parts are told apart by colour, which small areas lose first.
+ */
+const BARE_ICON_SIZE = 32;
+
+/** What a map draws its weather in when it does not say. */
+const DEFAULT_WEATHER_ICONS: WeatherIconStyle = "colour";
 
 /**
  * How far a coordinate may move through a round trip before the pixel it was
@@ -225,12 +237,30 @@ export interface PinLayer {
   readonly labels: readonly string[];
 }
 
+/**
+ * One part of a weather icon. The width and the round ends are written on the
+ * element because they are the drawing; the colour is the stylesheet's.
+ */
+function partNode({ d, paint, line }: IconPart): SvgNode {
+  if (line === undefined) return el("path", { class: "mp-icon-part", "data-paint": paint, d });
+  return el("path", {
+    class: "mp-icon-line",
+    "data-paint": paint,
+    fill: "none",
+    "stroke-width": line,
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    d,
+  });
+}
+
 export function pinLayer(
   pins: readonly Pin[],
   project: (position: Position) => Point | null,
   invert: (point: Point) => Position | null,
   [width, height]: Size,
   size: number = PIN_RADIUS,
+  weatherIcons: WeatherIconStyle = DEFAULT_WEATHER_ICONS,
 ): PinLayer {
   // One number sets all three, so a bigger pin is a bigger pin rather than a
   // bigger circle with the same glyph rattling around inside it. The ratios are
@@ -258,7 +288,10 @@ export function pinLayer(
     // for a theme to style, so a category of the caller's own invention still
     // works.
     const glyph = pin.kind === undefined ? undefined : ICONS[pin.kind];
-    const radius = glyph === undefined ? plainRadius : iconRadius;
+    const weather = pin.kind === undefined ? null : weatherIcon(pin.kind, weatherIcons);
+    const bare = weather !== null && weather.disc === null;
+    const glyphSize = bare ? BARE_ICON_SIZE * scaleUp : iconSize;
+    const radius = glyph === undefined ? plainRadius : bare ? glyphSize / 2 : iconRadius;
 
     // A per-feature title is a hover tooltip, not an accessibility tree — the
     // root carries `role="img"`, so it is read once. Same bargain the country
@@ -267,21 +300,25 @@ export function pinLayer(
       children.push(el("title", {}, [text(pin.label)]));
     }
 
-    children.push(
-      el("circle", {
-        class: "mp-pin-mark",
-        cx: round(x),
-        cy: round(y),
-        r: radius,
-      }),
-    );
+    if (!bare) {
+      children.push(
+        el("circle", {
+          class: "mp-pin-mark",
+          "data-paint": weather?.disc ?? undefined,
+          cx: round(x),
+          cy: round(y),
+          r: radius,
+        }),
+      );
+    }
 
     if (glyph !== undefined) {
       // Centred on the coordinate and scaled off Maki's own grid, so the icon
       // set can change size in one constant. Filled from `--anno-ink`, which is
       // exactly what that token was authored to mean: ink drawn *on* an
-      // annotation, legible against `--anno`.
-      const scale = iconSize / ICON_GRID;
+      // annotation, legible against `--anno`. A weather icon colours its own
+      // parts instead, having no `--anno` under it.
+      const scale = glyphSize / ICON_GRID;
       children.push(
         el(
           "g",
@@ -289,10 +326,10 @@ export function pinLayer(
             class: "mp-icon",
             "data-icon": pin.kind,
             transform:
-              `translate(${round(x - iconSize / 2)},${round(y - iconSize / 2)}) ` +
+              `translate(${round(x - glyphSize / 2)},${round(y - glyphSize / 2)}) ` +
               `scale(${Math.round(scale * 1000) / 1000})`,
           },
-          [el("path", { d: glyph })],
+          weather === null ? [el("path", { d: glyph })] : weather.parts.map(partNode),
         ),
       );
     }

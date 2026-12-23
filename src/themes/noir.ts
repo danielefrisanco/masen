@@ -1,4 +1,5 @@
 import { compose } from "./structure.js";
+import { WEATHER_COLOURS } from "./weather-colours.js";
 
 /**
  * Dark ground, fine linework, one warm accent.
@@ -73,7 +74,7 @@ export const noir = compose({
   --pressure-low: #E5762B;
   --pressure-high: #4D9BE0;
   --pin-size: 7;
-  --furniture-ink: #7A848F;`,
+  --furniture-ink: #7A848F;${WEATHER_COLOURS}`,
   dark: `
   --bg: #050709;
   --sea: #050709;

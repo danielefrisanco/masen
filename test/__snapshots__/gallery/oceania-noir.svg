@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="1100" height="800" preserveAspectRatio="xMidYMid meet" class="mp mp-t-1ahalbs" role="img" aria-label="Oceania">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="1100" height="800" preserveAspectRatio="xMidYMid meet" class="mp mp-t-0q8yjb8" role="img" aria-label="Oceania">
   <title>Oceania</title>
   <style>
-    .mp.mp-t-1ahalbs {
+    .mp.mp-t-0q8yjb8 {
       --bg: #0B0E11;
       --sea: #0B0E11;
       --land: #232B33;
@@ -56,93 +56,119 @@
       --pressure-high: #4D9BE0;
       --pin-size: 7;
       --furniture-ink: #7A848F;
+      --weather-white: #FFFFFF;
+      --weather-sun: #F2A31B;
+      --weather-cloud: #FFFFFF;
+      --weather-edge: #7C8A94;
+      --weather-storm: #8E9AA3;
+      --weather-storm-edge: #5F6B74;
+      --weather-rain: #2F7FC1;
+      --weather-wind: #4F6470;
+      --badge-sun: #F2B02E;
+      --badge-sun-ink: #3A2A05;
+      --badge-partly-cloudy: #F6D586;
+      --badge-partly-cloudy-ink: #3A2F12;
+      --badge-cloud: #8996A0;
+      --badge-cloud-ink: #FFFFFF;
+      --badge-rain: #2F74B5;
+      --badge-rain-ink: #FFFFFF;
+      --badge-snow: #DCEBF5;
+      --badge-snow-ink: #27506E;
+      --badge-storm: #4B4470;
+      --badge-storm-ink: #FFD85C;
+      --badge-wind: #3E8E8A;
+      --badge-wind-ink: #FFFFFF;
+      --badge-fog: #B9C0C4;
+      --badge-fog-ink: #2F3A40;
+      --badge-frost: #8CC6E8;
+      --badge-frost-ink: #143C56;
     }
-    .mp.mp-t-1ahalbs .mp-bg {
+    .mp.mp-t-0q8yjb8 .mp-bg {
       fill: var(--bg);
     }
-    .mp.mp-t-1ahalbs .mp-sea {
+    .mp.mp-t-0q8yjb8 .mp-sea {
       fill: var(--sea);
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-grid {
+    .mp.mp-t-0q8yjb8 .mp-grid {
       fill: none;
       stroke: var(--graticule);
       stroke-width: var(--graticule-width);
     }
-    .mp.mp-t-1ahalbs .mp-grid[data-kind="equator"], .mp.mp-t-1ahalbs .mp-grid[data-kind="tropic"] {
+    .mp.mp-t-0q8yjb8 .mp-grid[data-kind="equator"], .mp.mp-t-0q8yjb8 .mp-grid[data-kind="tropic"] {
       stroke: var(--equator);
     }
-    .mp.mp-t-1ahalbs .mp-neighbour {
+    .mp.mp-t-0q8yjb8 .mp-neighbour {
       fill: var(--neighbour);
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-country {
+    .mp.mp-t-0q8yjb8 .mp-country {
       fill: var(--land);
       stroke: var(--land-edge);
       stroke-width: var(--land-edge-width);
       stroke-linejoin: round;
     }
-    .mp.mp-t-1ahalbs .mp-country[data-bin="1"] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-bin="1"] {
       fill: var(--bin-1);
     }
-    .mp.mp-t-1ahalbs .mp-country[data-bin="2"] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-bin="2"] {
       fill: var(--bin-2);
     }
-    .mp.mp-t-1ahalbs .mp-country[data-bin="3"] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-bin="3"] {
       fill: var(--bin-3);
     }
-    .mp.mp-t-1ahalbs .mp-country[data-bin="4"] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-bin="4"] {
       fill: var(--bin-4);
     }
-    .mp.mp-t-1ahalbs .mp-country[data-bin="5"] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-bin="5"] {
       fill: var(--bin-5);
     }
-    .mp.mp-t-1ahalbs .mp-country[data-fill="1"] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-fill="1"] {
       fill: var(--fill-1);
     }
-    .mp.mp-t-1ahalbs .mp-country[data-fill="2"] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-fill="2"] {
       fill: var(--fill-2);
     }
-    .mp.mp-t-1ahalbs .mp-country[data-fill="3"] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-fill="3"] {
       fill: var(--fill-3);
     }
-    .mp.mp-t-1ahalbs .mp-country[data-fill="4"] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-fill="4"] {
       fill: var(--fill-4);
     }
-    .mp.mp-t-1ahalbs .mp-country[data-fill="5"] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-fill="5"] {
       fill: var(--fill-5);
     }
-    .mp.mp-t-1ahalbs .mp-country[data-fill="6"] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-fill="6"] {
       fill: var(--fill-6);
     }
-    .mp.mp-t-1ahalbs .mp-country.is-highlighted {
+    .mp.mp-t-0q8yjb8 .mp-country.is-highlighted {
       fill: var(--accent);
       stroke: var(--accent-edge);
     }
-    .mp.mp-t-1ahalbs .mp-cover {
+    .mp.mp-t-0q8yjb8 .mp-cover {
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-cover[data-kind="desert"] {
+    .mp.mp-t-0q8yjb8 .mp-cover[data-kind="desert"] {
       fill: var(--desert);
     }
-    .mp.mp-t-1ahalbs .mp-cover[data-kind="mountain"] {
+    .mp.mp-t-0q8yjb8 .mp-cover[data-kind="mountain"] {
       fill: var(--mountain);
     }
-    .mp.mp-t-1ahalbs .mp-cover[data-kind="glacier"] {
+    .mp.mp-t-0q8yjb8 .mp-cover[data-kind="glacier"] {
       fill: var(--glacier);
     }
-    .mp.mp-t-1ahalbs .mp-water[data-kind="lake"] {
+    .mp.mp-t-0q8yjb8 .mp-water[data-kind="lake"] {
       fill: var(--water);
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-water[data-kind="river"] {
+    .mp.mp-t-0q8yjb8 .mp-water[data-kind="river"] {
       fill: none;
       stroke: var(--water);
       stroke-width: var(--water-width);
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    .mp.mp-t-1ahalbs .mp-border {
+    .mp.mp-t-0q8yjb8 .mp-border {
       fill: none;
       stroke: var(--border);
       stroke-width: var(--border-width);
@@ -150,84 +176,84 @@
       stroke-linejoin: round;
       stroke-linecap: round;
     }
-    .mp.mp-t-1ahalbs .mp-road {
+    .mp.mp-t-0q8yjb8 .mp-road {
       fill: none;
       stroke: var(--road);
     }
-    .mp.mp-t-1ahalbs .mp-place {
+    .mp.mp-t-0q8yjb8 .mp-place {
       fill: var(--place);
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism-top {
       fill: var(--land);
       stroke: var(--land-edge);
       stroke-width: var(--land-edge-width);
     }
-    .mp.mp-t-1ahalbs .mp-prism-side {
+    .mp.mp-t-0q8yjb8 .mp-prism-side {
       fill: var(--prism-side);
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-prism-edge {
+    .mp.mp-t-0q8yjb8 .mp-prism-edge {
       fill: none;
       stroke: var(--border);
       stroke-width: var(--border-width);
       stroke-dasharray: var(--border-dash);
     }
-    .mp.mp-t-1ahalbs .mp-prism[data-bin="1"] .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism[data-bin="1"] .mp-prism-top {
       fill: var(--bin-1);
     }
-    .mp.mp-t-1ahalbs .mp-prism[data-bin="2"] .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism[data-bin="2"] .mp-prism-top {
       fill: var(--bin-2);
     }
-    .mp.mp-t-1ahalbs .mp-prism[data-bin="3"] .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism[data-bin="3"] .mp-prism-top {
       fill: var(--bin-3);
     }
-    .mp.mp-t-1ahalbs .mp-prism[data-bin="4"] .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism[data-bin="4"] .mp-prism-top {
       fill: var(--bin-4);
     }
-    .mp.mp-t-1ahalbs .mp-prism[data-bin="5"] .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism[data-bin="5"] .mp-prism-top {
       fill: var(--bin-5);
     }
-    .mp.mp-t-1ahalbs .mp-prism[data-fill="1"] .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism[data-fill="1"] .mp-prism-top {
       fill: var(--fill-1);
     }
-    .mp.mp-t-1ahalbs .mp-prism[data-fill="2"] .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism[data-fill="2"] .mp-prism-top {
       fill: var(--fill-2);
     }
-    .mp.mp-t-1ahalbs .mp-prism[data-fill="3"] .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism[data-fill="3"] .mp-prism-top {
       fill: var(--fill-3);
     }
-    .mp.mp-t-1ahalbs .mp-prism[data-fill="4"] .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism[data-fill="4"] .mp-prism-top {
       fill: var(--fill-4);
     }
-    .mp.mp-t-1ahalbs .mp-prism[data-fill="5"] .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism[data-fill="5"] .mp-prism-top {
       fill: var(--fill-5);
     }
-    .mp.mp-t-1ahalbs .mp-prism[data-fill="6"] .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism[data-fill="6"] .mp-prism-top {
       fill: var(--fill-6);
     }
-    .mp.mp-t-1ahalbs .mp-prism.is-highlighted .mp-prism-top {
+    .mp.mp-t-0q8yjb8 .mp-prism.is-highlighted .mp-prism-top {
       fill: var(--accent);
     }
-    .mp.mp-t-1ahalbs .mp-prism.is-highlighted .mp-prism-side {
+    .mp.mp-t-0q8yjb8 .mp-prism.is-highlighted .mp-prism-side {
       fill: var(--accent-side);
     }
-    .mp.mp-t-1ahalbs .mp-country[data-unseen] {
+    .mp.mp-t-0q8yjb8 .mp-country[data-unseen] {
       stroke: var(--border);
       stroke-width: 3;
       stroke-linejoin: round;
       paint-order: stroke;
     }
-    .mp.mp-t-1ahalbs .mp-hatch {
-      fill: url(#mp-stripe-1au8sih);
+    .mp.mp-t-0q8yjb8 .mp-hatch {
+      fill: url(#mp-stripe-0gz2vie);
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-hatch-line {
+    .mp.mp-t-0q8yjb8 .mp-hatch-line {
       fill: none;
       stroke: var(--stripe);
       stroke-width: var(--stripe-width);
     }
-    .mp.mp-t-1ahalbs .mp-label {
+    .mp.mp-t-0q8yjb8 .mp-label {
       fill: var(--ink);
       font-family: var(--font);
       font-size: var(--label-size);
@@ -238,88 +264,88 @@
       stroke-linejoin: round;
       paint-order: stroke;
     }
-    .mp.mp-t-1ahalbs .mp-label[data-kind="place"] {
+    .mp.mp-t-0q8yjb8 .mp-label[data-kind="place"] {
       fill: var(--ink-muted);
       font-size: var(--place-label-size);
     }
-    .mp.mp-t-1ahalbs .mp-label[data-kind="grid"] {
+    .mp.mp-t-0q8yjb8 .mp-label[data-kind="grid"] {
       fill: var(--ink-muted);
       font-size: var(--place-label-size);
       letter-spacing: 0.04em;
     }
-    .mp.mp-t-1ahalbs .mp-label[data-kind="sea"] {
+    .mp.mp-t-0q8yjb8 .mp-label[data-kind="sea"] {
       fill: var(--sea-ink);
       font-size: var(--place-label-size);
       font-style: italic;
       letter-spacing: 0.08em;
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-route-line {
+    .mp.mp-t-0q8yjb8 .mp-route-line {
       fill: none;
       stroke: var(--anno);
       stroke-width: 2.4;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    .mp.mp-t-1ahalbs .mp-route-stop {
+    .mp.mp-t-0q8yjb8 .mp-route-stop {
       fill: var(--label-halo);
       stroke: var(--anno);
       stroke-width: 2.2;
     }
-    .mp.mp-t-1ahalbs .mp-route-stop[data-kind="minor"] {
+    .mp.mp-t-0q8yjb8 .mp-route-stop[data-kind="minor"] {
       stroke-width: 1.6;
     }
-    .mp.mp-t-1ahalbs .mp-pressure-band {
+    .mp.mp-t-0q8yjb8 .mp-pressure-band {
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-pressure-band[data-kind="low"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-band[data-kind="low"] {
       fill: var(--pressure-low);
     }
-    .mp.mp-t-1ahalbs .mp-pressure-band[data-kind="high"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-band[data-kind="high"] {
       fill: var(--pressure-high);
     }
-    .mp.mp-t-1ahalbs .mp-pressure-band[data-depth="1"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-band[data-depth="1"] {
       fill-opacity: 0.14;
     }
-    .mp.mp-t-1ahalbs .mp-pressure-band[data-depth="2"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-band[data-depth="2"] {
       fill-opacity: 0.20;
     }
-    .mp.mp-t-1ahalbs .mp-pressure-band[data-depth="3"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-band[data-depth="3"] {
       fill-opacity: 0.26;
     }
-    .mp.mp-t-1ahalbs .mp-pressure-band[data-depth="4"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-band[data-depth="4"] {
       fill-opacity: 0.32;
     }
-    .mp.mp-t-1ahalbs .mp-pressure-band[data-depth="5"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-band[data-depth="5"] {
       fill-opacity: 0.38;
     }
-    .mp.mp-t-1ahalbs .mp-pressure-band[data-depth="6"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-band[data-depth="6"] {
       fill-opacity: 0.44;
     }
-    .mp.mp-t-1ahalbs .mp-pressure-band[data-depth="7"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-band[data-depth="7"] {
       fill-opacity: 0.50;
     }
-    .mp.mp-t-1ahalbs .mp-pressure-band[data-depth="8"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-band[data-depth="8"] {
       fill-opacity: 0.56;
     }
-    .mp.mp-t-1ahalbs .mp-isobar {
+    .mp.mp-t-0q8yjb8 .mp-isobar {
       fill: none;
       stroke: var(--ink-muted);
       stroke-width: 1.1;
       stroke-linejoin: round;
     }
-    .mp.mp-t-1ahalbs .mp-wind {
+    .mp.mp-t-0q8yjb8 .mp-wind {
       fill: none;
       stroke: var(--ink);
       stroke-width: 1.1;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    .mp.mp-t-1ahalbs .mp-label[data-kind="isobar"] {
+    .mp.mp-t-0q8yjb8 .mp-label[data-kind="isobar"] {
       fill: var(--ink-muted);
       font-size: var(--place-label-size);
     }
-    .mp.mp-t-1ahalbs .mp-pressure-mark {
+    .mp.mp-t-0q8yjb8 .mp-pressure-mark {
       font-family: var(--font);
       font-size: 30;
       font-weight: 700;
@@ -328,81 +354,244 @@
       stroke-linejoin: round;
       paint-order: stroke;
     }
-    .mp.mp-t-1ahalbs .mp-pressure-mark[data-kind="low"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-mark[data-kind="low"] {
       fill: var(--pressure-low);
     }
-    .mp.mp-t-1ahalbs .mp-pressure-mark[data-kind="high"] {
+    .mp.mp-t-0q8yjb8 .mp-pressure-mark[data-kind="high"] {
       fill: var(--pressure-high);
     }
-    .mp.mp-t-1ahalbs .mp-label[data-kind="pressure"] {
+    .mp.mp-t-0q8yjb8 .mp-label[data-kind="pressure"] {
       font-size: var(--place-label-size);
       font-weight: 700;
     }
-    .mp.mp-t-1ahalbs .mp-label.is-highlighted {
+    .mp.mp-t-0q8yjb8 .mp-label.is-highlighted {
       font-weight: 700;
     }
-    .mp.mp-t-1ahalbs .mp-label[data-fit="0"] {
+    .mp.mp-t-0q8yjb8 .mp-label[data-fit="0"] {
       display: none;
     }
-    .mp.mp-t-1ahalbs .mp-pin-mark {
+    .mp.mp-t-0q8yjb8 .mp-pin-mark {
       fill: var(--anno);
       stroke: var(--label-halo);
       stroke-width: var(--label-halo-width);
     }
-    .mp.mp-t-1ahalbs .mp-icon {
+    .mp.mp-t-0q8yjb8 .mp-icon {
       fill: var(--anno-ink);
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-label[data-kind="pin"] {
+    .mp.mp-t-0q8yjb8 .mp-icon-part {
+      fill: var(--ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line {
+      fill: none;
+      stroke: var(--ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="weather-white"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="weather-white"] {
+      fill: var(--weather-white);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="weather-white"] {
+      stroke: var(--weather-white);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="weather-sun"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="weather-sun"] {
+      fill: var(--weather-sun);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="weather-sun"] {
+      stroke: var(--weather-sun);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="weather-cloud"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="weather-cloud"] {
+      fill: var(--weather-cloud);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="weather-cloud"] {
+      stroke: var(--weather-cloud);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="weather-edge"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="weather-edge"] {
+      fill: var(--weather-edge);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="weather-edge"] {
+      stroke: var(--weather-edge);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="weather-storm"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="weather-storm"] {
+      fill: var(--weather-storm);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="weather-storm"] {
+      stroke: var(--weather-storm);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="weather-storm-edge"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="weather-storm-edge"] {
+      fill: var(--weather-storm-edge);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="weather-storm-edge"] {
+      stroke: var(--weather-storm-edge);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="weather-rain"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="weather-rain"] {
+      fill: var(--weather-rain);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="weather-rain"] {
+      stroke: var(--weather-rain);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="weather-wind"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="weather-wind"] {
+      fill: var(--weather-wind);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="weather-wind"] {
+      stroke: var(--weather-wind);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-sun"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-sun"] {
+      fill: var(--badge-sun);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-sun"] {
+      stroke: var(--badge-sun);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-sun-ink"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-sun-ink"] {
+      fill: var(--badge-sun-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-sun-ink"] {
+      stroke: var(--badge-sun-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-partly-cloudy"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-partly-cloudy"] {
+      fill: var(--badge-partly-cloudy);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-partly-cloudy"] {
+      stroke: var(--badge-partly-cloudy);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-partly-cloudy-ink"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-partly-cloudy-ink"] {
+      fill: var(--badge-partly-cloudy-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-partly-cloudy-ink"] {
+      stroke: var(--badge-partly-cloudy-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-cloud"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-cloud"] {
+      fill: var(--badge-cloud);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-cloud"] {
+      stroke: var(--badge-cloud);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-cloud-ink"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-cloud-ink"] {
+      fill: var(--badge-cloud-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-cloud-ink"] {
+      stroke: var(--badge-cloud-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-rain"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-rain"] {
+      fill: var(--badge-rain);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-rain"] {
+      stroke: var(--badge-rain);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-rain-ink"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-rain-ink"] {
+      fill: var(--badge-rain-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-rain-ink"] {
+      stroke: var(--badge-rain-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-snow"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-snow"] {
+      fill: var(--badge-snow);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-snow"] {
+      stroke: var(--badge-snow);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-snow-ink"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-snow-ink"] {
+      fill: var(--badge-snow-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-snow-ink"] {
+      stroke: var(--badge-snow-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-storm"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-storm"] {
+      fill: var(--badge-storm);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-storm"] {
+      stroke: var(--badge-storm);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-storm-ink"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-storm-ink"] {
+      fill: var(--badge-storm-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-storm-ink"] {
+      stroke: var(--badge-storm-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-wind"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-wind"] {
+      fill: var(--badge-wind);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-wind"] {
+      stroke: var(--badge-wind);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-wind-ink"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-wind-ink"] {
+      fill: var(--badge-wind-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-wind-ink"] {
+      stroke: var(--badge-wind-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-fog"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-fog"] {
+      fill: var(--badge-fog);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-fog"] {
+      stroke: var(--badge-fog);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-fog-ink"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-fog-ink"] {
+      fill: var(--badge-fog-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-fog-ink"] {
+      stroke: var(--badge-fog-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-frost"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-frost"] {
+      fill: var(--badge-frost);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-frost"] {
+      stroke: var(--badge-frost);
+    }
+    .mp.mp-t-0q8yjb8 .mp-pin-mark[data-paint="badge-frost-ink"], .mp.mp-t-0q8yjb8 .mp-icon-part[data-paint="badge-frost-ink"] {
+      fill: var(--badge-frost-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-icon-line[data-paint="badge-frost-ink"] {
+      stroke: var(--badge-frost-ink);
+    }
+    .mp.mp-t-0q8yjb8 .mp-label[data-kind="pin"] {
       font-size: var(--place-label-size);
       font-weight: 700;
     }
-    .mp.mp-t-1ahalbs .mp-arrow-line {
+    .mp.mp-t-0q8yjb8 .mp-arrow-line {
       fill: none;
       stroke: var(--anno);
       stroke-width: 2;
       stroke-linecap: round;
-      marker-end: url(#mp-arrowhead-1au8sih);
+      marker-end: url(#mp-arrowhead-0gz2vie);
     }
-    .mp.mp-t-1ahalbs .mp-arrow-head {
+    .mp.mp-t-0q8yjb8 .mp-arrow-head {
       fill: var(--anno);
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-callout-leader {
+    .mp.mp-t-0q8yjb8 .mp-callout-leader {
       fill: none;
       stroke: var(--anno);
       stroke-width: 1.25;
       stroke-linecap: round;
     }
-    .mp.mp-t-1ahalbs .mp-callout-box {
+    .mp.mp-t-0q8yjb8 .mp-callout-box {
       fill: var(--anno);
       stroke: var(--anno-ink);
       stroke-width: 1;
     }
-    .mp.mp-t-1ahalbs .mp-label[data-kind="callout"] {
+    .mp.mp-t-0q8yjb8 .mp-label[data-kind="callout"] {
       fill: var(--anno-ink);
       font-size: var(--place-label-size);
       font-weight: 500;
       stroke: none;
     }
-    .mp.mp-t-1ahalbs .mp-anno[data-fit="0"] {
+    .mp.mp-t-0q8yjb8 .mp-anno[data-fit="0"] {
       display: none;
     }
-    .mp.mp-t-1ahalbs .mp-credit, .mp.mp-t-1ahalbs .mp-scale-label, .mp.mp-t-1ahalbs .mp-compass-label {
+    .mp.mp-t-0q8yjb8 .mp-credit, .mp.mp-t-0q8yjb8 .mp-scale-label, .mp.mp-t-0q8yjb8 .mp-compass-label {
       fill: var(--furniture-ink);
       font-family: var(--font);
       font-size: var(--place-label-size);
       letter-spacing: var(--label-track);
     }
-    .mp.mp-t-1ahalbs .mp-scale-bar {
+    .mp.mp-t-0q8yjb8 .mp-scale-bar {
       fill: none;
       stroke: var(--furniture-ink);
       stroke-width: 1.5;
     }
-    .mp.mp-t-1ahalbs .mp-compass-needle {
+    .mp.mp-t-0q8yjb8 .mp-compass-needle {
       fill: var(--furniture-ink);
     }
-    .mp.mp-t-1ahalbs .mp-watermark {
+    .mp.mp-t-0q8yjb8 .mp-watermark {
       fill: var(--furniture-ink);
       font-family: var(--font);
       font-weight: 600;
@@ -410,7 +599,7 @@
       opacity: 0.18;
     }
     @media (prefers-color-scheme: dark) {
-      .mp.mp-t-1ahalbs {
+      .mp.mp-t-0q8yjb8 {
         --bg: #050709;
         --sea: #050709;
         --land: #1B222A;
@@ -427,10 +616,10 @@
     }
   </style>
   <defs class="mp-defs">
-    <pattern id="mp-stripe-1au8sih" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <pattern id="mp-stripe-0gz2vie" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <path class="mp-hatch-line" d="M0,0 V7" fill="none" stroke="#6C7681" stroke-width="1.2"/>
     </pattern>
-    <marker id="mp-arrowhead-1au8sih" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <marker id="mp-arrowhead-0gz2vie" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path class="mp-arrow-head" d="M0,0 L10,5 L0,10 Z" fill="#E5762B" stroke="none"/>
     </marker>
   </defs>

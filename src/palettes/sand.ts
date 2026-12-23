@@ -1,3 +1,5 @@
+import { WEATHER_COLOURS } from "../themes/weather-colours.js";
+
 export const sand = `
 .mp {
   --bg: #F6F1E7;
@@ -40,6 +42,6 @@ export const sand = `
   --anno-ink: #F6F1E7;
   --pressure-low: #A0432A;
   --pressure-high: #2F5F8F;
-  --furniture-ink: #8A7C63;
+  --furniture-ink: #8A7C63;${WEATHER_COLOURS}
 }
 `.trim();

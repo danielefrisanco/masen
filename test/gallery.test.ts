@@ -2,6 +2,51 @@ import { describe, expect, it } from "vitest";
 import { masen, type MapOptions } from "../src/index.js";
 
 /**
+ * The weather on a day that happened, for the gallery's three weather maps.
+ *
+ * Every pin is the 11:50 or 12:00 UTC METAR of that city's airport, from Iowa
+ * State's archive, and the glyph follows one rule: snow, rain or fog if the
+ * report has it, then sun for CAVOK, partly-cloudy for FEW or SCT at most, cloud
+ * for BKN or OVC. No storm, wind or frost, because none of these twenty
+ * reported one.
+ */
+const NOON_7_JANUARY_2026: NonNullable<MapOptions["pins"]> = [
+  { at: [18.91, 69.68], kind: "sun", label: "Tromsø −12°" },
+  { at: [11.08, 60.21], kind: "cloud", label: "Oslo −9°", offset: [0, 22] },
+  { at: [17.95, 59.63], kind: "cloud", label: "Stockholm −7°" },
+  { at: [24.96, 60.32], kind: "cloud", label: "Helsinki −9°" },
+  { at: [-6.3, 53.42], kind: "cloud", label: "Dublin 4°" },
+  { at: [-3.35, 55.95], kind: "partly-cloudy", label: "Edinburgh 4°" },
+  { at: [4.79, 52.32], kind: "snow", label: "Amsterdam 0°", offset: [0, 27] },
+  { at: [12.65, 55.61], kind: "cloud", label: "Copenhagen 0°", offset: [0, 22] },
+  { at: [13.53, 52.38], kind: "sun", label: "Berlin −4°" },
+  { at: [2.53, 49.02], kind: "cloud", label: "Paris −1°" },
+  { at: [16.57, 48.11], kind: "partly-cloudy", label: "Vienna −1°" },
+  { at: [16.06, 45.73], kind: "snow", label: "Zagreb −2°" },
+  { at: [9.26, 45.46], kind: "sun", label: "Milan 2°" },
+  { at: [12.24, 41.8], kind: "partly-cloudy", label: "Rome 8°" },
+  { at: [2.07, 41.29], kind: "sun", label: "Barcelona 7°" },
+  { at: [-3.56, 40.47], kind: "sun", label: "Madrid 4°", offset: [0, 24] },
+  { at: [-9.14, 38.78], kind: "partly-cloudy", label: "Lisbon 13°", offset: [0, 22] },
+  { at: [23.42, 42.7], kind: "rain", label: "Sofia 9°" },
+  { at: [26.1, 44.57], kind: "fog", label: "Bucharest 4°" },
+  { at: [23.94, 37.94], kind: "partly-cloudy", label: "Athens 20°" },
+];
+
+const WEATHER_MAP: MapOptions = {
+  region: "europe",
+  projection: "conic-conformal",
+  size: [1000, 900],
+  placeRank: 0,
+  labelRank: 0,
+  // A country name under a pin is half a name, and the cities say enough.
+  layers: { labels: false },
+  pins: NOON_7_JANUARY_2026,
+  title: "Europe at noon, 7 January 2026",
+  credit: "METAR reports, 12 UTC, 7 January 2026 · Boundaries: Natural Earth",
+};
+
+/**
  * A gallery, not a checksum.
  *
  * Phase 2 shipped a map that rendered as a solid black square while every
@@ -970,6 +1015,11 @@ const GALLERY: ReadonlyArray<readonly [string, MapOptions]> = [
       credit: "Isobars after Windy, wind derived from them · Boundaries: Natural Earth",
     },
   ],
+  // One day in three of the seven styles: the default, the one with a disc, and
+  // white on the kind of dark map it is for.
+  ["europe-weather", { ...WEATHER_MAP, theme: "atlas" }],
+  ["europe-weather-badge", { ...WEATHER_MAP, theme: "minimal", weatherIcons: "badge" }],
+  ["europe-weather-white", { ...WEATHER_MAP, theme: "blueprint", weatherIcons: "white" }],
 ];
 
 describe("gallery", () => {

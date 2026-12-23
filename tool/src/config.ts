@@ -90,6 +90,8 @@ export interface Config extends Marks {
    * beside the gesture and disappears with it.
    */
   pinIcon: string;
+  /** The style pins with a weather icon are drawn in, for the whole map. */
+  weatherIcons: string;
   /** `--pin-size`, the radius of a pin's mark in user units. */
   pinSize: number;
   /**
@@ -135,6 +137,7 @@ export const DEFAULTS: Config = {
   labelSize: 13,
   pinIcon: "",
   pinSize: 7,
+  weatherIcons: "colour",
   scaleBar: false,
   credit: "Natural Earth",
   isobarInterval: 4,
@@ -249,6 +252,7 @@ export function decode(search: string, vocabulary: Vocabulary): Config {
   pick("palette", ["", ...vocabulary.palettes]);
   pick("typeface", ["", ...vocabulary.typefaces]);
   pick("pinIcon", ["", ...vocabulary.icons]);
+  pick("weatherIcons", vocabulary.weatherIcons);
 
   const detail = params.get("detail");
   if (detail === "110m" || detail === "50m") config.detail = detail;
@@ -319,6 +323,7 @@ export interface Vocabulary {
   readonly typefaces: readonly string[];
   /** Maki icon names, which double as a pin's `kind`. */
   readonly icons: readonly string[];
+  readonly weatherIcons: readonly string[];
 }
 
 /**
@@ -368,6 +373,9 @@ export function toOptions(config: Config): MapOptions {
     disputed: config.disputed,
     ...(config.highlight.length > 0 ? { highlight: config.highlight } : {}),
     ...(config.pins.length > 0 ? { pins: config.pins } : {}),
+    ...(config.weatherIcons === DEFAULTS.weatherIcons
+      ? {}
+      : { weatherIcons: config.weatherIcons as NonNullable<MapOptions["weatherIcons"]> }),
     ...(config.arrows.length > 0 ? { arrows: config.arrows } : {}),
     ...(config.routes.length > 0 ? { routes: config.routes } : {}),
     ...(config.centres.length > 0

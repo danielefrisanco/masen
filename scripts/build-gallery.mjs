@@ -3,7 +3,7 @@
  *
  * The gallery exists because this project has three times shipped a map that
  * every string assertion passed and no one had looked at. Committing the SVGs
- * only half solves that: a directory of forty-two files is not something anyone
+ * only half solves that: a directory of sixty-six files is not something anyone
  * opens either. This puts them on one page, in the browser, at a size where a
  * flat choropleth or a black square is obvious at a glance.
  *
@@ -45,6 +45,7 @@ const FEATURES = [
   ["callouts", (s) => s.includes('class="mp-anno mp-callout"')],
   ["arrows", (s) => s.includes('class="mp-anno mp-arrow"')],
   ["icons", (s) => s.includes('class="mp-icon"')],
+  ["weather icons", (s) => /data-paint="(weather|badge)-/.test(s)],
   ["credit", (s) => s.includes('class="mp-credit"')],
   ["isobars", (s) => s.includes('class="mp-isobar"')],
   ["shading", (s) => s.includes('class="mp-pressure-band"')],

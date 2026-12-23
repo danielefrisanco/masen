@@ -30,6 +30,12 @@
 const BANDS = [1, 2, 3, 4, 5];
 const FILLS = [1, 2, 3, 4, 5, 6];
 const DEPTHS = [1, 2, 3, 4, 5, 6, 7, 8];
+const WEATHER = ["white", "sun", "cloud", "edge", "storm", "storm-edge", "rain", "wind"].map(
+  (part) => `weather-${part}`,
+);
+const BADGES = ["sun", "partly-cloudy", "cloud", "rain", "snow", "storm", "wind", "fog", "frost"].flatMap(
+  (kind) => [`badge-${kind}`, `badge-${kind}-ink`],
+);
 
 const rules = (build: (n: number) => string, over: readonly number[]): string =>
   over.map(build).join("\n");
@@ -326,6 +332,16 @@ ${rules((n) => `.mp .mp-pressure-band[data-depth="${n}"] { fill-opacity: ${(0.08
    stroke of its own: Maki is drawn as solid shapes at this size and outlining
    one closes its counters. */
 .mp .mp-icon { fill: var(--anno-ink); stroke: none; }
+
+/* A weather icon is several parts, and each says what it is a picture of. The
+   ink is set on the part rather than left to the group, so it survives alone. */
+.mp .mp-icon-part { fill: var(--ink); }
+.mp .mp-icon-line { fill: none; stroke: var(--ink); }
+${[...WEATHER, ...BADGES].map(
+  (paint) => `.mp .mp-pin-mark[data-paint="${paint}"],
+.mp .mp-icon-part[data-paint="${paint}"] { fill: var(--${paint}); }
+.mp .mp-icon-line[data-paint="${paint}"] { stroke: var(--${paint}); }`,
+).join("\n")}
 
 .mp .mp-label[data-kind="pin"] {
   font-size: var(--place-label-size);

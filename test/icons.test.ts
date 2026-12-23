@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { ICONS, ICON_GRID, ICON_NAMES, isIconName, masen } from "../src/index.js";
+import {
+  ICONS,
+  ICON_GRID,
+  ICON_NAMES,
+  WEATHER_ICON_NAMES,
+  WEATHER_ICON_STYLES,
+  isIconName,
+  masen,
+} from "../src/index.js";
 
 /**
  * The icon vocabulary, and the marks that carry it.
@@ -160,5 +168,72 @@ describe("a pin carrying an icon", () => {
     });
     const drawn = [...map.svg.matchAll(/data-icon="([^"]+)"/g)].map((m) => m[1]);
     expect(drawn).toEqual([...ICON_NAMES]);
+  });
+});
+
+/**
+ * The weather, in seven styles.
+ *
+ * The styles are different drawings of one vocabulary, so what is checked is
+ * what has to hold across all of them: every one of the nine draws something in
+ * every style, no two of the nine draw the same thing, and the colours arrive
+ * from the theme in both the styled and the flattened form.
+ */
+describe("a weather icon", () => {
+  const AT = [2.35, 48.86] as const;
+  const forecast = (style: (typeof WEATHER_ICON_STYLES)[number] | undefined) =>
+    masen({
+      region: "west-europe",
+      detail: "110m",
+      theme: "atlas",
+      pins: WEATHER_ICON_NAMES.map((kind, i) => ({ at: [-4 + i * 2, 47] as const, kind })),
+      ...(style === undefined ? {} : { weatherIcons: style }),
+    });
+  const glyphs = (svg: string): string[] =>
+    [...svg.matchAll(/<g class="mp-icon"[^>]*>([\s\S]*?)<\/g>/g)].map((m) => m[1] as string);
+
+  it("is in the vocabulary under its own name", () => {
+    expect(WEATHER_ICON_NAMES.filter((name) => !isIconName(name))).toEqual([]);
+  });
+
+  it.each(WEATHER_ICON_STYLES)("draws all nine, apart from each other, in %s", async (style) => {
+    const drawn = glyphs((await forecast(style)).svg);
+    expect(drawn).toHaveLength(9);
+    expect(new Set(drawn).size).toBe(9);
+    for (const glyph of drawn) {
+      for (const [, d] of glyph.matchAll(/ d="([^"]*)"/g)) expect(d).not.toMatch(/NaN|undefined/);
+    }
+  });
+
+  it.each(WEATHER_ICON_STYLES)("keeps its colours without a stylesheet in %s", async (style) => {
+    const bare = (await (await forecast(style)).render()).replace(/<style>[\s\S]*?<\/style>/, "");
+    for (const [part] of bare.matchAll(/<path class="mp-icon-part"[^>]*>/g)) {
+      expect(part).toMatch(/fill="#[0-9A-Fa-f]{6}"/);
+    }
+    for (const [part] of bare.matchAll(/<path class="mp-icon-line"[^>]*>/g)) {
+      expect(part).toMatch(/stroke="#[0-9A-Fa-f]{6}"/);
+      expect(part).toContain('fill="none"');
+    }
+  });
+
+  it("stands on the map without a disc in every style but badge", async () => {
+    expect((await forecast(undefined)).svg).toBe((await forecast("colour")).svg);
+    for (const style of WEATHER_ICON_STYLES) {
+      const discs = (await forecast(style)).svg.match(/<circle class="mp-pin-mark"/g) ?? [];
+      expect(discs, style).toHaveLength(style === "badge" ? 9 : 0);
+    }
+    expect((await forecast("badge")).svg).toContain('class="mp-pin-mark" data-paint="badge-rain"');
+  });
+
+  it("leaves every other icon alone", async () => {
+    const airport = (style: (typeof WEATHER_ICON_STYLES)[number]) =>
+      masen({ region: ["FR"], detail: "110m", pins: [{ at: AT, kind: "airport" }], weatherIcons: style });
+    expect((await airport("colour")).svg).toBe((await airport("badge")).svg);
+  });
+
+  it("refuses a style that does not exist", async () => {
+    await expect(
+      masen({ region: ["FR"], detail: "110m", weatherIcons: "neon" as never }),
+    ).rejects.toThrow(/weatherIcons "neon"/);
   });
 });

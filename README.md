@@ -39,7 +39,7 @@ for the places that show a card rather than play a video. All four are made by
 interface moves rather than left to go quietly out of date.
 
 **Or see what it draws first: [the gallery](https://danielefrisanco.github.io/masen/gallery.html)** —
-every committed snapshot on one page, sixty-two of them, which is faster than
+every committed snapshot on one page, sixty-six of them, which is faster than
 reading any of what follows.
 
 A page over this library: pick a region, a projection, a theme, the layers you
@@ -147,7 +147,9 @@ it has one, a `.mp-label` carrying `data-kind="pin"`. A callout is a
 `.mp-callout-box` rect and a `.mp-label` carrying `data-kind="callout"`.
 An arrow is a `.mp-anno.mp-arrow` group holding one `.mp-arrow-line` path, with
 its head drawn by a `.mp-arrow-head` marker in the defs block. A pin whose
-`kind` names an icon also carries a `.mp-icon` group, tagged `data-icon`.
+`kind` names an icon also carries a `.mp-icon` group, tagged `data-icon`. A
+weather icon's group holds `.mp-icon-part` and `.mp-icon-line` paths, each tagged
+`data-paint`, and only the `badge` style has a `.mp-pin-mark` under it.
 `.mp-watermark`, `.mp-scale` and `.mp-compass` are emitted when asked for —
 though the scale bar and the north arrow only when the frame's *measured*
 distortion earns them, so asking is not the same as getting. `.mp-legend` is
@@ -437,6 +439,9 @@ every theme in the wild.
 | `--anno` | The mark a pin is drawn with, and a callout's box and leader |
 | `--anno-ink` | Ink on an annotation: a callout's caption, a pin's icon |
 | `--pressure-low` / `--pressure-high` | A low's L and a high's H, and the tint around each |
+| `--weather-sun` `--weather-cloud` `--weather-edge` `--weather-storm` `--weather-storm-edge` `--weather-rain` `--weather-wind` | The parts of a weather icon, in the `colour` style |
+| `--weather-white` | A weather icon in the `white` style |
+| `--badge-rain` / `--badge-rain-ink`, and so for each kind | The disc under a weather icon and the glyph on it, in the `badge` style |
 | `--furniture-ink` | Text and marks on the canvas — a credit, a watermark, a scale bar, a north arrow |
 | `--ink` / `--ink-muted` | Country names / settlement names |
 | `--font` / `--label-size` / `--place-label-size` | Type |
@@ -1144,14 +1149,14 @@ on working. `ICON_NAMES` is exported if you want to check first, and
 
 The sets are **[Maki](https://github.com/mapbox/maki)** and
 **[Temaki](https://github.com/rapideditor/temaki)**, both **CC0** — public
-domain, no attribution obligation — plus two glyphs drawn for this library and
+domain, no attribution obligation — plus the glyphs drawn for this library and
 dedicated to the public domain the same way. That is the whole reason they are
 the sets this library uses: anything under MIT or ISC would propagate a
 credit-line requirement into every map anyone generates, and quietly doing that
 to you is not something a map library should do. Nothing in your output credits
 anyone.
 
-Forty-two icons, grouped by what a map is usually saying:
+Fifty-one icons, grouped by what a map is usually saying:
 
 | | |
 |---|---|
@@ -1163,11 +1168,12 @@ Forty-two icons, grouped by what a map is usually saying:
 | Situation | `danger` `roadblock` `shelter` |
 | Energy and extraction | `oil` `natural-gas` `storage-tank` `mine` `power-station` `nuclear` `pipeline` |
 | Borders and conflict | `military` `bunker` `camp` `border-crossing` `ruins` `conflict` |
+| Weather | `sun` `partly-cloudy` `cloud` `rain` `snow` `storm` `wind` `fog` `frost` |
 
 Deliberately small: a vocabulary nobody can hold in their head is one where
 every author picks a different icon for the same thing.
 
-**The last two groups arrived by measurement rather than by drawing.** Maki
+**Energy and conflict arrived by measurement rather than by drawing.** Maki
 covers what sits on the ground and has none of `oil`, `natural-gas`, `pipeline`
 or `mine`, and this file said for six versions that the geopolitical half a news
 map runs on did not exist in any public-domain set and would have to be drawn.
@@ -1194,8 +1200,39 @@ with the inner radius varied, because the regular eight- and ten-point versions
 rendered as a badge star beside `military`. Both were chosen by rendering the
 candidates at pin size next to the vendored sets, not by looking at them large.
 
-The glyph is inked from `--anno-ink` on a mark filled with `--anno`, and the
-mark grows to hold it. The path is **inlined into each pin** rather than
+**The weather is drawn here as well**, because neither set has a cloud in it.
+Nine kinds, in seven styles, chosen for the whole map with `weatherIcons`:
+
+```ts
+await masen({
+  region: "europe",
+  weatherIcons: "badge",
+  pins: [{ at: [23.42, 42.7], kind: "rain", label: "Sofia 9°" }],
+});
+```
+
+| | |
+|---|---|
+| `solid` | Square-cut shapes in one ink. What `ICONS` holds |
+| `white` | The same shapes in white. For a dark map: faint on `minimal` and `atlas`, and invisible on `contrast` |
+| `soft` | Rounded shapes in one ink |
+| `outline` | Drawn in line, in one ink |
+| `bold` | One large shape and no cloud above it, in one ink |
+| `colour` | The default. Several colours |
+| `badge` | On a disc whose colour says the weather |
+
+All but `badge` stand straight on the map with no disc, and the ink is `--ink`,
+the colour the map's names are set in. The other colours are the theme's,
+`--weather-*` and `--badge-*`, and are the same in every bundled preset except
+`contrast`, which is black and white. `WEATHER_ICON_STYLES` and `WEATHER_ICON_NAMES` are exported.
+
+They are marks at a place, chosen by you: a pin saying `rain` is a statement you
+make, and nothing in this library fetches or checks a forecast. Give the pin a
+label with the temperature in it (`"Madrid 4°"`) and that is a weather map. For
+isobars, shading and wind, see the pressure chart.
+
+Every other glyph is inked from `--anno-ink` on a mark filled with `--anno`, and
+the mark grows to hold it. The path is **inlined into each pin** rather than
 referenced from a `<symbol>`: a `<use>` puts its content in a shadow tree, where
 a class-based fill is unreliable across renderers and unreachable by the
 flattening pass — and the flattened form exists precisely for the reader that
@@ -1457,7 +1494,7 @@ is now checked to carry visible paint with its stylesheet stripped out.
 npm run gallery   # → gallery.html, every snapshot on one page
 ```
 
-A directory of forty-two SVG files is not something anyone opens either, so
+A directory of sixty-six SVG files is not something anyone opens either, so
 `npm run gallery` builds a contact sheet: all of them inline, in the browser, at
 a size where a flat choropleth or a black square is obvious at a glance. What
 each map is said to demonstrate is **read back off the markup** rather than off
@@ -1554,12 +1591,12 @@ kept on public-domain sources on purpose rather than by luck.
 | Topology decoding | `topojson-client` | ISC | None |
 | Pin icons | [Maki](https://labs.mapbox.com/maki-icons/) by Mapbox, vendored into `src/icons.ts` | CC0-1.0 | None |
 | Pin icons | [Temaki](https://github.com/rapideditor/temaki) by the iD/Rapid editor team, vendored into `src/icons.ts` | CC0-1.0 | None |
-| Pin icons | `pipeline` and `conflict`, drawn for this library in `icons/` | CC0-1.0 | None |
+| Pin icons | `pipeline`, `conflict` and the nine weather glyphs, drawn for this library in `icons/` | CC0-1.0 | None |
 
 `d3-geo` and `topojson-client` are ordinary dependencies rather than bundled
 into `dist`, so their own licence files arrive with them and their terms are
 satisfied without this package restating anything. Maki and Temaki are CC0 and
-vendored, because 42 inlined path strings is cheaper than two dependencies. The Natural Earth
+vendored, because 51 inlined path strings is cheaper than two dependencies. The Natural Earth
 extracts under `vendor/` are committed rather than fetched, which is why
 `npm run build:data` needs no network — and why a publish does not either.
 
