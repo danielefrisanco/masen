@@ -16,6 +16,32 @@ wrong while the version number still says they may be.
 attribute, or a token is a breaking change, exactly like changing a function
 signature — themes in the wild depend on those names.
 
+## [0.21.0] — 2026-12-23
+
+**A pin can say what the weather is, in seven styles.**
+
+### Added
+
+- **Nine weather icons**: `sun`, `partly-cloudy`, `cloud`, `rain`, `snow`,
+  `storm`, `wind`, `fog` and `frost`, for a pin's `kind` and in the tool's icon
+  list. Drawn here and CC0, since neither Maki nor Temaki has a cloud. Fifty-one
+  icons now.
+- **`weatherIcons`: seven ways to draw them**, one choice for the whole map.
+  `solid`, `white`, `soft`, `outline`, `bold` and `colour` (the default) stand
+  straight on the map, and `badge` puts them on a disc coloured by the weather.
+  `white` needs a dark map.
+- **A Weather icons dropdown** under Look in the tool, carried in the link.
+- **New tokens**, `--weather-*` and `--badge-*`, which every bundled theme and
+  palette sets, and two new classes, `mp-icon-part` and `mp-icon-line`.
+- **Three gallery maps of observed weather**, `europe-weather` and its `-badge`
+  and `-white` versions: noon on 7 January 2026, each mark and temperature from
+  that airport's own report.
+
+### Changed
+
+- **A pin that already used one of those nine words as its `kind`** drew a plain
+  mark and now draws the icon.
+
 ## [0.20.2] — 2026-11-20
 
 **The tool says which version drew the map.**
