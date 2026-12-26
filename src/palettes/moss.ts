@@ -1,4 +1,4 @@
-import { WEATHER_COLOURS } from "../themes/weather-colours.js";
+import { FRONTS_ON_LIGHT, WEATHER_COLOURS } from "../themes/weather-colours.js";
 
 /**
  * Warm greens on a stone ground, the colouring of a walking map. The sea is a
@@ -48,6 +48,6 @@ export const moss = `
   --anno-ink: #EDEBDD;
   --pressure-low: #9C4A26;
   --pressure-high: #2F5F80;
-  --furniture-ink: #6E735E;${WEATHER_COLOURS}
+  --furniture-ink: #6E735E;${FRONTS_ON_LIGHT}${WEATHER_COLOURS}
 }
 `.trim();

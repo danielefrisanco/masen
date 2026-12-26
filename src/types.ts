@@ -378,6 +378,43 @@ export interface Pressure {
   readonly wind?: boolean;
 }
 
+/** What a front is, which decides its marks and its colour. */
+export type FrontKind = "cold" | "warm" | "occluded" | "stationary";
+
+/**
+ * A weather front: a line on the ground with its marks along it.
+ *
+ * ```ts
+ * fronts: [
+ *   { kind: "cold", through: [[-4, 56], [-6, 50], [-13, 45]] },
+ *   { kind: "warm", through: [[-4, 56], [3, 53], [8, 48]] },
+ * ]
+ * ```
+ *
+ * The marks are the ones every chart uses: triangles on a cold front,
+ * half-circles on a warm one, the two in turn on an occluded front, and in turn
+ * on opposite sides of a stationary one.
+ *
+ * **The marks point the way the front is moving, and the order of the points
+ * decides it: they stand on the left of the line as it is written.** North of
+ * the equator that means starting at the low and working outward, which puts a
+ * cold front's triangles to the east and a warm front's half-circles to the
+ * north. South of it the same order faces them backwards, so add `flip`.
+ */
+export interface Front {
+  readonly kind: FrontKind;
+  /**
+   * Places the front passes through, in `[lon, lat]`, at least two. The line is
+   * a smooth curve through every one of them, so three or four are usually
+   * enough.
+   */
+  readonly through: readonly Position[];
+  /** Put the marks on the other side of the line. @default false */
+  readonly flip?: boolean;
+  /** The caller's handle, written out as `data-id`. */
+  readonly id?: string;
+}
+
 /**
  * One of nine positions on the canvas.
  *
@@ -780,6 +817,11 @@ export interface MapOptions {
    * and under the names. See {@link Pressure}.
    */
   readonly pressure?: Pressure;
+  /**
+   * Weather fronts, drawn into `.mp-weather` over the isobars. They need no
+   * pressure centres: a front on its own is a map. See {@link Front}.
+   */
+  readonly fronts?: readonly Front[];
   /**
    * A line of text on the canvas — a source, a byline, a date.
    *

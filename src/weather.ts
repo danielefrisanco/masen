@@ -386,7 +386,7 @@ function smooth(points: readonly Point[], closed: boolean): Point[] {
  * hundreds. Measured on Europe at 800 × 700, the shading was 530 KB before this
  * and the isobars 114 KB, for a picture a third of a unit would not change.
  */
-function simplify(points: readonly Point[], closed: boolean): Point[] {
+export function simplify(points: readonly Point[], closed: boolean): Point[] {
   if (points.length < 4) return [...points];
   const keep = new Uint8Array(points.length);
   const distance = (p: Point, a: Point, b: Point): number => {
@@ -474,7 +474,7 @@ function along(points: readonly Point[], fraction: number): { at: Point; angle: 
   return { at: points[points.length - 1] as Point, angle: 0 };
 }
 
-function pathOf(points: readonly Point[], closed: boolean): string {
+export function pathOf(points: readonly Point[], closed: boolean): string {
   const [first, ...rest] = points;
   if (first === undefined) return "";
   const body = rest.map((p) => `L${round(p[0])},${round(p[1])}`).join("");
@@ -743,8 +743,9 @@ export function weatherLayer(
   project: (position: Position) => Point | null,
   invert: (point: Point) => Position | null,
   size: Size,
-  // The names already placed, and the settlement dots: a value they cover is
-  // not read, and they are settled by now, so the value goes along its line.
+  // The names already placed, the settlement dots and the fronts: a value they
+  // cover is not read, and they are settled by now, so the value goes along its
+  // line.
   avoid: readonly LabelBox[] = [],
 ): WeatherLayer {
   const centres = pressure.centres;

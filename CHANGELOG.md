@@ -16,6 +16,34 @@ wrong while the version number still says they may be.
 attribute, or a token is a breaking change, exactly like changing a function
 signature — themes in the wild depend on those names.
 
+## [Unreleased]
+
+**A chart can have its fronts.**
+
+### Added
+
+- **`fronts`: cold, warm, occluded and stationary**, each a smooth curve through
+  the places you name, with triangles and half-circles along it. The marks stand
+  on the left of the line as it is written, which is the way the front moves when
+  it is written from the low outward north of the equator; `flip` turns them
+  round. They need no pressure centres.
+- **Fronts in the tool's Weather tab**: choose a kind, click along the line and
+  finish it. They are carried in the link.
+- **New tokens** `--front-cold`, `--front-warm` and `--front-occluded`, which
+  every bundled theme and palette sets, and three new classes, `mp-front`,
+  `mp-front-line` and `mp-front-pip`.
+- **Two gallery maps**, `europe-fronts`, with all four on one invented chart, and
+  `tasman-fronts`, a pair south of the equator with `flip`.
+
+### Changed
+
+- With fronts on the map, the isobar values and the wind arrows keep clear of
+  them. A map without fronts is drawn exactly as before.
+
+### Removed
+
+- The tool's "Load an example over Europe" button.
+
 ## [0.21.0] — 2026-12-23
 
 **A pin can say what the weather is, in seven styles.**

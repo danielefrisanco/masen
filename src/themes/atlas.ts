@@ -1,5 +1,5 @@
 import { compose } from "./structure.js";
-import { WEATHER_COLOURS } from "./weather-colours.js";
+import { FRONTS_ON_DARK, FRONTS_ON_LIGHT, WEATHER_COLOURS } from "./weather-colours.js";
 
 /**
  * A printed-atlas look: warm paper land on a cold sea, borders heavier than
@@ -66,7 +66,7 @@ export const atlas = compose({
   --pressure-low: #A63A3A;
   --pressure-high: #2E5F8F;
   --pin-size: 7;
-  --furniture-ink: #7A7263;${WEATHER_COLOURS}`,
+  --furniture-ink: #7A7263;${FRONTS_ON_LIGHT}${WEATHER_COLOURS}`,
   dark: `
   --bg: #101D26;
   --sea: #101D26;
@@ -111,5 +111,5 @@ export const atlas = compose({
   --anno-ink: #101D26;
   --pressure-low: #E07A85;
   --pressure-high: #6AA6D6;
-  --furniture-ink: #948B78;`,
+  --furniture-ink: #948B78;${FRONTS_ON_DARK}`,
 });

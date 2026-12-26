@@ -17,7 +17,16 @@ import { decode, encode, toOptions, type Config, type Vocabulary } from "./confi
 import { buildForm, type Editing, type Tab } from "./controls.js";
 import { exportSizes, fileName, type ExportSize } from "./export.js";
 import { rasterise, save } from "./raster.js";
-import { MODES, NEW_CENTRE, place, readCoordinate, WEATHER_MODES, type Mode } from "./marks.js";
+import {
+  extend,
+  isFrontMode,
+  MODES,
+  NEW_CENTRE,
+  place,
+  readCoordinate,
+  WEATHER_MODES,
+  type Mode,
+} from "./marks.js";
 import { forget, recall, recallZoom, remember, rememberZoom } from "./memory.js";
 import { notesFor, type Notes } from "./notes.js";
 import { mountFeedback } from "./feedback.js";
@@ -116,8 +125,10 @@ let mode: Mode = "none";
 let tab: Tab = "map";
 /** An arrow that has a tail and is waiting for its head. */
 let arrowTail: Position | null = null;
-/** Whether clicks are still adding stops to the last route. */
-let openRoute = false;
+/** A front that has its first point and is waiting for its second. */
+let frontStart: Position | null = null;
+/** Whether clicks are still adding points to the last route or front. */
+let openLine = false;
 
 /**
  * What the last drawn map had to say about the form's own controls.
@@ -150,7 +161,7 @@ function say(text: string, state: "" | "busy" | "error" = ""): void {
 }
 
 function editing(): Editing {
-  return { tab, onTab: setTab, mode, openRoute, onMode: setMode, onFinishRoute: finishRoute };
+  return { tab, onTab: setTab, mode, openLine, onMode: setMode, onFinishLine: finishLine };
 }
 
 function refreshForm(): void {
@@ -166,7 +177,10 @@ function setMode(next: Mode): void {
   // pending across a mode change is how the next click somewhere else becomes
   // an arrow from wherever the last one was abandoned.
   arrowTail = null;
-  if (next !== "route") openRoute = false;
+  frontStart = null;
+  // The same goes for a line: the next click would add to a front of one kind
+  // while the form says another.
+  openLine = false;
   refreshForm();
 }
 
@@ -183,8 +197,8 @@ function setTab(next: Tab): void {
   else refreshForm();
 }
 
-function finishRoute(): void {
-  openRoute = false;
+function finishLine(): void {
+  openLine = false;
   refreshForm();
 }
 
@@ -431,6 +445,28 @@ function act(x: number, y: number): void {
     return;
   }
 
+  if (isFrontMode(mode)) {
+    const last = openLine ? config.fronts.at(-1) : undefined;
+    if (last !== undefined) {
+      const through = extend(last.through, at);
+      apply({ fronts: [...config.fronts.slice(0, -1), { ...last, through }] });
+      return;
+    }
+    // Held here and not in the config, because one point is not a front: the
+    // library refuses it, and a refusal would take the whole map with it.
+    if (frontStart === null) {
+      frontStart = at;
+      say("Start set. Now click along the front.");
+      return;
+    }
+    const through = extend([frontStart], at);
+    if (through.length < 2) return;
+    frontStart = null;
+    openLine = true;
+    apply({ fronts: [...config.fronts, { kind: mode, through }] });
+    return;
+  }
+
   if (mode === "arrow") {
     if (arrowTail === null) {
       arrowTail = at;
@@ -445,10 +481,10 @@ function act(x: number, y: number): void {
   }
 
   const routes = [...config.routes];
-  const last = openRoute ? routes.at(-1) : undefined;
+  const last = openLine ? routes.at(-1) : undefined;
   if (last === undefined) routes.push({ stops: [{ at }] });
   else routes[routes.length - 1] = { ...last, stops: [...last.stops, { at }] };
-  openRoute = true;
+  openLine = true;
   apply({ routes });
 }
 
@@ -618,7 +654,12 @@ window.addEventListener("keydown", (event) => {
     say("Arrow abandoned.");
     return;
   }
-  if (openRoute) finishRoute();
+  if (frontStart !== null) {
+    frontStart = null;
+    say("Front abandoned.");
+    return;
+  }
+  if (openLine) finishLine();
 });
 
 svgButton.addEventListener("click", () => void saveMap("svg"));

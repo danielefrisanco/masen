@@ -39,7 +39,7 @@ for the places that show a card rather than play a video. All four are made by
 interface moves rather than left to go quietly out of date.
 
 **Or see what it draws first: [the gallery](https://danielefrisanco.github.io/masen/gallery.html)** —
-every committed snapshot on one page, sixty-six of them, which is faster than
+every committed snapshot on one page, sixty-eight of them, which is faster than
 reading any of what follows.
 
 A page over this library: pick a region, a projection, a theme, the layers you
@@ -61,7 +61,9 @@ click drops a pin, two draw an arrow, a sequence traces a route, and a click on
 a country highlights it. Every mark is stored as a longitude and a latitude
 rather than as a pixel, so changing the projection, the region or the canvas
 size moves the map underneath the marks and leaves them exactly where you put
-them — and they travel in the link with everything else.
+them — and they travel in the link with everything else. The Weather tab has
+gestures of its own: a click places a low or a high, and a row of clicks draws a
+[front](#weather-fronts).
 
 **Take it away as a file.** SVG, which is the better format for anyone who
 will restyle it later, or PNG at up to four times the canvas — a map re-renders
@@ -79,12 +81,12 @@ it over.
 ## Status
 
 Early, but complete enough to use, and **on npm**. Phases 0–10b, 13, 15 and 16
-are done, and 17 — weather — has begun with a pressure chart: the library, and [a tool over it](https://danielefrisanco.github.io/masen/)
+are done, and 17 — weather — has a pressure chart, weather icons and fronts: the library, and [a tool over it](https://danielefrisanco.github.io/masen/)
 where you pick a region, a projection and a theme, click the map to mark it, and
 take the result away as a file. The package builds under both ESM and CJS, resolves
 real geometry, emits the frozen document shape below, themes it, and carries
 lakes, rivers, cities, names, the sea, land cover, a graticule, four kinds of
-annotation and isobars.
+annotation, isobars and fronts.
 
 ```sh
 npm i masen-map
@@ -134,7 +136,7 @@ in the wild.
 | `.mp-hydro` | `.mp-water` | `data-kind` | Lakes and rivers, drawn over the land |
 | `.mp-borders` | `.mp-border`, `.mp-hatch` | `data-kind`, `data-name` | Shared boundaries, each drawn once, over the hatched overlays they qualify |
 | `.mp-roads` | `.mp-road` | `data-kind` | *Reserved* · motorway, trunk, primary |
-| `.mp-weather` | `.mp-isobar`, `.mp-pressure-band`, `.mp-wind` | `data-value`, `data-kind`, `data-depth`, `data-from`, `data-to`, `data-speed` | Isobars, the tint between them and the wind, over the ground and under the names |
+| `.mp-weather` | `.mp-isobar`, `.mp-pressure-band`, `.mp-wind`, `.mp-front` | `data-value`, `data-kind`, `data-depth`, `data-from`, `data-to`, `data-speed`, `data-id` | Isobars, the tint between them, the wind and the fronts, over the ground and under the names |
 | `.mp-places` | `.mp-place` | `data-name`, `data-iso`, `data-rank`, `data-pop` | Settlement dots, ranked 1–3 |
 | `.mp-labels` | `.mp-label` | `data-kind`, `data-rank`, `data-fit`, `data-iso`, `data-capital` | Country and settlement names |
 | `.mp-annotations` | `.mp-anno` | `data-id`, `data-kind`, `data-fit` | Pins, callouts and arrows |
@@ -439,6 +441,7 @@ every theme in the wild.
 | `--anno` | The mark a pin is drawn with, and a callout's box and leader |
 | `--anno-ink` | Ink on an annotation: a callout's caption, a pin's icon |
 | `--pressure-low` / `--pressure-high` | A low's L and a high's H, and the tint around each |
+| `--front-cold` / `--front-warm` / `--front-occluded` | A front, its line and its marks. A stationary front is the first two by turns |
 | `--weather-sun` `--weather-cloud` `--weather-edge` `--weather-storm` `--weather-storm-edge` `--weather-rain` `--weather-wind` | The parts of a weather icon, in the `colour` style |
 | `--weather-white` | A weather icon in the `white` style |
 | `--badge-rain` / `--badge-rain-ink`, and so for each kind | The disc under a weather icon and the glyph on it, in the `badge` style |
@@ -1229,7 +1232,8 @@ the colour the map's names are set in. The other colours are the theme's,
 They are marks at a place, chosen by you: a pin saying `rain` is a statement you
 make, and nothing in this library fetches or checks a forecast. Give the pin a
 label with the temperature in it (`"Madrid 4°"`) and that is a weather map. For
-isobars, shading and wind, see the pressure chart.
+isobars, shading and wind, see [a pressure chart](#a-pressure-chart), and for
+fronts, [weather fronts](#weather-fronts).
 
 Every other glyph is inked from `--anno-ink` on a mark filled with `--anno`, and
 the mark grows to hold it. The path is **inlined into each pin** rather than
@@ -1358,7 +1362,9 @@ wherever the chart is under 1013 hPa and `--pressure-high` wherever it is over,
 deeper in eight steps (`data-depth`) that stretch as they go — 1.5, 3, 5, 8,
 12, 18 and 26 hPa from normal — so a tropical low 3 hPa under normal is as
 plainly tinted as a typhoon's core is dark. Only a band with 1013 inside it is
-left bare.
+left bare. The bands never overlap, so they can be translucent and the coast
+still reads through them. It is off by default, because a synoptic chart is
+lines.
 
 `wind: true` draws the surface wind the field implies, as an arrow on a grid
 across the map: along the isobars, anticlockwise round a low north of the
@@ -1368,9 +1374,43 @@ its speed in knots as `data-speed`, and calm ground gets no arrow. The speed is
 the gradient wind rather than the geostrophic one — it knows how sharply the
 isobars curve as well as how tightly they crowd, which is the difference
 between a typhoon of 70 knots and one of 400 — and it is held at its 15°
-value nearer the equator, where the balance it comes from stops holding. The bands
-never overlap, so they can be translucent and the coast still reads through
-them. It is off by default, because a synoptic chart is lines.
+value nearer the equator, where the balance it comes from stops holding.
+
+### Weather fronts
+
+```ts
+await masen({
+  region: "europe",
+  fronts: [
+    { kind: "occluded", through: [[-18, 60], [-11, 60.5], [-5, 57]] },
+    { kind: "warm", through: [[-5, 57], [1, 54], [5, 49]] },
+    { kind: "cold", through: [[-5, 57], [-5, 51], [-9, 46], [-16, 43]] },
+  ],
+});
+```
+
+You name a few places and the front is a smooth curve through all of them. Its
+marks are the ones every chart uses:
+
+| `kind` | Marks |
+|---|---|
+| `cold` | Triangles |
+| `warm` | Half-circles |
+| `occluded` | The two in turn, on one side |
+| `stationary` | The two in turn, on opposite sides, each on a stretch of line in its own colour |
+
+**The marks point the way the front is moving, and the order of the points
+decides which way that is**: they stand on the left of the line as you write it.
+North of the equator, start at the low and work outward, and a cold front's
+triangles face east and a warm front's half-circles face north. South of it the
+same order faces them backwards, so add `flip: true`.
+
+Fronts go with a pressure chart and do not need one. They are drawn in
+`.mp-weather`, over the isobars and under the names, and the isobar values and
+the wind arrows keep clear of them. Each is a `.mp-front` group holding
+`.mp-front-line` and one `.mp-front-pip` per mark, all tagged `data-kind`. As
+with the pressure chart, nothing is looked up: a front is where you say it is.
+`FRONT_KINDS` is exported.
 
 ### Cities
 
@@ -1494,7 +1534,7 @@ is now checked to carry visible paint with its stylesheet stripped out.
 npm run gallery   # → gallery.html, every snapshot on one page
 ```
 
-A directory of sixty-six SVG files is not something anyone opens either, so
+A directory of sixty-eight SVG files is not something anyone opens either, so
 `npm run gallery` builds a contact sheet: all of them inline, in the browser, at
 a size where a flat choropleth or a black square is obvious at a glance. What
 each map is said to demonstrate is **read back off the markup** rather than off

@@ -124,7 +124,7 @@ export const LAYERS: readonly LayerSpec[] = Object.freeze([
     className: "mp-weather",
     feature: "mp-isobar",
     status: "live",
-    carries: "Isobars and the tint between them — over the ground, under the names",
+    carries: "Isobars, the tint between them, wind and fronts — over the ground, under the names",
   },
   {
     name: "places",
@@ -259,6 +259,13 @@ export const RESERVED_CLASSES: readonly string[] = Object.freeze([
   "mp-pressure-band",
   // A wind arrow, in `.mp-weather` over the isobars, carrying `data-speed`.
   "mp-wind",
+  // A front, in `.mp-weather` over the isobars: a group holding its line and
+  // one mark after another along it, each carrying the `data-kind` it is
+  // coloured by. A stationary front's line comes in pieces, cold and warm by
+  // turns.
+  "mp-front",
+  "mp-front-line",
+  "mp-front-pip",
 ]);
 
 export function layer(name: LayerName): LayerSpec {

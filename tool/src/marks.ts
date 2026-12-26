@@ -1,5 +1,13 @@
-import { isIconName, resolveId } from "../../src/index.js";
-import type { Arrow, Pin, Position, PressureCentre, Route } from "../../src/index.js";
+import { FRONT_KINDS, isIconName, resolveId } from "../../src/index.js";
+import type {
+  Arrow,
+  Front,
+  FrontKind,
+  Pin,
+  Position,
+  PressureCentre,
+  Route,
+} from "../../src/index.js";
 
 /**
  * The marks a pointer makes, and the query string they survive in.
@@ -9,7 +17,8 @@ import type { Arrow, Pin, Position, PressureCentre, Route } from "../../src/inde
  * is a sequence, and highlighting is a click on a country rather than on the
  * ground. That the three annotation primitives are exactly a one-, two- and
  * n-point gesture is a coincidence, but it is the coincidence the interface is
- * built on.
+ * built on. The Weather tab adds two more on the same terms: a low or a high is
+ * one click, and a front is a sequence, like a route.
  *
  * **Everything is stored as lon/lat, never as pixels.** `invert()` is what
  * turns a drop into a coordinate, and the discipline is the whole point: a
@@ -25,19 +34,33 @@ import type { Arrow, Pin, Position, PressureCentre, Route } from "../../src/inde
  * page.
  */
 
-export type Mode = "none" | "highlight" | "pin" | "arrow" | "route" | "low" | "high";
+export type Mode =
+  | "none"
+  | "highlight"
+  | "pin"
+  | "arrow"
+  | "route"
+  | "low"
+  | "high"
+  | FrontKind;
 
 /** The gestures the Marks group offers. */
 export const MODES: readonly Mode[] = ["none", "highlight", "pin", "arrow", "route"];
 
 /**
- * The gestures the Weather tab offers: a click drops a low or a high.
+ * The gestures the Weather tab offers: a click drops a low or a high, and a row
+ * of clicks draws a front.
  *
- * Two modes rather than one with a setting beside it, because the choice is
+ * A mode for each rather than one with a setting beside it, because the choice is
  * made before the click and a reader should see which one is armed in the same
  * place they chose it.
  */
-export const WEATHER_MODES: readonly Mode[] = ["none", "low", "high"];
+export const WEATHER_MODES: readonly Mode[] = ["none", "low", "high", ...FRONT_KINDS];
+
+/** Whether a gesture is drawing a front, and so which kind. */
+export function isFrontMode(mode: Mode): mode is FrontKind {
+  return (FRONT_KINDS as readonly string[]).includes(mode);
+}
 
 /** What a freshly dropped centre reads, before anyone edits it. */
 export const NEW_CENTRE: Readonly<Record<"low" | "high", number>> = { low: 992, high: 1028 };
@@ -50,12 +73,21 @@ export interface Marks {
   readonly routes: readonly Route[];
   /** Pressure centres, placed from the Weather tab. */
   readonly centres: readonly PressureCentre[];
+  /** Weather fronts, drawn from the Weather tab. */
+  readonly fronts: readonly Front[];
 }
 
-export const NO_MARKS: Marks = { highlight: [], pins: [], arrows: [], routes: [], centres: [] };
+export const NO_MARKS: Marks = {
+  highlight: [],
+  pins: [],
+  arrows: [],
+  routes: [],
+  centres: [],
+  fronts: [],
+};
 
 /** The keys `encodeMarks` writes, so the general encoder can leave them alone. */
-export const MARK_KEYS = ["highlight", "pins", "arrows", "routes", "centres"] as const;
+export const MARK_KEYS = ["highlight", "pins", "arrows", "routes", "centres", "fronts"] as const;
 
 /**
  * How much of a link a crafted one may take up.
@@ -72,6 +104,8 @@ const LIMITS = {
   routes: 20,
   stops: 200,
   centres: 30,
+  fronts: 20,
+  through: 50,
   label: 40,
 } as const;
 
@@ -152,6 +186,18 @@ export function encodeMarks(marks: Marks, params: URLSearchParams): void {
         .join(";"),
     );
   }
+  if (marks.fronts.length > 0) {
+    // The kind first, then its points, separated as a route's are:
+    // `cold;-4,56;-6,50|warm,flip;…`.
+    params.set(
+      "front",
+      marks.fronts
+        .map((front) =>
+          [front.flip === true ? `${front.kind},flip` : front.kind, ...front.through.map(pair)].join(";"),
+        )
+        .join("|"),
+    );
+  }
 }
 
 /**
@@ -170,6 +216,7 @@ export function decodeMarks(params: URLSearchParams): Marks {
     arrows: readArrows(params.get("arrow")),
     routes: readRoutes(params.get("route")),
     centres: readCentres(params.get("wx")),
+    fronts: readFronts(params.get("front")),
   };
 }
 
@@ -277,6 +324,47 @@ function readCentres(raw: string | null): readonly PressureCentre[] {
     });
   }
   return centres;
+}
+
+/**
+ * Fronts back from a link.
+ *
+ * Unlike a route of one stop, a front of one point is dropped: the library
+ * refuses it, since a front has to be going somewhere to have a side for its
+ * marks to stand on.
+ */
+function readFronts(raw: string | null): readonly Front[] {
+  if (raw === null) return [];
+  const fronts: Front[] = [];
+  for (const line of raw.split("|")) {
+    if (fronts.length >= LIMITS.fronts) break;
+    const [head = "", ...tokens] = line.split(";");
+    const [kind, side] = head.split(",");
+    if (!isFrontMode(kind as Mode)) continue;
+    let through: readonly Position[] = [];
+    for (const token of tokens) {
+      if (through.length >= LIMITS.through) break;
+      const parts = token.split(",");
+      const at = coordinate(parts[0], parts[1]);
+      if (at !== null) through = extend(through, at);
+    }
+    if (through.length < 2) continue;
+    fronts.push({ kind: kind as FrontKind, through, ...(side === "flip" ? { flip: true } : {}) });
+  }
+  return fronts;
+}
+
+/**
+ * A line with one more point on it, or the same line if the point is the one it
+ * already ends at — a double click, or 180° east written after 180° west.
+ */
+export function extend(through: readonly Position[], at: Position): readonly Position[] {
+  const last = through[through.length - 1];
+  const same =
+    last !== undefined &&
+    last[1] === at[1] &&
+    (Math.abs(at[1]) === 90 || (last[0] - at[0]) % 360 === 0);
+  return same ? through : [...through, at];
 }
 
 /** Two strings into a coordinate, or nothing. Out of range is not repaired. */

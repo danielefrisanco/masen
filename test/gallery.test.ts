@@ -1015,6 +1015,56 @@ const GALLERY: ReadonlyArray<readonly [string, MapOptions]> = [
       credit: "Isobars after Windy, wind derived from them · Boundaries: Natural Earth",
     },
   ],
+  // Every kind of front on one chart. Invented, and the title says so: a real
+  // day's fronts are an analysis somebody made, and this is not a copy of one.
+  [
+    "europe-fronts",
+    {
+      region: "europe",
+      theme: "minimal",
+      size: [960, 700],
+      pressure: {
+        centres: [
+          { at: [-18, 60], value: 976, radius: 1100, stretch: 1.6, angle: 60 },
+          { at: [-22, 40], value: 1032, radius: 1600 },
+          { at: [28, 52], value: 1026, radius: 1300 },
+        ],
+        shading: true,
+      },
+      fronts: [
+        { kind: "occluded", through: [[-18, 60], [-11, 60.5], [-5, 57]] },
+        { kind: "warm", through: [[-5, 57], [1, 54], [5, 49]] },
+        { kind: "cold", through: [[-5, 57], [-5, 51], [-9, 46], [-16, 43]] },
+        { kind: "stationary", through: [[8, 40], [16, 43], [25, 42], [33, 45]] },
+      ],
+      title: "An invented chart: an Atlantic low with its fronts, and a stationary front over the Balkans",
+      credit: "An illustration, not a forecast · Natural Earth",
+    },
+  ],
+  // The same thing south of the equator, where the marks need `flip` to face the
+  // way the fronts move. Invented as well, and it says so too.
+  [
+    "tasman-fronts",
+    {
+      region: ["AU", "NZ"],
+      theme: "atlas",
+      size: [960, 700],
+      pressure: {
+        centres: [
+          { at: [148, -45], value: 982, radius: 900 },
+          { at: [126, -33], value: 1030, radius: 1300 },
+          { at: [172, -34], value: 1026, radius: 1000 },
+        ],
+        wind: true,
+      },
+      fronts: [
+        { kind: "cold", through: [[148, -45], [151, -39], [148, -32], [140, -27]], flip: true },
+        { kind: "warm", through: [[148, -45], [156, -44], [163, -47]], flip: true },
+      ],
+      title: "An invented chart: a low south of Tasmania, its cold front crossing Australia",
+      credit: "An illustration, not a forecast · Natural Earth",
+    },
+  ],
   // One day in three of the seven styles: the default, the one with a disc, and
   // white on the kind of dark map it is for.
   ["europe-weather", { ...WEATHER_MAP, theme: "atlas" }],

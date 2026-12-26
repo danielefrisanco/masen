@@ -1,4 +1,4 @@
-import { WEATHER_COLOURS } from "../themes/weather-colours.js";
+import { FRONTS_ON_LIGHT, WEATHER_COLOURS } from "../themes/weather-colours.js";
 
 /**
  * Cool neutral grey, one cold blue accent — a palette for a report rather than
@@ -48,6 +48,6 @@ export const slate = `
   --anno-ink: #FFFFFF;
   --pressure-low: #A5452F;
   --pressure-high: #1F5599;
-  --furniture-ink: #6F7B89;${WEATHER_COLOURS}
+  --furniture-ink: #6F7B89;${FRONTS_ON_LIGHT}${WEATHER_COLOURS}
 }
 `.trim();

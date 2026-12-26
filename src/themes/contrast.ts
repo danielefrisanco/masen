@@ -86,6 +86,10 @@ export const contrast = compose({
   --anno-ink: #FFFFFF;
   --pressure-low: #000000;
   --pressure-high: #7A7A7A;
+  /* One ink for every front: triangles are cold and half-circles are warm. */
+  --front-cold: #000000;
+  --front-warm: #000000;
+  --front-occluded: #000000;
   /* Black and white like the rest of the theme: the shape says the weather. The
      storm is the one mid-grey, so its cloud and its bolt are not one blot. */
   --weather-white: #FFFFFF;
@@ -184,6 +188,9 @@ export const contrast = compose({
   --anno-ink: #000000;
   --pressure-low: #FFFFFF;
   --pressure-high: #8A8A8A;
+  --front-cold: #FFFFFF;
+  --front-warm: #FFFFFF;
+  --front-occluded: #FFFFFF;
   --stripe: #FFFFFF;
   --furniture-ink: #FFFFFF;`,
   extra: `
