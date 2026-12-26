@@ -10,6 +10,9 @@ export const moss = `
 .mp {
   --bg: #D9DCD0;
   --sea: #BACFD5;
+  --surround: #D9DCD0;
+  --surround-alt: #8FA6AC;
+  --surround-line: #3A3F33;
   --land: #EDEBDD;
   --land-edge: #B7B8A4;
   --border: #5E6350;

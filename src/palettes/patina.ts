@@ -23,6 +23,9 @@ export const patina = `
 .mp {
   --bg: #1D5C64;
   --sea: #1D5C64;
+  --surround: #2E7780;
+  --surround-alt: #113E45;
+  --surround-line: #DDE6EA;
   --land: #E9D9B4;
   --land-edge: #B08E5A;
   --border: #241F1A;

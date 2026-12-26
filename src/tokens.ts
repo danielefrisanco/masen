@@ -76,6 +76,9 @@ export const TOKENS: readonly TokenSpec[] = Object.freeze([
   // tell, and on an inland map they must not, because everything that is not
   // the subject is land rather than water.
   { name: "--sea", status: "live", controls: "The ocean, drawn as a polygon" },
+  { name: "--surround", status: "live", controls: "Outside the world, where the frame shows its edge" },
+  { name: "--surround-alt", status: "live", controls: "The same, with `surround: \"darker\"`" },
+  { name: "--surround-line", status: "live", controls: "The line round the world, with `surround: \"outline\"`" },
   { name: "--graticule", status: "live", controls: "Parallels and meridians" },
   { name: "--graticule-width", status: "live", controls: "Grid line width" },
   { name: "--equator", status: "live", controls: "The equator and the tropics, drawn apart from the grid" },

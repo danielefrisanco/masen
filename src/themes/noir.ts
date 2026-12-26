@@ -22,6 +22,9 @@ export const noir = compose({
   tokens: `
   --bg: #0B0E11;
   --sea: #0B0E11;
+  --surround: #1D242B;
+  --surround-alt: #000000;
+  --surround-line: #DDE6EA;
   --land: #232B33;
   --land-edge: #3E4A55;
   --land-edge-width: 0.6;
@@ -78,6 +81,7 @@ export const noir = compose({
   dark: `
   --bg: #050709;
   --sea: #050709;
+  --surround: #171D23;
   --land: #1B222A;
   --land-edge: #333E48;
   --border: #6B7681;

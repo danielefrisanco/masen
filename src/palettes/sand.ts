@@ -4,6 +4,9 @@ export const sand = `
 .mp {
   --bg: #F6F1E7;
   --sea: #C3D7DE;
+  --surround: #F6F1E7;
+  --surround-alt: #98B0B9;
+  --surround-line: #4A4234;
   --land: #E3D6BE;
   --land-edge: #CDBB98;
   --border: #A8916A;

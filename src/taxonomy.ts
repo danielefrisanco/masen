@@ -239,6 +239,10 @@ export const RESERVED_CLASSES: readonly string[] = Object.freeze([
   "mp-symbol",
   "mp-watermark",
   "mp-legend",
+  // What is outside the world, on a frame that shows its edge. The ground is in
+  // `.mp-ocean`, carrying `data-kind`; the line is in `.mp-borders`.
+  "mp-surround",
+  "mp-outline",
   // The two pieces of furniture that make a claim about the ground rather than
   // about the map's provenance, which is why each is a group: a measurement
   // needs its number beside it, and a theme has to be able to restyle the mark

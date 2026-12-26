@@ -22,6 +22,13 @@ interface Centre {
   readonly lat: number;
 }
 
+/**
+ * How much of the pole-to-pole distance a region covers before it is the whole
+ * world. The world's land runs from the South Pole to 84° north; the tallest
+ * single country, Chile or Russia, stays under a third of that.
+ */
+const GLOBAL_HEIGHT = 150;
+
 /** A projection that has not yet been fitted to a region. */
 type ProjectionFactory = (
   bounds: [[number, number], [number, number]],
@@ -40,6 +47,23 @@ type Bounds = [[number, number], [number, number]];
  */
 function longitudeSpan([[west], [east]]: Bounds): number {
   return east >= west ? east - west : east - west + 360;
+}
+
+/** Whether a region goes right round the world and very nearly pole to pole. */
+function isWholeWorld(bounds: Bounds): boolean {
+  const [[, south], [, north]] = bounds;
+  return longitudeSpan(bounds) >= GLOBAL_SPAN && north - south >= GLOBAL_HEIGHT;
+}
+
+/**
+ * Whether the edge of the world is part of the picture, where the frame has it.
+ *
+ * It is on a globe and on a map of the whole world. On a regional map it is an
+ * accident of the projection: a conic leaves a gap past the pole, and a map of
+ * North America has a corner of it in the frame that means nothing to a reader.
+ */
+export function showsWorldEdge(name: ProjectionName, bounds: Bounds): boolean {
+  return TWO_AXIS.has(name) || isWholeWorld(bounds);
 }
 
 /** The meridian to put down the middle of the map, wrapped into [-180, 180]. */
@@ -159,7 +183,8 @@ export function resolveCentre(
  * Build a projection fitted to `region` inside a `width` × `height` canvas.
  *
  * `fitExtent` solves centring, scale and padding in one call — there is no
- * separate camera to compute.
+ * separate camera to compute. A globe of the whole world is fitted to its disc
+ * rather than to the region's land.
  */
 export function createProjection(
   name: ProjectionName,
@@ -174,11 +199,16 @@ export function createProjection(
 ): GeoProjection {
   const projection = PROJECTIONS[name](frame.bounds, centre);
 
+  // A globe of the whole world is fitted to its disc rather than to its land.
+  // The land facing the reader is rarely round — the Pacific has almost none —
+  // so fitting to it pushed the empty side of the globe off the canvas.
+  const wholeGlobe = TWO_AXIS.has(name) && isWholeWorld(frame.bounds);
+
   return projection.fitExtent(
     [
       [padding, padding + headroom],
       [width - padding, height - padding],
     ],
-    frame.geometry as never,
+    (wholeGlobe ? { type: "Sphere" } : frame.geometry) as never,
   );
 }

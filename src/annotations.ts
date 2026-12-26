@@ -83,10 +83,13 @@ const DEFAULT_WEATHER_ICONS: WeatherIconStyle = "colour";
  * side by construction, and compared with where it started. Measured over five
  * projections, nine regions and a 9° grid, a coordinate that really is visible
  * returns within 3.6e-11 degrees and one that is not misses by at least 0.09.
- * Anything in that gap does; 1e-6 degrees is a tenth of a millimetre on the
- * ground, and nine orders of magnitude clear of both ends.
+ *
+ * That grid stopped short of the poles, where a conic's inverse loses most of
+ * its digits: ninety north comes back 2.4e-6 degrees out in `albers` and 5.7e-5
+ * in `conic-conformal`. At 1e-6 a pin on the pole was called hidden. 1e-3 is a
+ * hundred metres on the ground, and clear of both ends.
  */
-const ROUND_TRIP_TOLERANCE = 1e-6;
+const ROUND_TRIP_TOLERANCE = 1e-3;
 
 const RADIANS = Math.PI / 180;
 

@@ -144,6 +144,20 @@ describe("pins", () => {
     expect(map.project([-160, -10])).not.toBeNull();
   });
 
+  it("does not mistake a pole for the far side", async () => {
+    // A conic's inverse is short of digits there: ninety north comes back up to
+    // 5.7e-5 degrees out, which a stricter check read as hidden.
+    for (const projection of ["albers", "conic-conformal", "equal-earth"] as const) {
+      const map = await masen({
+        region: "world",
+        projection,
+        detail: "110m",
+        pins: [{ at: [0, 90], label: "North Pole" }],
+      });
+      expect(marks(map.svg).map((m) => m.label), projection).toEqual(["North Pole"]);
+    }
+  });
+
   it("states whether a mark is on the canvas instead of deciding for the caller", async () => {
     const map = await masen({
       region: "west-europe",
@@ -205,14 +219,16 @@ describe("pins", () => {
       [[Number.NaN, 0], /finite/],
     ];
     for (const [at, message] of bad) {
-      await expect(masen({ region: "west-europe", pins: [{ at }] })).rejects.toThrow(message);
+      await expect(
+        masen({ region: "west-europe", detail: "110m", pins: [{ at }] }),
+      ).rejects.toThrow(message);
     }
     // The mistake that actually happens gets told what it was.
     await expect(
-      masen({ region: "west-europe", pins: [{ at: [48.86, 2.35] as never }] }),
+      masen({ region: "west-europe", detail: "110m", pins: [{ at: [48.86, 2.35] as never }] }),
     ).resolves.toBeDefined();
     await expect(
-      masen({ region: "west-europe", pins: [{ at: [48.86, 102.35] }] }),
+      masen({ region: "west-europe", detail: "110m", pins: [{ at: [48.86, 102.35] }] }),
     ).rejects.toThrow(/\[lon, lat\], not \[lat, lon\]/);
   });
 
@@ -644,10 +660,10 @@ describe("arrows", () => {
 
   it("names which end was wrong", async () => {
     await expect(
-      masen({ region: "europe", arrows: [{ from: [0, 100], to: MADRID }] }),
+      masen({ region: "europe", detail: "110m", arrows: [{ from: [0, 100], to: MADRID }] }),
     ).rejects.toThrow(/arrows\[0\]\.from/);
     await expect(
-      masen({ region: "europe", arrows: [{ from: ODESA, to: [0, 100] }] }),
+      masen({ region: "europe", detail: "110m", arrows: [{ from: ODESA, to: [0, 100] }] }),
     ).rejects.toThrow(/arrows\[0\]\.to/);
   });
 

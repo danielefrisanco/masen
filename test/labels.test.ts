@@ -182,6 +182,38 @@ describe("settlement labels", () => {
     expect(labels(map.svg).some((l) => l.kind === "country")).toBe(true);
   });
 
+  it("draws only the cities on the near side of a globe", async () => {
+    const cities: Record<string, [number, number]> = {
+      Paris: [2.35, 48.86],
+      Lagos: [3.38, 6.44],
+      Nairobi: [36.82, -1.28],
+      Tokyo: [139.75, 35.69],
+      Canberra: [149.13, -35.28],
+      Wellington: [174.78, -41.3],
+    };
+    const globe = async (center: [number, number]) => {
+      const map = await masen({
+        region: "world",
+        projection: "orthographic",
+        detail: "110m",
+        size: [1000, 1000],
+        center,
+      });
+      const dots = new Set(
+        [...map.svg.matchAll(/<circle class="mp-place" data-name="([^"]*)"/g)].map((m) => m[1]),
+      );
+      // The projection offers a pixel for every one of them, so what is left out
+      // is left out by the check rather than by d3.
+      for (const at of Object.values(cities)) expect(map.project(at)).not.toBeNull();
+      const named = labels(map.svg).filter((l) => l.kind === "place").map((l) => l.text);
+      for (const name of named) expect(dots.has(name), name).toBe(true);
+      return Object.keys(cities).filter((name) => dots.has(name));
+    };
+    expect(await globe([10, 10])).toEqual(["Paris", "Lagos", "Nairobi"]);
+    // Turned round, it is the other three.
+    expect(await globe([150, -10])).toEqual(["Tokyo", "Canberra", "Wellington"]);
+  });
+
   it("draws the dots and names none of them at label rank 0", async () => {
     const map = await masen({ region: "west-europe", detail: "110m", labelRank: 0 });
     expect(map.svg).toContain('<circle class="mp-place"');

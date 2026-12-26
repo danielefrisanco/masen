@@ -288,6 +288,45 @@ describe("every preset shows a front over land and sea", () => {
 });
 
 /**
+ * The edge of a globe has to be seen, which is all these colours are for.
+ *
+ * The floor is lower than a mark's: this is the edge of a shape the size of the
+ * canvas. `noir` is left out of the darker half, because its sea is near-black
+ * already and black itself is only four away from it.
+ */
+describe("every preset tells the world from what is outside it", () => {
+  const EDGE_FLOOR = 6;
+  const light = ([r, g, b]: Rgb) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  it.each(presets)("%s with palette %s", async (theme, palette) => {
+    const map = await masen({
+      region: ["CH"],
+      detail: "110m",
+      size: [10, 10],
+      theme,
+      ...(palette === null ? {} : { palette }),
+    });
+    const both = schemes(map.css);
+    for (const scheme of ["light", "dark"] as const) {
+      const tokens = both[scheme];
+      const where = `${theme}/${palette} ${scheme}`;
+      const sea = rgb(tokens["--sea"]) as Rgb;
+      const line = rgb(tokens["--surround-line"]) as Rgb;
+      expect(difference(line, sea), `${where}: the outline`).toBeGreaterThanOrEqual(30);
+      const darker = rgb(tokens["--surround-alt"]) as Rgb;
+      expect(light(darker), `${where}: darker is not`).toBeLessThan(light(sea));
+      if (!(theme === "noir" && palette === null)) {
+        expect(difference(darker, sea), `${where}: darker`).toBeGreaterThanOrEqual(EDGE_FLOOR);
+      }
+      // `minimal` has no ground of its own, so what is outside is the page.
+      if (tokens["--surround"] === "transparent") continue;
+      const lighter = rgb(tokens["--surround"]) as Rgb;
+      expect(light(lighter), `${where}: lighter is not`).toBeGreaterThan(light(sea));
+      expect(difference(lighter, sea), `${where}: lighter`).toBeGreaterThanOrEqual(EDGE_FLOOR);
+    }
+  });
+});
+
+/**
  * A weather icon in the `colour` style has no disc under it, so each colour
  * meets the land or the sea directly. The cloud's body is not in the list: it
  * is white on what may be white land, and its edge is what draws it.

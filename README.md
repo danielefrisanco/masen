@@ -39,7 +39,7 @@ for the places that show a card rather than play a video. All four are made by
 interface moves rather than left to go quietly out of date.
 
 **Or see what it draws first: [the gallery](https://danielefrisanco.github.io/masen/gallery.html)** —
-every committed snapshot on one page, sixty-eight of them, which is faster than
+every committed snapshot on one page, seventy-one of them, which is faster than
 reading any of what follows.
 
 A page over this library: pick a region, a projection, a theme, the layers you
@@ -61,7 +61,9 @@ click drops a pin, two draw an arrow, a sequence traces a route, and a click on
 a country highlights it. Every mark is stored as a longitude and a latitude
 rather than as a pixel, so changing the projection, the region or the canvas
 size moves the map underneath the marks and leaves them exactly where you put
-them — and they travel in the link with everything else. The Weather tab has
+them — and they travel in the link with everything else. The region list offers
+the world from four sides: centred on 0°, on 180°, and from above each pole. The
+Weather tab has
 gestures of its own: a click places a low or a high, and a row of clicks draws a
 [front](#weather-fronts).
 
@@ -128,13 +130,13 @@ in the wild.
 
 | Layer group | Feature class | Data attributes | Carries |
 |---|---|---|---|
-| `.mp-ocean` | `.mp-sea` | — | The sea as a shape, under everything |
+| `.mp-ocean` | `.mp-sea`, `.mp-surround` | `data-kind` | The sea as a shape, under everything |
 | `.mp-graticule` | `.mp-grid` | `data-kind` | Parallels, meridians, the equator and tropics |
 | `.mp-neighbours` | `.mp-neighbour` | `data-iso`, `data-name` | Surrounding countries drawn as context |
 | `.mp-land` | `.mp-country` | `data-iso`, `data-name`, `data-unseen` | Filled land polygons, one node per country, largest first |
 | `.mp-terrain` | `.mp-cover` | `data-kind` | Desert, mountain and glacier, tinted over the land |
 | `.mp-hydro` | `.mp-water` | `data-kind` | Lakes and rivers, drawn over the land |
-| `.mp-borders` | `.mp-border`, `.mp-hatch` | `data-kind`, `data-name` | Shared boundaries, each drawn once, over the hatched overlays they qualify |
+| `.mp-borders` | `.mp-border`, `.mp-hatch`, `.mp-outline` | `data-kind`, `data-name` | Shared boundaries, each drawn once, over the hatched overlays they qualify |
 | `.mp-roads` | `.mp-road` | `data-kind` | *Reserved* · motorway, trunk, primary |
 | `.mp-weather` | `.mp-isobar`, `.mp-pressure-band`, `.mp-wind`, `.mp-front` | `data-value`, `data-kind`, `data-depth`, `data-from`, `data-to`, `data-speed`, `data-id` | Isobars, the tint between them, the wind and the fronts, over the ground and under the names |
 | `.mp-places` | `.mp-place` | `data-name`, `data-iso`, `data-rank`, `data-pop` | Settlement dots, ranked 1–3 |
@@ -177,9 +179,10 @@ or region changes. `.mp-furniture` is the exception: a credit line or watermark
 is placed on the canvas in fixed user units and must not shift when the camera
 does, which is why it is a layer of its own and sits above everything else.
 
-`.mp-bg` and the `.mp-borders` group ship with `fill="none"`. That is structural,
-not stylistic: SVG's default fill is black, so a full-canvas rectangle or a line
-path with no theme applied would render as a black square and a filled blob.
+`.mp-bg`, `.mp-surround` and the `.mp-borders` group ship with `fill="none"`.
+That is structural, not stylistic: SVG's default fill is black, so a full-canvas
+rectangle or a line path with no theme applied would render as a black square and
+a filled blob.
 Presentation attributes have zero specificity, so any theme rule overrides them.
 
 Every layer group carries `mp-layer` alongside its own class, and **every one is
@@ -273,7 +276,7 @@ drawn land with the sea showing through.
 
 | | |
 |---|---|
-| Whole world | `world` |
+| Whole world, [centred on 0°](#centring-on-a-meridian) | `world` |
 | Europe | `europe`, `west-europe`, `east-europe`, `nordics`, `balkans`, `mediterranean` |
 | Americas | `north-america`, `central-america`, `caribbean`, `south-america` |
 | Africa | `africa`, `north-africa`, `west-africa`, `east-africa`, `southern-africa` |
@@ -450,6 +453,7 @@ every theme in the wild.
 | `--font` / `--label-size` / `--place-label-size` | Type |
 | `--label-halo` / `--label-halo-width` | The casing drawn behind label text |
 | `--road` `--anno` `--anno-ink` `--furniture-ink` | *Reserved* — set them now, they start working when their layer lands |
+| `--surround` `--surround-alt` `--surround-line` | Outside the world, and the line round it |
 | `--graticule` `--graticule-width` `--equator` | *Reserved* — the grid, the equator and the tropics |
 | `--desert` `--forest` `--mountain` `--glacier` | *Reserved* — land cover |
 | `--sea-ink` | *Reserved* — names of seas, gulfs and straits |
@@ -715,6 +719,27 @@ polygon with a hole for every continent, and half again the size of the rest of
 the bundle. It is clipped to the canvas before it is drawn, so an inland frame
 emits nothing at all rather than a megabyte of coastline nobody can see.
 
+### The edge of the world
+
+```ts
+await masen({ region: "world", projection: "orthographic", surround: "darker" });
+```
+
+A globe, or a flat map of the whole world, does not fill its canvas. What is
+left over is told apart from the sea in one of three ways:
+
+| `surround` | |
+|---|---|
+| `lighter` | Painted in `--surround`. The default |
+| `darker` | Painted in `--surround-alt` |
+| `outline` | Left alone, with a line round the world in `--surround-line` |
+
+It is a shape of its own, `.mp-surround`, or `.mp-outline` for the line, drawn
+for a globe or a map of the whole world, and only where the frame shows the edge.
+A flat map of one region is the same whatever this says. On the themes with a
+paper ground, `lighter` is that ground.
+`SURROUNDS` is exported.
+
 ### Ground that is desert where it is desert
 
 ```ts
@@ -808,6 +833,7 @@ pole is a place.
 ```ts
 await masen({ region: "world", projection: "equal-earth", center: 160 });
 await masen({ region: "world", projection: "orthographic", center: [100, 20] });
+await masen({ region: "world", projection: "orthographic", center: [0, 90] }); // the North Pole
 ```
 
 Overrides the automatic centring of the section above.
@@ -815,10 +841,13 @@ Overrides the automatic centring of the section above.
 **This is the projection's axis, not the middle of the canvas.** `fitExtent`
 still frames the region wherever the rotation puts it, so what moves is how far
 the meridians fan, how much the map shears and which way is up — not where your
-subject sits on the paper.
+subject sits on the paper. A globe of the whole world is the exception: it is
+fitted to its disc, so all of the globe is on the canvas whichever way it faces.
 
 It also beats the 180° rule, which is the point: a Pacific-centred world map is
-exactly the thing no automatic rule will ever hand you.
+exactly the thing no automatic rule will ever hand you. Centred on 180° exactly,
+the map is cut along 0°, through Britain, France, Spain and West Africa. Centred
+on 150° the cut falls in the Atlantic and crosses only Greenland.
 
 A latitude is taken only by a projection that turns in both axes —
 `orthographic`. Passing one to a cylinder or a cone throws, rather than quietly
@@ -887,7 +916,8 @@ disc as the near one, so a pin at 160°W lands squarely on Angola on an
 Africa-centred orthographic, and nothing about the markup would say it was
 wrong. They are caught by round trip: `invert()` answers with the near side by
 construction, so a coordinate that comes back as itself was visible and one that
-comes back as somewhere else was not.
+comes back as somewhere else was not. The cities and the names of the seas are
+held to the same test.
 
 A coordinate that survives that but lands outside the canvas is *drawn*,
 carrying `data-fit="0"`. It is a real place the camera simply is not pointed at,
@@ -1534,7 +1564,7 @@ is now checked to carry visible paint with its stylesheet stripped out.
 npm run gallery   # → gallery.html, every snapshot on one page
 ```
 
-A directory of sixty-eight SVG files is not something anyone opens either, so
+A directory of seventy-one SVG files is not something anyone opens either, so
 `npm run gallery` builds a contact sheet: all of them inline, in the browser, at
 a size where a flat choropleth or a black square is obvious at a glance. What
 each map is said to demonstrate is **read back off the markup** rather than off

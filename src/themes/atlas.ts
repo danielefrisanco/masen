@@ -14,6 +14,9 @@ export const atlas = compose({
   tokens: `
   --bg: #A8C0CC;
   --sea: #A8C0CC;
+  --surround: #F4F0E7;
+  --surround-alt: #7E9BAA;
+  --surround-line: #3A342A;
   --land: #F2EAD8;
   --land-edge: #C9BFA6;
   --land-edge-width: 0.8;
@@ -70,6 +73,9 @@ export const atlas = compose({
   dark: `
   --bg: #101D26;
   --sea: #101D26;
+  --surround: #1F303C;
+  --surround-alt: #04090D;
+  --surround-line: #DDE6EA;
   --land: #2C2A24;
   --land-edge: #4A4437;
   --border: #938872;

@@ -119,7 +119,72 @@ describe("the form", () => {
   });
 });
 
+describe("the region list", () => {
+  const holding = (value: string) =>
+    [...host.querySelectorAll("select")].find((s) => [...s.options].some((o) => o.value === value))!;
+  const choose = (list: HTMLSelectElement, value: string) => {
+    list.value = value;
+    list.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+
+  it("offers the world from four sides, and every other region once", () => {
+    build();
+    const labels = [...holding("world").options].map((o) => o.textContent);
+    expect(labels.filter((label) => label!.startsWith("world"))).toEqual([
+      "world — centred on 0°",
+      "world — centred on 180°",
+      "world — north pole",
+      "world — south pole",
+    ]);
+    expect(labels).toHaveLength(REGION_PRESET_NAMES.length + 3 + 1);
+  });
+
+  it("turns the map to a globe for a pole, and leaves it alone otherwise", () => {
+    const changes = build({ projection: "mercator" });
+    choose(holding("world"), "world:180");
+    expect(changes).toHaveBeenLastCalledWith({ region: "world", view: "180" });
+    choose(holding("world"), "world:north");
+    expect(changes).toHaveBeenLastCalledWith({
+      region: "world",
+      view: "north",
+      projection: "orthographic",
+    });
+    choose(holding("world"), "europe");
+    expect(changes).toHaveBeenLastCalledWith({ region: "europe", view: "" });
+  });
+
+  it("shows the view that is on, and leaves the pole with the globe", () => {
+    const pole = { region: "world", view: "south", projection: "orthographic" } as const;
+    const changes = build(pole);
+    expect(holding("world").value).toBe("world:south");
+    choose(holding("equal-earth"), "equal-earth");
+    expect(changes).toHaveBeenLastCalledWith({ projection: "equal-earth", view: "" });
+    // 180° is a meridian, which every projection can be centred on.
+    const turned = build({ region: "world", view: "180", projection: "orthographic" });
+    choose(holding("equal-earth"), "equal-earth");
+    expect(turned).toHaveBeenLastCalledWith({ projection: "equal-earth", view: "180" });
+  });
+});
+
 describe("controls that come and go", () => {
+  it("asks what is outside the world only where a map can show it", () => {
+    const offered = () => host.textContent!.includes("Outside the world");
+    build({ region: "europe", projection: "mercator" });
+    expect(offered()).toBe(false);
+    build({ region: "world", projection: "mercator" });
+    expect(offered()).toBe(true);
+    const changes = build({ region: "RU", projection: "orthographic" });
+    expect(offered()).toBe(true);
+    const list = [...host.querySelectorAll("select")].find((s) =>
+      [...s.options].some((o) => o.value === "outline"),
+    )!;
+    expect([...list.options].map((o) => o.value)).toEqual(["lighter", "darker", "outline"]);
+    expect(list.value).toBe("lighter");
+    list.value = "darker";
+    list.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(changes).toHaveBeenCalledWith({ surround: "darker" });
+  });
+
   it("offers degree labels only with the grid they annotate", () => {
     build({ graticule: false });
     expect([...host.querySelectorAll(".check span")].map((s) => s.textContent)).not.toContain(

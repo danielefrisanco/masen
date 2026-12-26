@@ -91,6 +91,52 @@ const GALLERY: ReadonlyArray<readonly [string, MapOptions]> = [
     "south-america-orthographic",
     { region: "south-america", projection: "orthographic", theme: "atlas", size: [800, 800] },
   ],
+  // The whole world on a globe, facing Asia. The Americas are behind it, and
+  // none of their cities may be drawn.
+  [
+    "world-globe",
+    {
+      region: "world",
+      projection: "orthographic",
+      center: [100, 10],
+      detail: "110m",
+      theme: "atlas",
+      sea: true,
+      size: [800, 800],
+      title: "The world on a globe, facing Asia",
+    },
+  ],
+  // The same globe turned to face each pole, as the tool's region list offers.
+  // The three globes also show the three ways to tell the world from its ground.
+  [
+    "world-north-pole",
+    {
+      region: "world",
+      projection: "orthographic",
+      center: [0, 90],
+      detail: "110m",
+      theme: "blueprint",
+      sea: true,
+      surround: "darker",
+      size: [800, 800],
+      title: "The world from above the North Pole",
+    },
+  ],
+  [
+    "world-south-pole",
+    {
+      region: "world",
+      projection: "orthographic",
+      center: [0, -90],
+      detail: "110m",
+      theme: "atlas",
+      palette: "patina",
+      sea: true,
+      surround: "outline",
+      size: [800, 800],
+      title: "The world from above the South Pole",
+    },
+  ],
   [
     "west-europe-cities",
     {

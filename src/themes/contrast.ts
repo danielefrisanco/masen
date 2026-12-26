@@ -24,6 +24,9 @@ export const contrast = compose({
   tokens: `
   --bg: #E8E8E8;
   --sea: #E8E8E8;
+  --surround: #FFFFFF;
+  --surround-alt: #C4C4C4;
+  --surround-line: #000000;
   --land: #FFFFFF;
   --land-edge: #000000;
   --land-edge-width: 2;
@@ -123,6 +126,9 @@ export const contrast = compose({
   dark: `
   --bg: #171717;
   --sea: #171717;
+  --surround: #333333;
+  --surround-alt: #000000;
+  --surround-line: #FFFFFF;
   --land: #000000;
   --land-edge: #FFFFFF;
   --border: #FFFFFF;

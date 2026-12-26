@@ -10,6 +10,9 @@ export const slate = `
 .mp {
   --bg: #EDEFF2;
   --sea: #CFDCE7;
+  --surround: #EDEFF2;
+  --surround-alt: #A3B5C4;
+  --surround-line: #333D47;
   --land: #DCE0E6;
   --land-edge: #B6BFC9;
   --border: #8B95A3;

@@ -208,6 +208,36 @@ describe("invert", () => {
     expect(globe.invert([998, 998])).toBeNull();
   });
 
+  it("keeps a globe of the whole world on the canvas, whichever way it is turned", async () => {
+    // Fitted to the land, the empty side of the Pacific was pushed off the edge.
+    for (const center of [[0, 0], [135, 5], [-80, 15], [180, 0], [0, 90], [0, -90]] as const) {
+      const globe = await masen({
+        region: "world",
+        detail: "110m",
+        projection: "orthographic",
+        size: [900, 600],
+        center,
+      });
+      const middle = globe.project([...center]) as [number, number];
+      expect(middle[0], String(center)).toBeCloseTo(450, 0);
+      expect(middle[1], String(center)).toBeCloseTo(300, 0);
+      for (const edge of [[450, 1], [450, 599], [1, 300], [899, 300]] as const) {
+        expect(globe.invert([...edge]), `${center} at ${edge}`).toBeNull();
+      }
+    }
+  });
+
+  it("still frames a region that is not the whole world by its land", async () => {
+    // Antarctica goes all the way round in longitude and is not a whole globe.
+    const map = await masen({
+      region: "antarctica",
+      detail: "110m",
+      projection: "orthographic",
+      size: [900, 600],
+    });
+    expect(map.invert([5, 5])).not.toBeNull();
+  });
+
   // The general form of the same promise, which does not depend on knowing
   // where the limb falls: whatever invert() does answer, the map has to put
   // back where it was found. A grid over a globe crosses the limb in every

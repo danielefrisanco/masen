@@ -378,6 +378,9 @@ export interface Pressure {
   readonly wind?: boolean;
 }
 
+/** How the world is told from what is outside it; see {@link MapOptions.surround}. */
+export type Surround = "lighter" | "darker" | "outline";
+
 /** What a front is, which decides its marks and its colour. */
 export type FrontKind = "cold" | "warm" | "occluded" | "stationary";
 
@@ -625,12 +628,14 @@ export interface MapOptions {
    * projection is faithful — how far the meridians fan, which way is up, how
    * much the map shears — and not where the subject sits on the paper. Left
    * off, it is the middle of the region, except on a world map, which stays
-   * Atlantic-centred because that is the world map everyone has seen.
+   * Atlantic-centred because that is the world map everyone has seen. A globe
+   * of the whole world is fitted to its disc instead, whichever way it faces.
    *
    * A latitude is accepted only by projections that turn in both axes
-   * (`orthographic`). Tilting a cylinder or a cone off the equator makes an
-   * oblique aspect, which is a different map rather than a recentred one, so
-   * asking for one throws rather than quietly obliging.
+   * (`orthographic`), where `[0, 90]` looks down on the North Pole. Tilting a
+   * cylinder or a cone off the equator makes an oblique aspect, which is a
+   * different map rather than a recentred one, so asking for one throws rather
+   * than quietly obliging.
    */
   readonly center?: number | Position;
   /** @default [1000, 1000] */
@@ -848,6 +853,18 @@ export interface MapOptions {
    * of the rest of the bundle.
    */
   readonly sea?: boolean;
+  /**
+   * How the world is told from what is outside it, on a globe or a flat map of
+   * the whole world. A flat map of one region is the same whatever this says,
+   * and so is a globe too close for its edge to be in the frame.
+   *
+   * `"lighter"` and `"darker"` paint everything outside the world, from
+   * `--surround` and `--surround-alt`. `"outline"` leaves the ground
+   * alone and draws a line round the world instead.
+   *
+   * @default "lighter"
+   */
+  readonly surround?: Surround;
   /**
    * Tint the ground by what it is — desert, mountain, glacier.
    *

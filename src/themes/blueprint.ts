@@ -17,6 +17,9 @@ export const blueprint = compose({
   tokens: `
   --bg: #10395E;
   --sea: #10395E;
+  --surround: #1C5284;
+  --surround-alt: #092440;
+  --surround-line: #DDE6EA;
   --land: #17466F;
   --land-edge: #BCD9F0;
   --land-edge-width: 0.6;
@@ -73,6 +76,8 @@ export const blueprint = compose({
   dark: `
   --bg: #081F35;
   --sea: #081F35;
+  --surround: #143A5C;
+  --surround-alt: #020B15;
   --land: #0D2B47;
   --land-edge: #7FA8C9;
   --border: #B9D6EF;

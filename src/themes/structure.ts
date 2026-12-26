@@ -55,6 +55,11 @@ export const STRUCTURE = `
 
 .mp .mp-sea { fill: var(--sea); stroke: none; }
 
+/* Outside the world. The line's width is a literal, like a front's. */
+.mp .mp-surround { fill: var(--surround); stroke: none; }
+.mp .mp-surround[data-kind="darker"] { fill: var(--surround-alt); }
+.mp .mp-outline { fill: none; stroke: var(--surround-line); stroke-width: 1.6; }
+
 .mp .mp-grid {
   fill: none;
   stroke: var(--graticule);

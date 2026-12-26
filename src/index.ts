@@ -1,7 +1,8 @@
 import { geoBounds, geoContains, geoPath } from "d3-geo";
 import { assignBins, DEFAULT_BINS } from "./bins.js";
+import { resolveSurround, surroundLayer } from "./surround.js";
 import { WEATHER_ICON_STYLES, isWeatherIconStyle } from "./weather-icons.js";
-import { arrowLayer, calloutLayer, pinLayer, routeLayer } from "./annotations.js";
+import { arrowLayer, calloutLayer, locate, pinLayer, routeLayer } from "./annotations.js";
 import { frontLayer } from "./fronts.js";
 import { markBoxes, weatherLayer } from "./weather.js";
 import { compassLayer, creditBox, creditLayer, scaleLayer } from "./furniture.js";
@@ -24,7 +25,7 @@ import {
 } from "./labels.js";
 import { heightsFor, prisms, type PrismInput } from "./prism.js";
 import { politicalFill } from "./political.js";
-import { createProjection, resolveCentre } from "./projections.js";
+import { createProjection, resolveCentre, showsWorldEdge } from "./projections.js";
 import { expandPreset, isRegionPreset, presetLabel } from "./regions.js";
 import { referencedFilters } from "./filters.js";
 import { referencedMarkers } from "./markers.js";
@@ -103,6 +104,7 @@ export { PATTERN_NAMES } from "./patterns.js";
 export { ANCHORS, isAnchor } from "./furniture.js";
 export type { Distortion } from "./distortion.js";
 export { FRONT_KINDS } from "./fronts.js";
+export { SURROUNDS } from "./surround.js";
 export { ICONS, ICON_NAMES, ICON_GRID, isIconName } from "./icons.js";
 export {
   WEATHER_ICON_NAMES,
@@ -143,6 +145,7 @@ export type {
   Detail,
   Front,
   FrontKind,
+  Surround,
   GeoJsonFeatureCollection,
   Graticule,
   MapOptions,
@@ -631,6 +634,16 @@ export async function masen(options: MapOptions): Promise<MapResult> {
     if (shapes.length > 0) content.set("ocean", shapes);
   }
 
+  // Outside the world, where the frame shows any of it. Checked whether or not
+  // it is drawn, like every option.
+  const surround = resolveSurround(options.surround);
+  const outside = wants("ocean") && showsWorldEdge(projectionName, frame.bounds)
+    ? surroundLayer(surround, projection, path, [width, height])
+    : { ground: [], outline: [] };
+  if (outside.ground.length > 0) {
+    content.set("ocean", [...outside.ground, ...(content.get("ocean") ?? [])]);
+  }
+
   /**
    * Land cover, over the land and under the water.
    *
@@ -1075,7 +1088,9 @@ export async function masen(options: MapOptions): Promise<MapResult> {
       ) {
         continue;
       }
-      const point = projection([place.position[0], place.position[1]]);
+      // Put back through `invert()`, as a pin is: a globe answers a city behind it
+      // with a pixel on the near side, which drew Tokyo in Saudi Arabia.
+      const point = locate(place.position, projectPoint, invertPoint);
       if (point === null) continue;
       const [x, rawY] = point;
       // A dot belongs on the surface it marks, so it rides up with its prism.
@@ -1359,6 +1374,11 @@ export async function masen(options: MapOptions): Promise<MapResult> {
       highlightedNames,
       annotated ? [...marks.labels, ...captions.labels] : [],
     );
+
+  // The line round the world goes over the land it cuts off and under the names.
+  if (outside.outline.length > 0) {
+    content.set("borders", [...(content.get("borders") ?? []), ...outside.outline]);
+  }
 
   const body: SvgNode[] = [
     // `fill="none"` is structural, not stylistic. SVG's default fill is

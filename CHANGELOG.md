@@ -16,9 +16,9 @@ wrong while the version number still says they may be.
 attribute, or a token is a breaking change, exactly like changing a function
 signature — themes in the wild depend on those names.
 
-## [Unreleased]
+## [0.22.0] — 2026-12-26
 
-**A chart can have its fronts.**
+**A chart can have its fronts, and a globe its edge.**
 
 ### Added
 
@@ -26,19 +26,45 @@ signature — themes in the wild depend on those names.
   the places you name, with triangles and half-circles along it. The marks stand
   on the left of the line as it is written, which is the way the front moves when
   it is written from the low outward north of the equator; `flip` turns them
-  round. They need no pressure centres.
+  round. They need no pressure centres. `FRONT_KINDS` is exported.
 - **Fronts in the tool's Weather tab**: choose a kind, click along the line and
   finish it. They are carried in the link.
 - **New tokens** `--front-cold`, `--front-warm` and `--front-occluded`, which
   every bundled theme and palette sets, and three new classes, `mp-front`,
   `mp-front-line` and `mp-front-pip`.
-- **Two gallery maps**, `europe-fronts`, with all four on one invented chart, and
-  `tasman-fronts`, a pair south of the equator with `flip`.
+- **Three more views of the world in the tool's region list**: centred on 180°,
+  and from above each pole. The poles are drawn on a globe, so choosing one
+  switches the projection. Carried in the link as `view=`.
+- **`surround`: how the world is told from what is outside it**, on a globe or a
+  flat map of the whole world. `lighter` (the default) and `darker` paint what is
+  outside, and `outline` draws a line round the world. In the tool, under Look,
+  where a map can show the edge. Three new tokens, `--surround`,
+  `--surround-alt` and `--surround-line`, which every bundled theme and
+  palette sets, and two new classes, `mp-surround` and `mp-outline`. `SURROUNDS`
+  is exported.
+- **Five gallery maps**: `europe-fronts`, with all four on one invented chart;
+  `tasman-fronts`, a pair south of the equator with `flip`; `world-globe`,
+  `world-north-pole` and `world-south-pole`.
 
 ### Changed
 
 - With fronts on the map, the isobar values and the wind arrows keep clear of
   them. A map without fronts is drawn exactly as before.
+- The tool's region list says `world — centred on 0°`, since that is the view it
+  is. The preset is still `world`, in the library and in links.
+- **A map that shows the edge of the world paints what is outside it.** On six
+  themes and palettes the sea and the canvas are one colour, so a globe had no
+  visible edge. A flat map of one region is drawn exactly as before.
+- **A globe of the whole world is fitted to its disc**, not to the land on it.
+  Some views had one side cut off, and every one moves a little.
+
+### Fixed
+
+- **Cities behind a globe are no longer drawn on the front of it.** A world map in
+  `orthographic` put Tokyo in Saudi Arabia and Canberra off South Africa. Pins
+  and sea names were already checked for this; the cities were not.
+- A pin exactly on a pole was dropped in `albers` and `conic-conformal`, as if it
+  were on the far side.
 
 ### Removed
 

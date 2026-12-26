@@ -14,6 +14,9 @@ export const minimal = compose({
   tokens: `
   --bg: transparent;
   --sea: #DCE7EC;
+  --surround: transparent;
+  --surround-alt: #B4C6CF;
+  --surround-line: #5A6870;
   --land: #D8D8D2;
   --land-edge: #FFFFFF;
   --land-edge-width: 0.5;
@@ -70,6 +73,8 @@ export const minimal = compose({
   dark: `
   --land: #2E3134;
   --sea: #16242C;
+  --surround-alt: #070D11;
+  --surround-line: #C4CFD5;
   --land-edge: #16181A;
   --border: #6E747A;
   --accent: #E2694A;
