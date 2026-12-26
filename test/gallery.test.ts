@@ -106,6 +106,33 @@ const GALLERY: ReadonlyArray<readonly [string, MapOptions]> = [
       title: "The world on a globe, facing Asia",
     },
   ],
+  // The same globe turned to face each pole, as the tool's region list offers.
+  [
+    "world-north-pole",
+    {
+      region: "world",
+      projection: "orthographic",
+      center: [0, 90],
+      detail: "110m",
+      theme: "minimal",
+      sea: true,
+      size: [800, 800],
+      title: "The world from above the North Pole",
+    },
+  ],
+  [
+    "world-south-pole",
+    {
+      region: "world",
+      projection: "orthographic",
+      center: [0, -90],
+      detail: "110m",
+      theme: "minimal",
+      sea: true,
+      size: [800, 800],
+      title: "The world from above the South Pole",
+    },
+  ],
   [
     "west-europe-cities",
     {

@@ -39,6 +39,8 @@ const VOCABULARY: Vocabulary = {
 
 const CHOSEN: Config = {
   region: "GR,TR,BG",
+  // Only `world` has views, so this one can only be the default here.
+  view: "",
   projection: "mercator",
   theme: "atlas",
   palette: "patina",
@@ -159,6 +161,43 @@ describe("fronts in the URL", () => {
     const { fronts } = round(`front=${Array(50).fill(line).join("|")}`);
     expect(fronts).toHaveLength(20);
     expect(fronts[0]?.through).toHaveLength(50);
+  });
+});
+
+describe("the views of the world", () => {
+  const read = (query: string) => decode(query, VOCABULARY);
+
+  it("travel in the link, and reach the library as a centre", () => {
+    const turned = read("region=world&view=180");
+    expect(encode(turned)).toContain("view=180");
+    expect(toOptions(turned).center).toBe(180);
+    expect(toOptions(read("region=world&view=north&projection=orthographic")).center).toEqual([0, 90]);
+    expect(toOptions(read("region=world&view=south&projection=orthographic")).center).toEqual([0, -90]);
+    // The world as it always was says nothing about a centre.
+    expect(toOptions(read("region=world"))).not.toHaveProperty("center");
+  });
+
+  it("are dropped where the library would refuse them", async () => {
+    for (const query of [
+      "region=world&view=north&projection=mercator",
+      "region=europe&view=180",
+      "region=FR,DE&view=south&projection=orthographic",
+      "region=world&view=toString",
+      "region=world&view=90",
+    ]) {
+      const config = read(query);
+      expect(config.view, query).toBe("");
+      expect(toOptions(config), query).not.toHaveProperty("center");
+    }
+  });
+
+  it("draw on every projection they are offered on", async () => {
+    for (const projection of VOCABULARY.projections) {
+      await masen(toOptions(read(`region=world&view=180&projection=${projection}`)));
+    }
+    for (const view of ["north", "south"]) {
+      await masen(toOptions(read(`region=world&view=${view}&projection=orthographic`)));
+    }
   });
 });
 

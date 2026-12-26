@@ -3,7 +3,7 @@
  *
  * The gallery exists because this project has three times shipped a map that
  * every string assertion passed and no one had looked at. Committing the SVGs
- * only half solves that: a directory of sixty-nine files is not something anyone
+ * only half solves that: a directory of seventy-one files is not something anyone
  * opens either. This puts them on one page, in the browser, at a size where a
  * flat choropleth or a black square is obvious at a glance.
  *

@@ -39,7 +39,7 @@ for the places that show a card rather than play a video. All four are made by
 interface moves rather than left to go quietly out of date.
 
 **Or see what it draws first: [the gallery](https://danielefrisanco.github.io/masen/gallery.html)** —
-every committed snapshot on one page, sixty-nine of them, which is faster than
+every committed snapshot on one page, seventy-one of them, which is faster than
 reading any of what follows.
 
 A page over this library: pick a region, a projection, a theme, the layers you
@@ -273,7 +273,7 @@ drawn land with the sea showing through.
 
 | | |
 |---|---|
-| Whole world | `world` |
+| Whole world, [centred on 0°](#centring-on-a-meridian) | `world` |
 | Europe | `europe`, `west-europe`, `east-europe`, `nordics`, `balkans`, `mediterranean` |
 | Americas | `north-america`, `central-america`, `caribbean`, `south-america` |
 | Africa | `africa`, `north-africa`, `west-africa`, `east-africa`, `southern-africa` |
@@ -1535,7 +1535,7 @@ is now checked to carry visible paint with its stylesheet stripped out.
 npm run gallery   # → gallery.html, every snapshot on one page
 ```
 
-A directory of sixty-nine SVG files is not something anyone opens either, so
+A directory of seventy-one SVG files is not something anyone opens either, so
 `npm run gallery` builds a contact sheet: all of them inline, in the browser, at
 a size where a flat choropleth or a black square is obvious at a glance. What
 each map is said to demonstrate is **read back off the markup** rather than off

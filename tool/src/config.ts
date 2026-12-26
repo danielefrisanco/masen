@@ -1,6 +1,9 @@
 import type { Cover, Water, MapOptions } from "../../src/index.js";
 import { decodeMarks, encodeMarks, MARK_KEYS, NO_MARKS, type Marks } from "./marks.js";
 
+/** The side of the world a world map shows: Greenwich, 180°, or a pole. */
+export type WorldView = "" | "180" | "north" | "south";
+
 /**
  * Everything the tool can be told, and the URL it turns into.
  *
@@ -35,6 +38,8 @@ import { decodeMarks, encodeMarks, MARK_KEYS, NO_MARKS, type Marks } from "./mar
 export interface Config extends Marks {
   /** A preset name, or a comma-separated list of ISO codes. */
   region: string;
+  /** Which side of the world a `world` map faces. "" is Greenwich. */
+  view: WorldView;
   projection: string;
   theme: string;
   /** "" means no palette — the theme's own colours. */
@@ -116,6 +121,7 @@ export interface Config extends Marks {
 export const DEFAULTS: Config = {
   ...NO_MARKS,
   region: "west-europe",
+  view: "",
   projection: "conic-conformal",
   theme: "minimal",
   palette: "",
@@ -145,6 +151,28 @@ export const DEFAULTS: Config = {
   shading: false,
   wind: false,
 };
+
+/** The views of the world beside the usual one, and where each is centred. */
+const WORLD_VIEWS: Readonly<Record<Exclude<WorldView, "">, number | readonly [number, number]>> = {
+  "180": 180,
+  north: [0, 90],
+  south: [0, -90],
+};
+
+/** The one projection the library will turn to face a pole. */
+export const GLOBE = "orthographic";
+
+/**
+ * The view a config can really draw, which is not always the one it holds.
+ *
+ * Only `world` has views, and only a globe can face a pole: asking the library
+ * for any other projection centred on one throws, and takes the map with it.
+ */
+export function viewOf(config: Pick<Config, "region" | "projection" | "view">): WorldView {
+  if (config.region !== "world") return "";
+  const pole = config.view === "north" || config.view === "south";
+  return pole && config.projection !== GLOBE ? "" : config.view;
+}
 
 const COVERS: readonly Cover[] = ["desert", "mountain", "glacier"];
 const WATERS: readonly Water[] = ["lake", "river"];
@@ -249,6 +277,9 @@ export function decode(search: string, vocabulary: Vocabulary): Config {
     config.region = region;
   }
   pick("projection", vocabulary.projections);
+  const view = params.get("view");
+  if (view !== null && Object.hasOwn(WORLD_VIEWS, view)) config.view = view as WorldView;
+  config.view = viewOf(config);
   pick("theme", vocabulary.themes);
   pick("palette", ["", ...vocabulary.palettes]);
   pick("typeface", ["", ...vocabulary.typefaces]);
@@ -357,9 +388,12 @@ export function toOptions(config: Config): MapOptions {
     tokens["--land-edge-width"] = String(config.landEdgeWidth);
   }
 
+  const view = viewOf(config);
+
   return {
     region: (codes ?? config.region) as MapOptions["region"],
     projection: config.projection as MapOptions["projection"],
+    ...(view === "" ? {} : { center: WORLD_VIEWS[view] as NonNullable<MapOptions["center"]> }),
     detail: config.detail,
     size: [config.width, config.height],
     theme: config.theme as MapOptions["theme"],

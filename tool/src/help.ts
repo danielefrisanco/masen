@@ -118,6 +118,11 @@ export const HELP: Readonly<Record<string, readonly HelpEntry[]>> = {
 
   region: [
     {
+      title: "Four views of the world",
+      body:
+        "Centred on 0° is the usual one, with the Atlantic in the middle. Centred on 180° puts the Pacific there and splits Europe and Africa between the two edges. The poles are drawn on a globe, so choosing one switches the projection to orthographic, and choosing another projection goes back to 0°.",
+    },
+    {
       title: "Presets and codes",
       body:
         "A preset is a saved list of countries — nothing you could not have picked by hand. They overlap on purpose: Turkey is in Europe, the Balkans and the Middle East, because a region is a frame someone wants and not a division of the world.",

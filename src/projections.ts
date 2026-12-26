@@ -22,6 +22,13 @@ interface Centre {
   readonly lat: number;
 }
 
+/**
+ * How much of the pole-to-pole distance a region covers before it is the whole
+ * world. The world's land runs from the South Pole to 84° north; the tallest
+ * single country, Chile or Russia, stays under a third of that.
+ */
+const GLOBAL_HEIGHT = 150;
+
 /** A projection that has not yet been fitted to a region. */
 type ProjectionFactory = (
   bounds: [[number, number], [number, number]],
@@ -174,11 +181,20 @@ export function createProjection(
 ): GeoProjection {
   const projection = PROJECTIONS[name](frame.bounds, centre);
 
+  // A globe of the whole world is fitted to its disc rather than to its land.
+  // The land facing the reader is rarely round — the Pacific has almost none —
+  // so fitting to it pushed the empty side of the globe off the canvas.
+  const [[, south], [, north]] = frame.bounds;
+  const wholeGlobe =
+    TWO_AXIS.has(name) &&
+    longitudeSpan(frame.bounds) >= GLOBAL_SPAN &&
+    north - south >= GLOBAL_HEIGHT;
+
   return projection.fitExtent(
     [
       [padding, padding + headroom],
       [width - padding, height - padding],
     ],
-    frame.geometry as never,
+    (wholeGlobe ? { type: "Sphere" } : frame.geometry) as never,
   );
 }

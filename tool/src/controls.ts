@@ -1,5 +1,6 @@
 import type { CountryName } from "../../src/index.js";
-import type { Config } from "./config.js";
+import { GLOBE, viewOf } from "./config.js";
+import type { Config, WorldView } from "./config.js";
 import type { Notes } from "./notes.js";
 import { helpFor } from "./help.js";
 import { FRONT_KINDS } from "../../src/index.js";
@@ -132,6 +133,29 @@ const WEATHER_ICON_LABELS: Readonly<Record<string, string>> = {
 
 const named = (names: readonly string[]): { value: string; label: string }[] =>
   names.map((name) => ({ value: name, label: name }));
+
+/**
+ * The world, once for each way of looking at it.
+ *
+ * To the library these are one region and a centre, so each is listed under
+ * `world` with its view after a colon, and choosing one sets both. A pole sets
+ * the projection as well, since only a globe can face one. The preset's own name
+ * stays `world`: it is the library's, and it is in every link already shared.
+ */
+const WORLDS: readonly { value: string; label: string; view: WorldView }[] = [
+  { value: "world", label: "world — centred on 0°", view: "" },
+  { value: "world:180", label: "world — centred on 180°", view: "180" },
+  { value: "world:north", label: "world — north pole", view: "north" },
+  { value: "world:south", label: "world — south pole", view: "south" },
+];
+
+/** What choosing an entry in the region list changes. */
+function chooseRegion(value: string): Partial<Config> {
+  const world = WORLDS.find((entry) => entry.value === value);
+  if (world === undefined) return { region: value === "__pick" ? "FR,DE,IT" : value, view: "" };
+  const pole = world.view === "north" || world.view === "south";
+  return { region: "world", view: world.view, ...(pole ? { projection: GLOBE } : {}) };
+}
 
 function checkbox(
   label: string,
@@ -329,9 +353,18 @@ export function buildForm(
   regions.className = "stack";
   regions.append(
     select(
-      [...named(vocabulary.regions), { value: "__pick", label: "pick countries…" }],
-      isPreset ? config.region : "__pick",
-      (value) => onChange({ region: value === "__pick" ? "FR,DE,IT" : value }),
+      [
+        ...vocabulary.regions.flatMap((name): readonly { value: string; label: string }[] =>
+          name === "world" ? WORLDS : [{ value: name, label: name }],
+        ),
+        { value: "__pick", label: "pick countries…" },
+      ],
+      !isPreset
+        ? "__pick"
+        : config.region === "world"
+          ? WORLDS.find((entry) => entry.view === config.view)!.value
+          : config.region,
+      (value) => onChange(chooseRegion(value)),
     ),
   );
   if (!isPreset) {
@@ -376,8 +409,10 @@ export function buildForm(
     group("Frame", [
       field(
         "Projection",
-        select(named(vocabulary.projections), config.projection, (value) =>
-          onChange({ projection: value }),
+        // Leaving the globe leaves the pole too, and the region list then says
+        // which world is being shown instead.
+        select(named(vocabulary.projections), config.projection, (projection) =>
+          onChange({ projection, view: viewOf({ ...config, projection }) }),
         ),
         undefined,
         "projection",

@@ -219,14 +219,16 @@ describe("pins", () => {
       [[Number.NaN, 0], /finite/],
     ];
     for (const [at, message] of bad) {
-      await expect(masen({ region: "west-europe", pins: [{ at }] })).rejects.toThrow(message);
+      await expect(
+        masen({ region: "west-europe", detail: "110m", pins: [{ at }] }),
+      ).rejects.toThrow(message);
     }
     // The mistake that actually happens gets told what it was.
     await expect(
-      masen({ region: "west-europe", pins: [{ at: [48.86, 2.35] as never }] }),
+      masen({ region: "west-europe", detail: "110m", pins: [{ at: [48.86, 2.35] as never }] }),
     ).resolves.toBeDefined();
     await expect(
-      masen({ region: "west-europe", pins: [{ at: [48.86, 102.35] }] }),
+      masen({ region: "west-europe", detail: "110m", pins: [{ at: [48.86, 102.35] }] }),
     ).rejects.toThrow(/\[lon, lat\], not \[lat, lon\]/);
   });
 

@@ -32,13 +32,21 @@ signature — themes in the wild depend on those names.
 - **New tokens** `--front-cold`, `--front-warm` and `--front-occluded`, which
   every bundled theme and palette sets, and three new classes, `mp-front`,
   `mp-front-line` and `mp-front-pip`.
-- **Three gallery maps**: `europe-fronts`, with all four on one invented chart;
-  `tasman-fronts`, a pair south of the equator with `flip`; and `world-globe`.
+- **Three more views of the world in the tool's region list**: centred on 180°,
+  and from above each pole. The poles are drawn on a globe, so choosing one
+  switches the projection. Carried in the link as `view=`.
+- **Five gallery maps**: `europe-fronts`, with all four on one invented chart;
+  `tasman-fronts`, a pair south of the equator with `flip`; `world-globe`,
+  `world-north-pole` and `world-south-pole`.
 
 ### Changed
 
 - With fronts on the map, the isobar values and the wind arrows keep clear of
   them. A map without fronts is drawn exactly as before.
+- The tool's region list says `world — centred on 0°`, since that is the view it
+  is. The preset is still `world`, in the library and in links.
+- **A globe of the whole world is fitted to its disc**, not to the land on it.
+  Some views had one side cut off, and every one moves a little.
 
 ### Fixed
 
