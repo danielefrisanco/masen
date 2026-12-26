@@ -8,5 +8,8 @@
     // is exactly the class of bug 09a existed to remove.
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "include": ["tool", "test/dom", "vite.config.ts"]
+  "include": ["tool", "test/dom", "vite.config.ts"],
+  // The base file excludes `test/dom`, and an inherited exclude beats an
+  // include: without this the form's tests were listed here and never checked.
+  "exclude": []
 }

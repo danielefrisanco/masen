@@ -43,10 +43,12 @@ const VOCABULARY: Vocabularies = {
 };
 
 const IDLE: Editing = {
+  tab: "map",
+  onTab: () => {},
   mode: "none",
-  openRoute: false,
+  openLine: false,
   onMode: () => {},
-  onFinishRoute: () => {},
+  onFinishLine: () => {},
 };
 
 let host: HTMLFormElement;
@@ -171,10 +173,60 @@ describe("controls that come and go", () => {
 
   it("offers to finish a route only while one is open", () => {
     const text = (): string[] => [...host.querySelectorAll("button")].map((b) => b.textContent ?? "");
-    build({}, { mode: "route", openRoute: false });
+    build({}, { mode: "route", openLine: false });
     expect(text()).not.toContain("Finish this route");
-    build({}, { mode: "route", openRoute: true });
+    build({}, { mode: "route", openLine: true });
     expect(text()).toContain("Finish this route");
+  });
+});
+
+describe("the Weather tab's fronts", () => {
+  const fronts = [
+    { kind: "cold", through: [[-5, 57], [-5, 51], [-9, 46]], id: "kept" },
+    { kind: "warm", through: [[-5, 57], [5, 49]], flip: true },
+  ] as const;
+  const buttons = (): HTMLButtonElement[] => [...host.querySelectorAll("button")];
+  const press = (label: string): void => {
+    const found = buttons().find((b) => b.textContent === label || b.title === label);
+    expect(found, `no button "${label}"`).toBeDefined();
+    found?.click();
+  };
+
+  it("offers all four, and a way to finish only while one is open", () => {
+    build({}, { tab: "weather", mode: "cold", openLine: false });
+    const modes = [...(field("Clicking the map")?.querySelectorAll("option") ?? [])].map((o) => o.value);
+    expect(modes).toEqual(["none", "low", "high", "cold", "warm", "occluded", "stationary"]);
+    expect(buttons().map((b) => b.textContent)).not.toContain("Finish this front");
+    const onFinishLine = vi.fn();
+    build({ fronts }, { tab: "weather", mode: "cold", openLine: true, onFinishLine });
+    press("Finish this front");
+    expect(onFinishLine).toHaveBeenCalledOnce();
+  });
+
+  it("change kind without losing anything else about the front", () => {
+    const changes = build({ fronts }, { tab: "weather" });
+    const kind = host.querySelector<HTMLSelectElement>('[aria-label^="Kind of the front"]');
+    expect(kind?.value).toBe("cold");
+    if (kind === null) return;
+    kind.value = "occluded";
+    kind.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(changes).toHaveBeenCalledWith({ fronts: [{ ...fronts[0], kind: "occluded" }, fronts[1]] });
+  });
+
+  it("turn round, and are removed one at a time", () => {
+    const changes = build({ fronts }, { tab: "weather" });
+    const boxes = [...host.querySelectorAll<HTMLInputElement>(".centre input[type=checkbox]")];
+    expect(boxes.map((b) => b.checked)).toEqual([false, true]);
+    boxes[0]?.click();
+    expect(changes).toHaveBeenLastCalledWith({ fronts: [{ ...fronts[0], flip: true }, fronts[1]] });
+    press("Remove this front");
+    expect(changes).toHaveBeenLastCalledWith({ fronts: [fronts[1]] });
+  });
+
+  it("clear with the rest of the weather, even with no pressure centre", () => {
+    const changes = build({ fronts }, { tab: "weather" });
+    press("Clear the weather");
+    expect(changes).toHaveBeenCalledWith({ centres: [], fronts: [] });
   });
 });
 

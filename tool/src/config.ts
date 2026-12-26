@@ -26,10 +26,11 @@ import { decodeMarks, encodeMarks, MARK_KEYS, NO_MARKS, type Marks } from "./mar
  * is a preset name or a list of ISO codes, both of which fit in a query string.
  * The library still takes GeoJSON; the *tool* is what declines to encode it.
  *
- * Marks — the highlights, pins, arrows and routes a pointer places — extend
- * this through {@link Marks}, and carry their own encoder. They are the first
- * state here that is a *list* rather than one value against one default, which
- * is the whole reason they are encoded somewhere else.
+ * Marks — the highlights, pins, arrows, routes, pressure centres and fronts a
+ * pointer places — extend this through {@link Marks}, and carry their own
+ * encoder. They are the first state here that is a *list* rather than one value
+ * against one default, which is the whole reason they are encoded somewhere
+ * else.
  */
 export interface Config extends Marks {
   /** A preset name, or a comma-separated list of ISO codes. */
@@ -388,6 +389,7 @@ export function toOptions(config: Config): MapOptions {
           },
         }
       : {}),
+    ...(config.fronts.length > 0 ? { fronts: config.fronts } : {}),
     placeRank: config.placeRank,
     labelRank: config.labelRank,
     ...(config.scaleBar ? { scaleBar: true as const } : {}),

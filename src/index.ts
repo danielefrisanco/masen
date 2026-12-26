@@ -2,6 +2,7 @@ import { geoBounds, geoContains, geoPath } from "d3-geo";
 import { assignBins, DEFAULT_BINS } from "./bins.js";
 import { WEATHER_ICON_STYLES, isWeatherIconStyle } from "./weather-icons.js";
 import { arrowLayer, calloutLayer, pinLayer, routeLayer } from "./annotations.js";
+import { frontLayer } from "./fronts.js";
 import { markBoxes, weatherLayer } from "./weather.js";
 import { compassLayer, creditBox, creditLayer, scaleLayer } from "./furniture.js";
 import { measureDistortion, type Distortion } from "./distortion.js";
@@ -101,6 +102,7 @@ export { FILTER_NAMES } from "./filters.js";
 export { PATTERN_NAMES } from "./patterns.js";
 export { ANCHORS, isAnchor } from "./furniture.js";
 export type { Distortion } from "./distortion.js";
+export { FRONT_KINDS } from "./fronts.js";
 export { ICONS, ICON_NAMES, ICON_GRID, isIconName } from "./icons.js";
 export {
   WEATHER_ICON_NAMES,
@@ -139,6 +141,8 @@ export type {
   Cover,
   Credit,
   Detail,
+  Front,
+  FrontKind,
   GeoJsonFeatureCollection,
   Graticule,
   MapOptions,
@@ -1258,6 +1262,11 @@ export async function masen(options: MapOptions): Promise<MapResult> {
   // Built after the names, because an isobar's value is the one thing on the
   // map that can move along its line to clear them: left before, "Bangkok"
   // covered the 1010 on its own ring.
+  //
+  // The fronts come first, since they cannot move at all: the values and the
+  // wind arrows then keep clear of them as they do of the names.
+  const fronts = frontLayer(options.fronts ?? [], projectPoint, invertPoint, [width, height]);
+  if (wants("weather")) settled.push(...fronts.boxes);
   const weather =
     options.pressure === undefined
       ? { chart: [], marks: [] }
@@ -1300,7 +1309,8 @@ export async function masen(options: MapOptions): Promise<MapResult> {
     routes.length === 0
       ? { nodes: [], labels: [] }
       : routeLayer(routes, projectPoint, invertPoint, [width, height]);
-  if (charted && weather.chart.length > 0) content.set("weather", [...weather.chart]);
+  const chart = [...weather.chart, ...fronts.nodes];
+  if (charted && chart.length > 0) content.set("weather", chart);
   const annotated = wants("annotations");
   const drawn = [
     ...flows.nodes,

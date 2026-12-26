@@ -255,6 +255,39 @@ describe("every preset tints a pressure system visibly", () => {
 });
 
 /**
+ * A front crosses land and sea in one line, so its colour has to read on both.
+ *
+ * Nothing here asks the three to differ from each other: on `contrast` they do
+ * not, and the triangles and half-circles are what tell them apart.
+ */
+describe("every preset shows a front over land and sea", () => {
+  it.each(presets)("%s with palette %s", async (theme, palette) => {
+    const map = await masen({
+      region: ["CH"],
+      detail: "110m",
+      size: [10, 10],
+      theme,
+      ...(palette === null ? {} : { palette }),
+    });
+    const both = schemes(map.css);
+    for (const scheme of ["light", "dark"] as const) {
+      const tokens = both[scheme];
+      for (const kind of ["cold", "warm", "occluded"]) {
+        const front = rgb(tokens[`--front-${kind}`]);
+        expect(front, `${theme}/${palette} ${scheme}: --front-${kind} is not a colour`).not.toBeNull();
+        for (const under of ["--sea", "--land"]) {
+          const gap = difference(front as Rgb, rgb(tokens[under]) as Rgb);
+          expect(
+            gap,
+            `${theme}/${palette} ${scheme}: --front-${kind} on ${under} is ${gap.toFixed(1)}`,
+          ).toBeGreaterThanOrEqual(FLOOR);
+        }
+      }
+    }
+  });
+});
+
+/**
  * A weather icon in the `colour` style has no disc under it, so each colour
  * meets the land or the sea directly. The cloud's body is not in the list: it
  * is white on what may be white land, and its edge is what draws it.

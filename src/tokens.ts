@@ -104,6 +104,11 @@ export const TOKENS: readonly TokenSpec[] = Object.freeze([
   // barely there. Each preset picks the two against its own sea and land.
   { name: "--pressure-low", status: "live", controls: "A low's L and the tint around it" },
   { name: "--pressure-high", status: "live", controls: "A high's H and the tint around it" },
+  // The fronts. A stationary front has no colour of its own: it is a cold and a
+  // warm one by turns.
+  { name: "--front-cold", status: "live", controls: "A cold front, its line and its triangles" },
+  { name: "--front-warm", status: "live", controls: "A warm front, its line and its half-circles" },
+  { name: "--front-occluded", status: "live", controls: "An occluded front, both marks" },
   // The weather icons' own colours. `--weather-*` are the parts of an icon in the
   // `colour` style, named for what they are a picture of; `--badge-*` are the
   // disc for each kind of weather and the ink on it. The other four styles are

@@ -1,5 +1,5 @@
 import { compose } from "./structure.js";
-import { WEATHER_COLOURS } from "./weather-colours.js";
+import { FRONTS_ON_DARK, FRONTS_ON_LIGHT, WEATHER_COLOURS } from "./weather-colours.js";
 
 /**
  * The default. Flat fills, hairline edges, no ocean — designed to be dropped
@@ -66,7 +66,7 @@ export const minimal = compose({
   --pressure-low: #B8412B;
   --pressure-high: #2F6FA8;
   --pin-size: 7;
-  --furniture-ink: #80807A;${WEATHER_COLOURS}`,
+  --furniture-ink: #80807A;${FRONTS_ON_LIGHT}${WEATHER_COLOURS}`,
   dark: `
   --land: #2E3134;
   --sea: #16242C;
@@ -103,5 +103,5 @@ export const minimal = compose({
   --anno-ink: #16181A;
   --pressure-low: #F08A5D;
   --pressure-high: #5FA3D9;
-  --furniture-ink: #85898D;`,
+  --furniture-ink: #85898D;${FRONTS_ON_DARK}`,
 });

@@ -1,0 +1,1157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" preserveAspectRatio="xMidYMid meet" class="mp mp-t-1dfwbyb" role="img" aria-label="An invented chart: an Atlantic low with its fronts, and a stationary front over the Balkans">
+  <title>An invented chart: an Atlantic low with its fronts, and a stationary front over the Balkans</title>
+  <style>
+    .mp.mp-t-1dfwbyb {
+      --bg: transparent;
+      --sea: #DCE7EC;
+      --land: #D8D8D2;
+      --land-edge: #FFFFFF;
+      --land-edge-width: 0.5;
+      --border: #94948C;
+      --border-width: 0.75;
+      --border-dash: none;
+      --accent: #C2482F;
+      --accent-edge: #FFFFFF;
+      --bin-1: #EDEDE8;
+      --bin-2: #C6CFC5;
+      --bin-3: #9CAFA3;
+      --bin-4: #6E857A;
+      --bin-5: #435850;
+      --fill-1: #B9C7B4;
+      --fill-2: #DFCBA8;
+      --fill-3: #A9BECF;
+      --fill-4: #D3AFB4;
+      --fill-5: #C9C49A;
+      --fill-6: #B6ADC6;
+      --prism-side: #29352F;
+      --accent-side: #8A3320;
+      --place: #2B2B29;
+      --ink: #2B2B29;
+      --ink-muted: #80807A;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --label-size: 13;
+      --place-label-size: 11;
+      --label-track: 0;
+      --label-weight: 500;
+      --label-advance: 0.58;
+      --label-halo: #FFFFFF;
+      --label-halo-width: 2.4;
+      --stripe: #6E6E68;
+      --stripe-width: 1.6;
+      --water: #8FB0C4;
+      --water-width: 1.1;
+      --graticule: #C9C9C3;
+      --graticule-width: 0.4;
+      --equator: #A8A8A0;
+      --desert: #E8DFC4;
+      --forest: #B9C9B0;
+      --mountain: #CFC6B6;
+      --glacier: #F2F4F5;
+      --sea-ink: #7E96A6;
+      --road: #B08A3E;
+      --neighbour: #F0F0EE;
+      --anno: #8E2F1C;
+      --anno-ink: #FFFFFF;
+      --pressure-low: #B8412B;
+      --pressure-high: #2F6FA8;
+      --pin-size: 7;
+      --furniture-ink: #80807A;
+      --front-cold: #1F57B8;
+      --front-warm: #C62F2B;
+      --front-occluded: #7A3A9E;
+      --weather-white: #FFFFFF;
+      --weather-sun: #F2A31B;
+      --weather-cloud: #FFFFFF;
+      --weather-edge: #7C8A94;
+      --weather-storm: #8E9AA3;
+      --weather-storm-edge: #5F6B74;
+      --weather-rain: #2F7FC1;
+      --weather-wind: #4F6470;
+      --badge-sun: #F2B02E;
+      --badge-sun-ink: #3A2A05;
+      --badge-partly-cloudy: #F6D586;
+      --badge-partly-cloudy-ink: #3A2F12;
+      --badge-cloud: #8996A0;
+      --badge-cloud-ink: #FFFFFF;
+      --badge-rain: #2F74B5;
+      --badge-rain-ink: #FFFFFF;
+      --badge-snow: #DCEBF5;
+      --badge-snow-ink: #27506E;
+      --badge-storm: #4B4470;
+      --badge-storm-ink: #FFD85C;
+      --badge-wind: #3E8E8A;
+      --badge-wind-ink: #FFFFFF;
+      --badge-fog: #B9C0C4;
+      --badge-fog-ink: #2F3A40;
+      --badge-frost: #8CC6E8;
+      --badge-frost-ink: #143C56;
+    }
+    .mp.mp-t-1dfwbyb .mp-bg {
+      fill: var(--bg);
+    }
+    .mp.mp-t-1dfwbyb .mp-sea {
+      fill: var(--sea);
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-grid {
+      fill: none;
+      stroke: var(--graticule);
+      stroke-width: var(--graticule-width);
+    }
+    .mp.mp-t-1dfwbyb .mp-grid[data-kind="equator"], .mp.mp-t-1dfwbyb .mp-grid[data-kind="tropic"] {
+      stroke: var(--equator);
+    }
+    .mp.mp-t-1dfwbyb .mp-neighbour {
+      fill: var(--neighbour);
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-country {
+      fill: var(--land);
+      stroke: var(--land-edge);
+      stroke-width: var(--land-edge-width);
+      stroke-linejoin: round;
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-bin="1"] {
+      fill: var(--bin-1);
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-bin="2"] {
+      fill: var(--bin-2);
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-bin="3"] {
+      fill: var(--bin-3);
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-bin="4"] {
+      fill: var(--bin-4);
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-bin="5"] {
+      fill: var(--bin-5);
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-fill="1"] {
+      fill: var(--fill-1);
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-fill="2"] {
+      fill: var(--fill-2);
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-fill="3"] {
+      fill: var(--fill-3);
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-fill="4"] {
+      fill: var(--fill-4);
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-fill="5"] {
+      fill: var(--fill-5);
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-fill="6"] {
+      fill: var(--fill-6);
+    }
+    .mp.mp-t-1dfwbyb .mp-country.is-highlighted {
+      fill: var(--accent);
+      stroke: var(--accent-edge);
+    }
+    .mp.mp-t-1dfwbyb .mp-cover {
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-cover[data-kind="desert"] {
+      fill: var(--desert);
+    }
+    .mp.mp-t-1dfwbyb .mp-cover[data-kind="mountain"] {
+      fill: var(--mountain);
+    }
+    .mp.mp-t-1dfwbyb .mp-cover[data-kind="glacier"] {
+      fill: var(--glacier);
+    }
+    .mp.mp-t-1dfwbyb .mp-water[data-kind="lake"] {
+      fill: var(--water);
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-water[data-kind="river"] {
+      fill: none;
+      stroke: var(--water);
+      stroke-width: var(--water-width);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mp.mp-t-1dfwbyb .mp-border {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: var(--border-width);
+      stroke-dasharray: var(--border-dash);
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .mp.mp-t-1dfwbyb .mp-road {
+      fill: none;
+      stroke: var(--road);
+    }
+    .mp.mp-t-1dfwbyb .mp-place {
+      fill: var(--place);
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-prism-top {
+      fill: var(--land);
+      stroke: var(--land-edge);
+      stroke-width: var(--land-edge-width);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism-side {
+      fill: var(--prism-side);
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-prism-edge {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: var(--border-width);
+      stroke-dasharray: var(--border-dash);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism[data-bin="1"] .mp-prism-top {
+      fill: var(--bin-1);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism[data-bin="2"] .mp-prism-top {
+      fill: var(--bin-2);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism[data-bin="3"] .mp-prism-top {
+      fill: var(--bin-3);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism[data-bin="4"] .mp-prism-top {
+      fill: var(--bin-4);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism[data-bin="5"] .mp-prism-top {
+      fill: var(--bin-5);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism[data-fill="1"] .mp-prism-top {
+      fill: var(--fill-1);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism[data-fill="2"] .mp-prism-top {
+      fill: var(--fill-2);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism[data-fill="3"] .mp-prism-top {
+      fill: var(--fill-3);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism[data-fill="4"] .mp-prism-top {
+      fill: var(--fill-4);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism[data-fill="5"] .mp-prism-top {
+      fill: var(--fill-5);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism[data-fill="6"] .mp-prism-top {
+      fill: var(--fill-6);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism.is-highlighted .mp-prism-top {
+      fill: var(--accent);
+    }
+    .mp.mp-t-1dfwbyb .mp-prism.is-highlighted .mp-prism-side {
+      fill: var(--accent-side);
+    }
+    .mp.mp-t-1dfwbyb .mp-country[data-unseen] {
+      stroke: var(--border);
+      stroke-width: 3;
+      stroke-linejoin: round;
+      paint-order: stroke;
+    }
+    .mp.mp-t-1dfwbyb .mp-hatch {
+      fill: url(#mp-stripe-1jl03by);
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-hatch-line {
+      fill: none;
+      stroke: var(--stripe);
+      stroke-width: var(--stripe-width);
+    }
+    .mp.mp-t-1dfwbyb .mp-label {
+      fill: var(--ink);
+      font-family: var(--font);
+      font-size: var(--label-size);
+      font-weight: var(--label-weight);
+      letter-spacing: var(--label-track);
+      stroke: var(--label-halo);
+      stroke-width: var(--label-halo-width);
+      stroke-linejoin: round;
+      paint-order: stroke;
+    }
+    .mp.mp-t-1dfwbyb .mp-label[data-kind="place"] {
+      fill: var(--ink-muted);
+      font-size: var(--place-label-size);
+    }
+    .mp.mp-t-1dfwbyb .mp-label[data-kind="grid"] {
+      fill: var(--ink-muted);
+      font-size: var(--place-label-size);
+      letter-spacing: 0.04em;
+    }
+    .mp.mp-t-1dfwbyb .mp-label[data-kind="sea"] {
+      fill: var(--sea-ink);
+      font-size: var(--place-label-size);
+      font-style: italic;
+      letter-spacing: 0.08em;
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-route-line {
+      fill: none;
+      stroke: var(--anno);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mp.mp-t-1dfwbyb .mp-route-stop {
+      fill: var(--label-halo);
+      stroke: var(--anno);
+      stroke-width: 2.2;
+    }
+    .mp.mp-t-1dfwbyb .mp-route-stop[data-kind="minor"] {
+      stroke-width: 1.6;
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-band {
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-band[data-kind="low"] {
+      fill: var(--pressure-low);
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-band[data-kind="high"] {
+      fill: var(--pressure-high);
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-band[data-depth="1"] {
+      fill-opacity: 0.14;
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-band[data-depth="2"] {
+      fill-opacity: 0.20;
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-band[data-depth="3"] {
+      fill-opacity: 0.26;
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-band[data-depth="4"] {
+      fill-opacity: 0.32;
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-band[data-depth="5"] {
+      fill-opacity: 0.38;
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-band[data-depth="6"] {
+      fill-opacity: 0.44;
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-band[data-depth="7"] {
+      fill-opacity: 0.50;
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-band[data-depth="8"] {
+      fill-opacity: 0.56;
+    }
+    .mp.mp-t-1dfwbyb .mp-isobar {
+      fill: none;
+      stroke: var(--ink-muted);
+      stroke-width: 1.1;
+      stroke-linejoin: round;
+    }
+    .mp.mp-t-1dfwbyb .mp-wind {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mp.mp-t-1dfwbyb .mp-front-line {
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linejoin: round;
+    }
+    .mp.mp-t-1dfwbyb .mp-front-pip {
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-front-line[data-kind="cold"] {
+      stroke: var(--front-cold);
+    }
+    .mp.mp-t-1dfwbyb .mp-front-pip[data-kind="cold"] {
+      fill: var(--front-cold);
+    }
+    .mp.mp-t-1dfwbyb .mp-front-line[data-kind="warm"] {
+      stroke: var(--front-warm);
+    }
+    .mp.mp-t-1dfwbyb .mp-front-pip[data-kind="warm"] {
+      fill: var(--front-warm);
+    }
+    .mp.mp-t-1dfwbyb .mp-front-line[data-kind="occluded"] {
+      stroke: var(--front-occluded);
+    }
+    .mp.mp-t-1dfwbyb .mp-front-pip[data-kind="occluded"] {
+      fill: var(--front-occluded);
+    }
+    .mp.mp-t-1dfwbyb .mp-label[data-kind="isobar"] {
+      fill: var(--ink-muted);
+      font-size: var(--place-label-size);
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-mark {
+      font-family: var(--font);
+      font-size: 30;
+      font-weight: 700;
+      stroke: var(--label-halo);
+      stroke-width: var(--label-halo-width);
+      stroke-linejoin: round;
+      paint-order: stroke;
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-mark[data-kind="low"] {
+      fill: var(--pressure-low);
+    }
+    .mp.mp-t-1dfwbyb .mp-pressure-mark[data-kind="high"] {
+      fill: var(--pressure-high);
+    }
+    .mp.mp-t-1dfwbyb .mp-label[data-kind="pressure"] {
+      font-size: var(--place-label-size);
+      font-weight: 700;
+    }
+    .mp.mp-t-1dfwbyb .mp-label.is-highlighted {
+      font-weight: 700;
+    }
+    .mp.mp-t-1dfwbyb .mp-label[data-fit="0"] {
+      display: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark {
+      fill: var(--anno);
+      stroke: var(--label-halo);
+      stroke-width: var(--label-halo-width);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon {
+      fill: var(--anno-ink);
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-part {
+      fill: var(--ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line {
+      fill: none;
+      stroke: var(--ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="weather-white"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="weather-white"] {
+      fill: var(--weather-white);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="weather-white"] {
+      stroke: var(--weather-white);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="weather-sun"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="weather-sun"] {
+      fill: var(--weather-sun);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="weather-sun"] {
+      stroke: var(--weather-sun);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="weather-cloud"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="weather-cloud"] {
+      fill: var(--weather-cloud);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="weather-cloud"] {
+      stroke: var(--weather-cloud);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="weather-edge"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="weather-edge"] {
+      fill: var(--weather-edge);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="weather-edge"] {
+      stroke: var(--weather-edge);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="weather-storm"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="weather-storm"] {
+      fill: var(--weather-storm);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="weather-storm"] {
+      stroke: var(--weather-storm);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="weather-storm-edge"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="weather-storm-edge"] {
+      fill: var(--weather-storm-edge);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="weather-storm-edge"] {
+      stroke: var(--weather-storm-edge);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="weather-rain"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="weather-rain"] {
+      fill: var(--weather-rain);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="weather-rain"] {
+      stroke: var(--weather-rain);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="weather-wind"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="weather-wind"] {
+      fill: var(--weather-wind);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="weather-wind"] {
+      stroke: var(--weather-wind);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-sun"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-sun"] {
+      fill: var(--badge-sun);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-sun"] {
+      stroke: var(--badge-sun);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-sun-ink"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-sun-ink"] {
+      fill: var(--badge-sun-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-sun-ink"] {
+      stroke: var(--badge-sun-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-partly-cloudy"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-partly-cloudy"] {
+      fill: var(--badge-partly-cloudy);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-partly-cloudy"] {
+      stroke: var(--badge-partly-cloudy);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-partly-cloudy-ink"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-partly-cloudy-ink"] {
+      fill: var(--badge-partly-cloudy-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-partly-cloudy-ink"] {
+      stroke: var(--badge-partly-cloudy-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-cloud"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-cloud"] {
+      fill: var(--badge-cloud);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-cloud"] {
+      stroke: var(--badge-cloud);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-cloud-ink"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-cloud-ink"] {
+      fill: var(--badge-cloud-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-cloud-ink"] {
+      stroke: var(--badge-cloud-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-rain"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-rain"] {
+      fill: var(--badge-rain);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-rain"] {
+      stroke: var(--badge-rain);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-rain-ink"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-rain-ink"] {
+      fill: var(--badge-rain-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-rain-ink"] {
+      stroke: var(--badge-rain-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-snow"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-snow"] {
+      fill: var(--badge-snow);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-snow"] {
+      stroke: var(--badge-snow);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-snow-ink"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-snow-ink"] {
+      fill: var(--badge-snow-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-snow-ink"] {
+      stroke: var(--badge-snow-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-storm"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-storm"] {
+      fill: var(--badge-storm);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-storm"] {
+      stroke: var(--badge-storm);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-storm-ink"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-storm-ink"] {
+      fill: var(--badge-storm-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-storm-ink"] {
+      stroke: var(--badge-storm-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-wind"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-wind"] {
+      fill: var(--badge-wind);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-wind"] {
+      stroke: var(--badge-wind);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-wind-ink"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-wind-ink"] {
+      fill: var(--badge-wind-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-wind-ink"] {
+      stroke: var(--badge-wind-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-fog"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-fog"] {
+      fill: var(--badge-fog);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-fog"] {
+      stroke: var(--badge-fog);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-fog-ink"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-fog-ink"] {
+      fill: var(--badge-fog-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-fog-ink"] {
+      stroke: var(--badge-fog-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-frost"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-frost"] {
+      fill: var(--badge-frost);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-frost"] {
+      stroke: var(--badge-frost);
+    }
+    .mp.mp-t-1dfwbyb .mp-pin-mark[data-paint="badge-frost-ink"], .mp.mp-t-1dfwbyb .mp-icon-part[data-paint="badge-frost-ink"] {
+      fill: var(--badge-frost-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-icon-line[data-paint="badge-frost-ink"] {
+      stroke: var(--badge-frost-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-label[data-kind="pin"] {
+      font-size: var(--place-label-size);
+      font-weight: 700;
+    }
+    .mp.mp-t-1dfwbyb .mp-arrow-line {
+      fill: none;
+      stroke: var(--anno);
+      stroke-width: 2;
+      stroke-linecap: round;
+      marker-end: url(#mp-arrowhead-1jl03by);
+    }
+    .mp.mp-t-1dfwbyb .mp-arrow-head {
+      fill: var(--anno);
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-callout-leader {
+      fill: none;
+      stroke: var(--anno);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+    }
+    .mp.mp-t-1dfwbyb .mp-callout-box {
+      fill: var(--anno);
+      stroke: var(--anno-ink);
+      stroke-width: 1;
+    }
+    .mp.mp-t-1dfwbyb .mp-label[data-kind="callout"] {
+      fill: var(--anno-ink);
+      font-size: var(--place-label-size);
+      font-weight: 500;
+      stroke: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-anno[data-fit="0"] {
+      display: none;
+    }
+    .mp.mp-t-1dfwbyb .mp-credit, .mp.mp-t-1dfwbyb .mp-scale-label, .mp.mp-t-1dfwbyb .mp-compass-label {
+      fill: var(--furniture-ink);
+      font-family: var(--font);
+      font-size: var(--place-label-size);
+      letter-spacing: var(--label-track);
+    }
+    .mp.mp-t-1dfwbyb .mp-scale-bar {
+      fill: none;
+      stroke: var(--furniture-ink);
+      stroke-width: 1.5;
+    }
+    .mp.mp-t-1dfwbyb .mp-compass-needle {
+      fill: var(--furniture-ink);
+    }
+    .mp.mp-t-1dfwbyb .mp-watermark {
+      fill: var(--furniture-ink);
+      font-family: var(--font);
+      font-weight: 600;
+      letter-spacing: var(--label-track);
+      opacity: 0.18;
+    }
+    @media (prefers-color-scheme: dark) {
+      .mp.mp-t-1dfwbyb {
+        --land: #2E3134;
+        --sea: #16242C;
+        --land-edge: #16181A;
+        --border: #6E747A;
+        --accent: #E2694A;
+        --accent-edge: #16181A;
+        --bin-1: #24272A;
+        --bin-2: #2F3A36;
+        --bin-3: #3F5049;
+        --bin-4: #55685E;
+        --bin-5: #7A9184;
+        --fill-1: #364039;
+        --fill-2: #453D2F;
+        --fill-3: #2F3B45;
+        --fill-4: #443338;
+        --fill-5: #41402E;
+        --fill-6: #383345;
+        --prism-side: #14181A;
+        --accent-side: #9C4832;
+        --place: #DCDCD6;
+        --ink: #DCDCD6;
+        --ink-muted: #85898D;
+        --label-halo: #1A1D1F;
+        --stripe: #9A9A94;
+        --water: #4C7A96;
+        --desert: #46473C;
+        --mountain: #3D4246;
+        --glacier: #5C6970;
+        --neighbour: #202325;
+        --anno: #F79A78;
+        --anno-ink: #16181A;
+        --pressure-low: #F08A5D;
+        --pressure-high: #5FA3D9;
+        --furniture-ink: #85898D;
+        --front-cold: #5B9DF0;
+        --front-warm: #F0665A;
+        --front-occluded: #C48AE6;
+      }
+    }
+  </style>
+  <defs class="mp-defs">
+    <clipPath id="mp-land-clip-1jl03by">
+      <path d="M526.2,-56.6L530.2,-59L546.5,-59.2L560.9,-56.8L598.7,-51.4L570.8,-48.4L565.2,-42.5L555.5,-41L550.8,-33.9L537,-33.6L512,-38.8L522.1,-41.8L504.9,-44.1L482.5,-50.7L473.6,-56.5L503.9,-59L510.2,-56.5ZM731.4,43.7L711.5,48.8L701.7,49.9L705,41.1L688.2,36.2L670,40.4L665.6,49.6L654.8,55.3L640.9,52.2L624.8,52.8L610.1,46.1L603.1,49.4L595.5,49.9L594.7,58.4L571,56.3L568.4,63.6L556.3,63.5L548.8,73L537.3,88.2L518.5,108.2L523.5,113.2L519.3,119L506.3,118.7L498.4,132.7L499.9,153.1L508.8,161L505,179.8L494,190.9L488.3,200.4L478.8,190.3L451.8,209.4L433.3,213.3L414.2,204.8L409.7,187.1L406.2,150.4L418.7,140.5L453.7,127.8L479.3,112.6L502.3,92.6L531.3,66.2L551.5,56.4L583.9,40.5L610.2,35.1L630.4,35.8L647.3,25.8L669.5,26.4L690.8,24L731,32.7L716,36ZM662.8,-59.3L647.1,-55.5L614.7,-54.7L581.5,-55.9L579.2,-57.8L563.1,-57.9L550.5,-61.1L584.7,-62.9L601.1,-61.3L612,-63.3L640.4,-61.6ZM636.3,-42.8L611.5,-39.4L591.1,-41.3L598.5,-43.4L591.3,-46L614.5,-47.6L619.5,-44.6ZM-631.2,1390.1L-642.4,1412.3L-648.2,1430.3L-655.3,1439.5L-664,1441.3L-666.4,1434.4L-670.4,1433.4L-676.1,1440L-683.9,1435L-679.1,1424.7L-677.3,1413.6L-673.9,1403.1L-680.6,1388.7L-681.5,1372L-671.4,1351.1L-665.4,1353.8L-652.3,1359.5L-633.9,1380.1ZM419.5,368.5L426.5,373.5L448.1,377.1L440.5,390.3L438.6,404.1L434.4,407.5L427.5,405.7L427.9,410.7L416.7,421.7L416.3,430.7L423.7,427.6L428.9,436.3L428.2,441.9L432.8,449.5L427.3,455.6L431.3,471.2L439.7,473.8L437.9,482.6L423.6,494.1L392.7,488.6L369.7,495.2L367.6,507.6L349.2,510.3L331.8,501L325.9,505.4L297.3,496.1L291.5,488.1L300.2,475.9L305.2,435.8L290.5,415.1L279.9,405.1L257.2,397.6L256.7,383.5L276.6,379.3L301.5,384.2L298.1,362.5L311.8,370.7L347.3,355.9L352.4,340.4L365.5,336.6L367.4,343.2L374.3,343.5L381,351.1L391.2,360L398.9,358.6L411.8,367.2L415.1,368.9ZM458.5,504.4L468.6,496.6L471.4,514.2L466.3,530.2L459.1,526L455.4,512.1ZM488.3,200.4L494,190.9L505,179.8L508.8,161L499.9,153.1L498.4,132.7L506.3,118.7L519.3,119L523.5,113.2L518.5,108.2L537.3,88.2L548.8,73L556.3,63.5L568.4,63.6L571,56.3L594.7,58.4L595.5,49.9L603.1,49.4L620.6,55.7L641.4,64.6L645,85.4L650.1,90.8L628.6,94.8L617.5,104.7L620.6,113.6L601.2,125.5L577,138.5L569.1,160.3L579.7,171.4L593.4,180.4L582.4,198.8L568.4,202.6L565,230.9L558.1,247.1L540.8,245.4L533.4,259.3L517,260.1L511.9,243.6L499.5,224.1ZM731.9,246L747.6,250.3L750.2,254.7L757.4,252.6L772,256.8L774.8,265L772.5,269.8L783.5,281.5L789.9,284.8L789.6,288L799.9,291.2L804.9,296L799.9,300L788.1,299.4L785.6,301.1L790,307.1L795.5,318.9L783.1,320L779.2,324.1L779.6,333.4L773.5,331.6L760.3,332.5L755.8,328.2L750.8,331.4L744.8,328.7L733.2,328.3L716.2,323.9L701.2,322.4L689.9,322.9L682.4,327.9L675.4,328.6L674.2,320.4L668.8,311.8L677.1,308L676.5,300.8L671.7,293.9L670.2,285.9L684.1,286L698.9,279.2L701,269.2L711.9,263.5L709.5,255.6L717.7,252.7ZM795.5,318.9L801.1,319.6L804.1,315.4L808.7,316.4L823.6,314.6L834.8,325.1L831.8,328.8L834,334.6L846,335.5L852.7,343.7L853.1,347.3L873.1,354L884,351L894.9,359.9L903.6,359.7L926.9,365.9L928.2,371.5L924.1,381.6L929.5,392.2L928.4,398.7L914,400.1L907.1,405.6L908.2,414.3L896.3,415.9L887.2,422.3L873,423.3L861,430.7L863.4,441.4L861,440.8L858.4,436.8L853.3,436L841.7,431.8L838.4,436.7L836,434.5L811.4,429.5L809.3,422.1L795.4,424.5L791.2,435.5L781.1,450.2L773.6,446.8L766.7,450L759.4,446.3L763,444.2L765,437.3L768.4,431L766.9,427.4L769.9,425.9L771.7,428.6L780.9,429.2L784.8,427.7L781.6,425.7L782.3,422.7L776.3,417.7L773.1,409.5L767.1,406.3L767.4,399.7L759.9,394.4L753.5,393.7L741.7,387.7L731.8,389.6L728.6,392.4L722.1,392.4L718.9,397L707.9,398.9L703,401.9L695.5,397.1L685.7,397L676.1,394.9L670,399.1L668.5,393.8L659.6,388.5L661.9,380.8L665.6,375.7L668.9,376.9L664.3,368.2L676.3,352.4L683.5,350.2L684.5,344.9L675.4,328.6L682.4,327.9L689.9,322.9L701.2,322.4L716.2,323.9L733.2,328.3L744.8,328.7L750.8,331.4L755.8,328.2L760.3,332.5L773.5,331.6L779.6,333.4L779.2,324.1L783.1,320ZM670.2,285.9L671.7,293.9L676.5,300.8L677.1,308L668.8,311.8L674.2,320.4L675.4,328.6L684.5,344.9L683.5,350.2L676.3,352.4L664.3,368.2L668.9,376.9L665.6,375.7L650.7,368.4L640.1,371.1L632.9,369.1L624.3,373.2L616.2,366.4L610.2,369.1L609.3,367.9L601.8,358.5L590.6,357.3L588.9,351.4L578.5,349.3L576.6,354.2L568.3,350.3L568.9,345.1L557.8,343.5L550.4,337.4L543.8,325.5L544.7,319.1L540.6,309.3L535,302.8L538.8,297.9L535.1,288.7L544.7,283.4L566.7,275.1L584.4,269.1L598.9,272.1L600.3,276.4L614.2,276.7L632.1,278.7L658.5,278.4L666.1,280.4ZM582.7,394.3L582,402.3L573.5,402.4L576.6,406.6L572.2,419.2L569.4,422.6L556,423L548.5,427.5L535.8,426L513.7,420.9L510.1,414.1L495.1,417.5L493.4,421.2L484,418.4L476.2,417.9L469.3,414.3L471.6,409.5L471,406L475.5,404.9L483.3,410.4L485.4,405.2L498.8,406L509.6,402.5L516.9,403.1L521.8,407.1L523.1,403.8L520.6,391.1L525.9,388.7L530.9,379.8L542.4,386L550.6,378.1L555.8,376.6L567.7,382.5L574.8,381.5L581.9,385.2L580.8,387.6ZM659.6,388.5L668.5,393.8L670,399.1L661,403.1L654.9,416.4L646.7,429.8L634.7,433.6L625,432.7L613.6,437.9L608,440.9L595,437.1L583.1,428.6L578.1,426.1L574.8,419.4L572.2,419.2L576.6,406.6L573.5,402.4L582,402.3L582.7,394.3L590.7,399.3L596.5,401.5L609,399.1L610,395.2L616,394.6L623.2,391.6L624.9,392.8L631.8,390.4L635,385.8L639.9,384.6L656.5,390.5ZM728.6,392.4L731.8,389.6L741.7,387.7L753.5,393.7L759.9,394.4L767.4,399.7L767.1,406.3L773.1,409.5L776.3,417.7L782.3,422.7L781.6,425.7L784.8,427.7L780.9,429.2L771.7,428.6L769.9,425.9L766.9,427.4L768.4,431L765,437.3L763,444.2L759.4,446.3L755.6,437.2L756.3,428.7L754.7,420.1L744.6,408.4L738.7,400.1L733.4,394.3ZM759.4,446.3L766.7,450L773.6,446.8L781.1,450.2L782,455.4L775,459.8L770.1,457.9L768.5,482.3L759.1,480.2L746.9,472.8L729,477.5L721.7,482.7L698.7,481.6L686.4,478.4L680.4,479.9L675.3,471.6L672.1,468L675.5,464.6L671.4,462.1L666.9,466.7L657.4,460.8L655.5,452.5L645.8,447.8L643.6,441.4L634.7,433.6L646.7,429.8L654.9,416.4L661,403.1L670,399.1L676.1,394.9L685.7,397L695.5,397.1L703,401.9L707.9,398.9L718.9,397L722.1,392.4L728.6,392.4L733.4,394.3L738.7,400.1L744.6,408.4L754.7,420.1L756.3,428.7L755.6,437.2ZM709.5,255.6L711.9,263.5L701,269.2L698.9,279.2L684.1,286L670.2,285.9L666.1,280.4L658.5,278.4L656.8,273.9L657.8,269L651.2,266.2L635.9,263.1L631.4,248.4L647.1,243L670.9,244.2L684.6,242.4L687,246L694.7,247.2ZM716,223.5L723.3,227.5L725.8,235.8L731.9,246L717.7,252.7L709.5,255.6L694.7,247.2L687,246L684.6,242.4L670.9,244.2L647.1,243L631.4,248.4L630.6,235.3L636.4,224.6L648.9,218.8L661.5,231.5L672.8,231.2L673.8,218.2L685.2,215.2L691.6,217.2L704.5,223.5ZM720.3,190.2L722.9,193.1L714.6,202.6L721.2,218.2L716,223.5L704.5,223.5L691.6,217.2L685.2,215.2L673.8,218.2L674,208.2L669.2,210.4L659.7,204.4L657.3,194.9L674.1,190.4L691,188L706.2,190.7ZM535.1,288.7L538.8,297.9L535,302.8L540.6,309.3L544.7,319.1L543.8,325.5L550.4,337.4L543.9,339.4L539.9,337.2L536.3,340.8L525.8,344.4L520.5,349.1L509.8,353.2L512.6,358.9L514.4,366.9L522.2,371.5L530.9,379.8L525.9,388.7L520.6,391.1L523.1,403.8L521.8,407.1L516.9,403.1L509.6,402.5L498.8,406L485.4,405.2L483.3,410.4L475.5,404.9L471,406L454.6,400L451.5,404.3L438.6,404.1L440.5,390.3L448.1,377.1L426.5,373.5L419.5,368.5L420.4,360.1L417.5,355.9L419.3,343.1L417.1,323.5L425.9,323.5L429.6,316.6L433.4,299.8L430.7,293.6L433.6,289.8L445.7,288.8L448.4,292.8L458.1,283.9L454.8,277.2L454.1,267.1L464.9,269.5L474.1,266.8L474.4,273.6L489,277.8L489,284.1L503.6,280.8L511.5,275.9L528,282.9ZM675.3,471.6L680.4,479.9L686.4,478.4L698.7,481.6L721.7,482.7L729,477.5L746.9,472.8L759.1,480.2L768.5,482.3L761.3,490.8L757.1,505.4L763.3,517.2L749.4,514.4L733.9,521L734.7,531.3L720.4,533.3L708.6,526L696.4,531.7L684.5,531.1L682.4,517.4L673.9,510.8L676.3,507.8L674.5,505.4L676.6,498.8L682.1,492.4L673.7,483.6L671.8,476.2ZM748.3,660L746.7,666.5L723.1,668.4L723,664.7L702.6,660.5L705.1,651.2L714.6,658.5L727.3,657.3L739.7,658.8L739.6,662.7ZM684.5,531.1L696.4,531.7L708.6,526L720.4,533.3L734.7,531.3L733.9,521L742.1,526.5L738.4,539.5L734.8,541.9L725.1,541.3L716.6,539.3L697.7,544.7L709.7,556.5L701.8,560L692.9,560L683.7,549.1L681,553.8L685.5,566.3L694.2,576.3L688.5,580.9L698.2,590.7L706.6,596.9L707.7,609L692.3,603.3L697.8,614.3L687.7,616.6L695.1,635.6L684.2,635.9L670.2,626.5L663.1,609.3L659.4,595L652.5,585.2L643.5,573.1L642.1,567.1L649,556.8L649.5,550L654.5,547L654.5,541.5L664.8,539.6L670.6,535L679.2,535.5L681.5,531.8ZM654.5,541.5L654.5,547L649.5,550L649,556.8L642.1,567.1L639.3,565.6L638.7,561L629.4,553.9L627.5,543.9L628,529.6L629.8,523.2L626.9,519.9L625.5,513.3L631.7,503.2L633,507L637.1,505.2L640.8,510.8L644.7,512.9L646.3,520.4L644.7,527.4L647.5,536.4ZM578.1,426.1L583.1,428.6L595,437.1L608,440.9L613.6,437.9L617.8,445.7L623.1,451.4L617.6,458.9L610.3,454.5L599.6,454.8L586.1,451.4L578.9,451.9L575.7,456L570,451.4L567,459.8L575.1,469.2L578.8,475.5L586.3,483.1L592.5,487.6L598.9,496.2L613.2,504L611.7,507.4L596.4,499.9L587,492.5L572.3,486.4L558.6,471.4L561.7,469.9L554.2,461.4L553.7,454.6L543.6,451.4L539.2,460.1L534.4,453.4L534.5,446.4L535,446.1L545.8,446.8L548.5,443.4L553.9,446.7L560,447L559.7,441.5L565,439.4L566.1,431.4ZM471,406L471.6,409.5L469.3,414.3L476.2,417.9L484,418.4L482.9,426.5L476.2,429.9L464.8,427.4L461.6,435.4L454.3,436L451.6,432.9L443,439.6L435.5,440.6L428.9,436.3L423.7,427.6L416.3,430.7L416.7,421.7L427.9,410.7L427.5,405.7L434.4,407.5L438.6,404.1L451.5,404.3L454.6,400ZM417.5,355.9L420.4,360.1L419.5,368.5L415.1,368.9L411.8,367.2L413.6,356.6ZM419.3,343.1L417.5,355.9L413.6,356.6L411.8,367.2L398.9,358.6L391.2,360L381,351.1L374.3,343.5L367.4,343.2L365.5,336.6L377.5,332.9L388.3,334.4L402,330.5L411.2,338.7ZM430.7,293.6L433.4,299.8L429.6,316.6L425.9,323.5L417.1,323.5L419.3,343.1L411.2,338.7L402,330.5L388.3,334.4L377.5,332.9L385.2,327.8L398.7,300.7L418.7,293.1ZM176.8,519.8L183.1,514.6L189.7,511.6L192.9,521.7L202.3,521.7L205.1,519.1L214.3,519.8L218,530.2L210.2,535.9L208.9,552.2L206.1,555.3L204.7,565.2L197.7,567L203.2,579.7L197.8,593.7L202.9,600L200.3,605.8L193.7,613.9L194.6,621L187.7,626.6L179.3,623.6L170.7,625.9L174.4,609.1L173.9,596L166.8,594L163.5,585.9L165.9,572L172.9,564.3L174.8,555.8L179.1,543.2L179.5,534.3L176.9,526.9ZM194.6,621L193.7,613.9L200.3,605.8L202.9,600L197.8,593.7L203.2,579.7L197.7,567L204.7,565.2L206.1,555.3L208.9,552.2L210.2,535.9L218,530.2L214.3,519.8L205.1,519.1L202.3,521.7L192.9,521.7L189.7,511.6L183.1,514.6L176.8,519.8L178.9,505.1L173.2,496.2L196.7,481.5L215.6,485.1L236.6,485L253.1,488.5L266.1,487.4L291.5,488.1L297.3,496.1L325.9,505.4L331.8,501L349.2,510.3L367.6,507.6L368.2,519.6L352.8,533.4L332.2,537.9L330.5,544.9L320.3,556.5L313.4,573.7L319.3,585.9L309.6,595.4L305.6,609.3L293.1,613.6L280.8,630.2L260.1,630.5L244.5,630.1L233.8,637.7L227.1,645.9L219.2,644.1L213.5,636.8L209.6,624.4ZM241.5,286.7L242.7,299.6L230,316L202.8,326.9L182.3,324.1L196.5,304.9L191.1,286.4L212.4,272.4L224.2,264.1L226.1,273.6L222,283.2L231,283ZM484,418.4L493.4,421.2L495.1,417.5L510.1,414.1L513.7,420.9L535.8,426L534.4,435.8L538.4,444.3L526,441.4L513.7,448.5L514.7,458.4L513,464.2L518.3,474.5L533.3,484.7L541.8,501.7L559.9,518.3L572.3,518.2L576.3,522.7L572,526.9L586.6,534.4L598.6,540.7L612.8,551.7L614.7,555.6L612.1,563.1L602.7,553.3L588.6,549.8L582.5,563.5L594.4,571.3L593,582.4L586.3,583.6L578.3,601.9L571.6,603.6L571.4,597L574.4,585.6L577.7,581.1L570.9,568.8L565.6,558.1L558.9,555.5L553.9,546.4L543.5,542.6L536.4,534.2L524.5,532.9L511.9,523.5L497.2,510L486.2,498.2L481.1,478L473.3,475.6L460.6,468.9L453.4,471.7L444.4,481.1L437.9,482.6L439.7,473.8L431.3,471.2L427.3,455.6L432.8,449.5L428.2,441.9L428.9,436.3L435.5,440.6L443,439.6L451.6,432.9L454.3,436L461.6,435.4L464.8,427.4L476.2,429.9L482.9,426.5ZM556.5,598.6L568.7,596.7L563.5,613.6L566.1,620.3L563,631.3L550.2,623.2L541.9,620.9L518.9,609.9L520.9,598.9L540,600.9ZM458.1,540.3L466,533.8L475.7,548.6L473.7,576.6L466.4,575.2L459.8,582.3L453.7,576.7L453,551.2L449.3,539.2ZM474.1,266.8L464.9,269.5L454.1,267.1L448.3,257.3L447.8,239.5L450.2,234.9L454.2,229.8L466.5,228.7L471.3,224L482.5,219.2L482.2,228L478.2,233.5L479.9,238.3L487.6,240.9L484.3,247.5L480.1,245.6L470.1,258.2ZM508.4,247L513.2,255.7L505.2,270L489.9,260L487.8,252.7ZM241.5,286.7L231,283L222,283.2L226.1,273.6L224.2,264.1L236.2,263.4L250.5,274.4ZM285.7,295.1L285.8,295.1L288.6,284.6L279.9,273.6L279.7,273.3L262.6,270.2L259.6,265.4L265.6,257.5L261.3,252.7L252.9,261L253.7,244.1L247.5,235.3L254.5,217.7L266.8,204.1L277.7,205.5L294.5,204.1L278,222.2L292.4,219.9L307.6,220L302.9,233.9L289,249.4L303.5,250.5L304.5,252.3L315.8,273.1L325.5,276L333.2,296.5L336.9,303.7L354.5,307.2L352.2,318.9L344.4,324.4L349.9,334L336.1,343.8L316.3,343.6L290.7,348.8L284,345.1L273.6,353.9L260,351.8L248.9,359L241.3,355.3L264.7,335.5L278.2,331.4L278.1,331.4L255.4,328.3L251.8,320.9L267.7,315.2L260.5,305.3L264.3,293.4ZM159.3,84.6L154.4,93.6L166.9,103.3L147.8,114.3L107.8,124.5L95.8,127.2L79,125L43.7,120.3L58.4,113.8L32.1,106.7L55.9,103.9L56.5,99.7L30.5,96.4L42,87.2L61.9,85.2L79.2,94.7L100.7,87.1L115.8,91L138.4,83.6ZM535.8,426L548.5,427.5L556,423L569.4,422.6L572.2,419.2L574.8,419.4L578.1,426.1L566.1,431.4L565,439.4L559.7,441.5L560,447L553.9,446.7L548.5,443.4L545.8,446.8L535,446.1L538.4,444.3L534.4,435.8ZM701.7,49.9L701.8,58.9L722.9,67.7L713.5,77.9L731.7,93.6L725.5,105.8L739.5,116.7L736.2,126.3L757.8,136.7L754.4,144.5L743.8,153.4L718.7,173.6L694.3,174.9L671.2,180.7L649.5,184.2L640.5,175.3L626.8,170.1L628,154.6L619.8,140.6L625.1,131.8L635.8,122.4L663.3,106.5L671.4,103.5L669.1,97.5L650.1,90.8L645,85.4L641.4,64.6L620.6,55.7L603.1,49.4L610.1,46.1L624.8,52.8L640.9,52.2L654.8,55.3L665.6,49.6L670,40.4L688.2,36.2L705,41.1ZM665.6,375.7L661.9,380.8L659.6,388.5L656.5,390.5L639.9,384.6L635,385.8L631.8,390.4L624.9,392.8L623.2,391.6L616,394.6L610,395.2L609,399.1L596.5,401.5L590.7,399.3L582.7,394.3L580.8,387.6L581.9,385.2L583.8,380.9L590.5,381.2L595.5,379.3L595.8,377.5L598.7,376.5L599.4,372.2L602.8,371.4L604.9,367.9L609.3,367.9L610.2,369.1L616.2,366.4L624.3,373.2L632.9,369.1L640.1,371.1L650.7,368.4ZM550.4,337.4L557.8,343.5L568.9,345.1L568.3,350.3L576.6,354.2L578.5,349.3L588.9,351.4L590.6,357.3L601.8,358.5L609.3,367.9L604.9,367.9L602.8,371.4L599.4,372.2L598.7,376.5L595.8,377.5L595.5,379.3L590.5,381.2L583.8,380.9L581.9,385.2L574.8,381.5L567.7,382.5L555.8,376.6L550.6,378.1L542.4,386L530.9,379.8L522.2,371.5L514.4,366.9L512.6,358.9L509.8,353.2L520.5,349.1L525.8,344.4L536.3,340.8L539.9,337.2L543.9,339.4ZM854.9,663.5L858.1,664.7L862.4,662.8L865.6,663L866.9,664.4L867.5,666.6L868.2,665.8L870.8,666.2L873.7,664.5L875.6,665.3L876.3,667.1L860.2,676L851.8,673.1L847.2,664.4ZM613.2,504L598.9,496.2L592.5,487.6L586.3,483.1L578.8,475.5L575.1,469.2L567,459.8L570,451.4L575.7,456L578.9,451.9L586.1,451.4L599.6,454.8L610.3,454.5L617.6,458.9L623.2,458.9L619.9,467.8L627.9,475.5L626.2,485.1L622.5,486.1L619.7,487.9L614.9,492.7ZM673.9,510.8L682.4,517.4L684.5,531.1L681.5,531.8L679.2,535.5L670.6,535L664.8,539.6L654.5,541.5L647.5,536.4L644.7,527.4L646.3,520.4L648.3,520.5L648.8,516.3L657.9,513.1L661.4,512.3L666.7,511.1ZM613.6,437.9L625,432.7L634.7,433.6L643.6,441.4L645.8,447.8L655.5,452.5L657.4,460.8L666.9,466.7L671.4,462.1L675.5,464.6L672.1,468L675.3,471.6L671.8,476.2L673.7,483.6L682.1,492.4L676.6,498.8L674.5,505.4L676.3,507.8L673.9,510.8L666.7,511.1L661.4,512.3L660.7,510.8L662.4,508.3L663.9,503.3L661.6,503.4L658.3,499.6L655.6,498.6L653.4,495.3L650.3,494.1L647.9,491.2L645.1,492.3L643.4,499.1L639.8,500.6L640.9,498.8L634.7,494.6L629.4,492.4L626.9,489.6L622.5,486.1L626.2,485.1L627.9,475.5L619.9,467.8L623.2,458.9L617.6,458.9L623.1,451.4L617.8,445.7ZM637.1,505.2L633,507L631.7,503.2L625.5,513.3L626.9,519.9L623.5,518.3L618.7,511.6L611.7,507.4L613.2,504L614.9,492.7L619.7,487.9L622.5,486.1L626.9,489.6L629.4,492.4L634.7,494.6L640.9,498.8L639.8,500.6ZM646.3,520.4L644.7,512.9L640.8,510.8L637.1,505.2L639.8,500.6L643.4,499.1L645.1,492.3L647.9,491.2L650.3,494.1L653.4,495.3L655.6,498.6L658.3,499.6L661.6,503.4L663.9,503.3L662.4,508.3L660.7,510.8L661.4,512.3L657.9,513.1L648.8,516.3L648.3,520.5Z"/>
+    </clipPath>
+    <pattern id="mp-stripe-1jl03by" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path class="mp-hatch-line" d="M0,0 V7" fill="none" stroke="#6E6E68" stroke-width="1.6"/>
+    </pattern>
+    <marker id="mp-arrowhead-1jl03by" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="mp-arrow-head" d="M0,0 L10,5 L0,10 Z" fill="#8E2F1C" stroke="none"/>
+    </marker>
+  </defs>
+  <rect class="mp-bg" x="0" y="0" width="960" height="700" fill="transparent"/>
+  <g class="mp-layer mp-ocean"/>
+  <g class="mp-layer mp-graticule"/>
+  <g class="mp-layer mp-neighbours"/>
+  <g class="mp-layer mp-land">
+    <path class="mp-country" data-iso="FR" data-name="France" d="M-631.2,1390.1L-642.4,1412.3L-648.2,1430.3L-655.3,1439.5L-664,1441.3L-666.4,1434.4L-670.4,1433.4L-676.1,1440L-683.9,1435L-679.1,1424.7L-677.3,1413.6L-673.9,1403.1L-680.6,1388.7L-681.5,1372L-671.4,1351.1L-665.4,1353.8L-652.3,1359.5L-633.9,1380.1ZM419.5,368.5L426.5,373.5L448.1,377.1L440.5,390.3L438.6,404.1L434.4,407.5L427.5,405.7L427.9,410.7L416.7,421.7L416.3,430.7L423.7,427.6L428.9,436.3L428.2,441.9L432.8,449.5L427.3,455.6L431.3,471.2L439.7,473.8L437.9,482.6L423.6,494.1L392.7,488.6L369.7,495.2L367.6,507.6L349.2,510.3L331.8,501L325.9,505.4L297.3,496.1L291.5,488.1L300.2,475.9L305.2,435.8L290.5,415.1L279.9,405.1L257.2,397.6L256.7,383.5L276.6,379.3L301.5,384.2L298.1,362.5L311.8,370.7L347.3,355.9L352.4,340.4L365.5,336.6L367.4,343.2L374.3,343.5L381,351.1L391.2,360L398.9,358.6L411.8,367.2L415.1,368.9ZM458.5,504.4L468.6,496.6L471.4,514.2L466.3,530.2L459.1,526L455.4,512.1Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>France</title>
+    </path>
+    <path class="mp-country" data-iso="NO" data-name="Norway" d="M526.2,-56.6L530.2,-59L546.5,-59.2L560.9,-56.8L598.7,-51.4L570.8,-48.4L565.2,-42.5L555.5,-41L550.8,-33.9L537,-33.6L512,-38.8L522.1,-41.8L504.9,-44.1L482.5,-50.7L473.6,-56.5L503.9,-59L510.2,-56.5ZM731.4,43.7L711.5,48.8L701.7,49.9L705,41.1L688.2,36.2L670,40.4L665.6,49.6L654.8,55.3L640.9,52.2L624.8,52.8L610.1,46.1L603.1,49.4L595.5,49.9L594.7,58.4L571,56.3L568.4,63.6L556.3,63.5L548.8,73L537.3,88.2L518.5,108.2L523.5,113.2L519.3,119L506.3,118.7L498.4,132.7L499.9,153.1L508.8,161L505,179.8L494,190.9L488.3,200.4L478.8,190.3L451.8,209.4L433.3,213.3L414.2,204.8L409.7,187.1L406.2,150.4L418.7,140.5L453.7,127.8L479.3,112.6L502.3,92.6L531.3,66.2L551.5,56.4L583.9,40.5L610.2,35.1L630.4,35.8L647.3,25.8L669.5,26.4L690.8,24L731,32.7L716,36ZM662.8,-59.3L647.1,-55.5L614.7,-54.7L581.5,-55.9L579.2,-57.8L563.1,-57.9L550.5,-61.1L584.7,-62.9L601.1,-61.3L612,-63.3L640.4,-61.6ZM636.3,-42.8L611.5,-39.4L591.1,-41.3L598.5,-43.4L591.3,-46L614.5,-47.6L619.5,-44.6Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Norway</title>
+    </path>
+    <path class="mp-country" data-iso="UA" data-name="Ukraine" d="M795.5,318.9L801.1,319.6L804.1,315.4L808.7,316.4L823.6,314.6L834.8,325.1L831.8,328.8L834,334.6L846,335.5L852.7,343.7L853.1,347.3L873.1,354L884,351L894.9,359.9L903.6,359.7L926.9,365.9L928.2,371.5L924.1,381.6L929.5,392.2L928.4,398.7L914,400.1L907.1,405.6L908.2,414.3L896.3,415.9L887.2,422.3L873,423.3L861,430.7L863.4,441.4L861,440.8L858.4,436.8L853.3,436L841.7,431.8L838.4,436.7L836,434.5L811.4,429.5L809.3,422.1L795.4,424.5L791.2,435.5L781.1,450.2L773.6,446.8L766.7,450L759.4,446.3L763,444.2L765,437.3L768.4,431L766.9,427.4L769.9,425.9L771.7,428.6L780.9,429.2L784.8,427.7L781.6,425.7L782.3,422.7L776.3,417.7L773.1,409.5L767.1,406.3L767.4,399.7L759.9,394.4L753.5,393.7L741.7,387.7L731.8,389.6L728.6,392.4L722.1,392.4L718.9,397L707.9,398.9L703,401.9L695.5,397.1L685.7,397L676.1,394.9L670,399.1L668.5,393.8L659.6,388.5L661.9,380.8L665.6,375.7L668.9,376.9L664.3,368.2L676.3,352.4L683.5,350.2L684.5,344.9L675.4,328.6L682.4,327.9L689.9,322.9L701.2,322.4L716.2,323.9L733.2,328.3L744.8,328.7L750.8,331.4L755.8,328.2L760.3,332.5L773.5,331.6L779.6,333.4L779.2,324.1L783.1,320Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Ukraine</title>
+    </path>
+    <path class="mp-country" data-iso="IT" data-name="Italy" d="M484,418.4L493.4,421.2L495.1,417.5L510.1,414.1L513.7,420.9L535.8,426L534.4,435.8L538.4,444.3L526,441.4L513.7,448.5L514.7,458.4L513,464.2L518.3,474.5L533.3,484.7L541.8,501.7L559.9,518.3L572.3,518.2L576.3,522.7L572,526.9L586.6,534.4L598.6,540.7L612.8,551.7L614.7,555.6L612.1,563.1L602.7,553.3L588.6,549.8L582.5,563.5L594.4,571.3L593,582.4L586.3,583.6L578.3,601.9L571.6,603.6L571.4,597L574.4,585.6L577.7,581.1L570.9,568.8L565.6,558.1L558.9,555.5L553.9,546.4L543.5,542.6L536.4,534.2L524.5,532.9L511.9,523.5L497.2,510L486.2,498.2L481.1,478L473.3,475.6L460.6,468.9L453.4,471.7L444.4,481.1L437.9,482.6L439.7,473.8L431.3,471.2L427.3,455.6L432.8,449.5L428.2,441.9L428.9,436.3L435.5,440.6L443,439.6L451.6,432.9L454.3,436L461.6,435.4L464.8,427.4L476.2,429.9L482.9,426.5ZM556.5,598.6L568.7,596.7L563.5,613.6L566.1,620.3L563,631.3L550.2,623.2L541.9,620.9L518.9,609.9L520.9,598.9L540,600.9ZM458.1,540.3L466,533.8L475.7,548.6L473.7,576.6L466.4,575.2L459.8,582.3L453.7,576.7L453,551.2L449.3,539.2Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Italy</title>
+    </path>
+    <path class="mp-country" data-iso="SE" data-name="Sweden" d="M488.3,200.4L494,190.9L505,179.8L508.8,161L499.9,153.1L498.4,132.7L506.3,118.7L519.3,119L523.5,113.2L518.5,108.2L537.3,88.2L548.8,73L556.3,63.5L568.4,63.6L571,56.3L594.7,58.4L595.5,49.9L603.1,49.4L620.6,55.7L641.4,64.6L645,85.4L650.1,90.8L628.6,94.8L617.5,104.7L620.6,113.6L601.2,125.5L577,138.5L569.1,160.3L579.7,171.4L593.4,180.4L582.4,198.8L568.4,202.6L565,230.9L558.1,247.1L540.8,245.4L533.4,259.3L517,260.1L511.9,243.6L499.5,224.1Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Sweden</title>
+    </path>
+    <path class="mp-country" data-iso="ES" data-name="Spain" d="M194.6,621L193.7,613.9L200.3,605.8L202.9,600L197.8,593.7L203.2,579.7L197.7,567L204.7,565.2L206.1,555.3L208.9,552.2L210.2,535.9L218,530.2L214.3,519.8L205.1,519.1L202.3,521.7L192.9,521.7L189.7,511.6L183.1,514.6L176.8,519.8L178.9,505.1L173.2,496.2L196.7,481.5L215.6,485.1L236.6,485L253.1,488.5L266.1,487.4L291.5,488.1L297.3,496.1L325.9,505.4L331.8,501L349.2,510.3L367.6,507.6L368.2,519.6L352.8,533.4L332.2,537.9L330.5,544.9L320.3,556.5L313.4,573.7L319.3,585.9L309.6,595.4L305.6,609.3L293.1,613.6L280.8,630.2L260.1,630.5L244.5,630.1L233.8,637.7L227.1,645.9L219.2,644.1L213.5,636.8L209.6,624.4Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Spain</title>
+    </path>
+    <path class="mp-country" data-iso="GB" data-name="United Kingdom" d="M241.5,286.7L231,283L222,283.2L226.1,273.6L224.2,264.1L236.2,263.4L250.5,274.4ZM285.7,295.1L285.8,295.1L288.6,284.6L279.9,273.6L279.7,273.3L262.6,270.2L259.6,265.4L265.6,257.5L261.3,252.7L252.9,261L253.7,244.1L247.5,235.3L254.5,217.7L266.8,204.1L277.7,205.5L294.5,204.1L278,222.2L292.4,219.9L307.6,220L302.9,233.9L289,249.4L303.5,250.5L304.5,252.3L315.8,273.1L325.5,276L333.2,296.5L336.9,303.7L354.5,307.2L352.2,318.9L344.4,324.4L349.9,334L336.1,343.8L316.3,343.6L290.7,348.8L284,345.1L273.6,353.9L260,351.8L248.9,359L241.3,355.3L264.7,335.5L278.2,331.4L278.1,331.4L255.4,328.3L251.8,320.9L267.7,315.2L260.5,305.3L264.3,293.4Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>United Kingdom</title>
+    </path>
+    <path class="mp-country" data-iso="FI" data-name="Finland" d="M701.7,49.9L701.8,58.9L722.9,67.7L713.5,77.9L731.7,93.6L725.5,105.8L739.5,116.7L736.2,126.3L757.8,136.7L754.4,144.5L743.8,153.4L718.7,173.6L694.3,174.9L671.2,180.7L649.5,184.2L640.5,175.3L626.8,170.1L628,154.6L619.8,140.6L625.1,131.8L635.8,122.4L663.3,106.5L671.4,103.5L669.1,97.5L650.1,90.8L645,85.4L641.4,64.6L620.6,55.7L603.1,49.4L610.1,46.1L624.8,52.8L640.9,52.2L654.8,55.3L665.6,49.6L670,40.4L688.2,36.2L705,41.1Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Finland</title>
+    </path>
+    <path class="mp-country" data-iso="PL" data-name="Poland" d="M670.2,285.9L671.7,293.9L676.5,300.8L677.1,308L668.8,311.8L674.2,320.4L675.4,328.6L684.5,344.9L683.5,350.2L676.3,352.4L664.3,368.2L668.9,376.9L665.6,375.7L650.7,368.4L640.1,371.1L632.9,369.1L624.3,373.2L616.2,366.4L610.2,369.1L609.3,367.9L601.8,358.5L590.6,357.3L588.9,351.4L578.5,349.3L576.6,354.2L568.3,350.3L568.9,345.1L557.8,343.5L550.4,337.4L543.8,325.5L544.7,319.1L540.6,309.3L535,302.8L538.8,297.9L535.1,288.7L544.7,283.4L566.7,275.1L584.4,269.1L598.9,272.1L600.3,276.4L614.2,276.7L632.1,278.7L658.5,278.4L666.1,280.4Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Poland</title>
+    </path>
+    <path class="mp-country" data-iso="GR" data-name="Greece" d="M748.3,660L746.7,666.5L723.1,668.4L723,664.7L702.6,660.5L705.1,651.2L714.6,658.5L727.3,657.3L739.7,658.8L739.6,662.7ZM684.5,531.1L696.4,531.7L708.6,526L720.4,533.3L734.7,531.3L733.9,521L742.1,526.5L738.4,539.5L734.8,541.9L725.1,541.3L716.6,539.3L697.7,544.7L709.7,556.5L701.8,560L692.9,560L683.7,549.1L681,553.8L685.5,566.3L694.2,576.3L688.5,580.9L698.2,590.7L706.6,596.9L707.7,609L692.3,603.3L697.8,614.3L687.7,616.6L695.1,635.6L684.2,635.9L670.2,626.5L663.1,609.3L659.4,595L652.5,585.2L643.5,573.1L642.1,567.1L649,556.8L649.5,550L654.5,547L654.5,541.5L664.8,539.6L670.6,535L679.2,535.5L681.5,531.8Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Greece</title>
+    </path>
+    <path class="mp-country" data-iso="RO" data-name="Romania" d="M759.4,446.3L766.7,450L773.6,446.8L781.1,450.2L782,455.4L775,459.8L770.1,457.9L768.5,482.3L759.1,480.2L746.9,472.8L729,477.5L721.7,482.7L698.7,481.6L686.4,478.4L680.4,479.9L675.3,471.6L672.1,468L675.5,464.6L671.4,462.1L666.9,466.7L657.4,460.8L655.5,452.5L645.8,447.8L643.6,441.4L634.7,433.6L646.7,429.8L654.9,416.4L661,403.1L670,399.1L676.1,394.9L685.7,397L695.5,397.1L703,401.9L707.9,398.9L718.9,397L722.1,392.4L728.6,392.4L733.4,394.3L738.7,400.1L744.6,408.4L754.7,420.1L756.3,428.7L755.6,437.2Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Romania</title>
+    </path>
+    <path class="mp-country" data-iso="DE" data-name="Germany" d="M535.1,288.7L538.8,297.9L535,302.8L540.6,309.3L544.7,319.1L543.8,325.5L550.4,337.4L543.9,339.4L539.9,337.2L536.3,340.8L525.8,344.4L520.5,349.1L509.8,353.2L512.6,358.9L514.4,366.9L522.2,371.5L530.9,379.8L525.9,388.7L520.6,391.1L523.1,403.8L521.8,407.1L516.9,403.1L509.6,402.5L498.8,406L485.4,405.2L483.3,410.4L475.5,404.9L471,406L454.6,400L451.5,404.3L438.6,404.1L440.5,390.3L448.1,377.1L426.5,373.5L419.5,368.5L420.4,360.1L417.5,355.9L419.3,343.1L417.1,323.5L425.9,323.5L429.6,316.6L433.4,299.8L430.7,293.6L433.6,289.8L445.7,288.8L448.4,292.8L458.1,283.9L454.8,277.2L454.1,267.1L464.9,269.5L474.1,266.8L474.4,273.6L489,277.8L489,284.1L503.6,280.8L511.5,275.9L528,282.9Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Germany</title>
+    </path>
+    <path class="mp-country" data-iso="IS" data-name="Iceland" d="M159.3,84.6L154.4,93.6L166.9,103.3L147.8,114.3L107.8,124.5L95.8,127.2L79,125L43.7,120.3L58.4,113.8L32.1,106.7L55.9,103.9L56.5,99.7L30.5,96.4L42,87.2L61.9,85.2L79.2,94.7L100.7,87.1L115.8,91L138.4,83.6Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Iceland</title>
+    </path>
+    <path class="mp-country" data-iso="BY" data-name="Belarus" d="M731.9,246L747.6,250.3L750.2,254.7L757.4,252.6L772,256.8L774.8,265L772.5,269.8L783.5,281.5L789.9,284.8L789.6,288L799.9,291.2L804.9,296L799.9,300L788.1,299.4L785.6,301.1L790,307.1L795.5,318.9L783.1,320L779.2,324.1L779.6,333.4L773.5,331.6L760.3,332.5L755.8,328.2L750.8,331.4L744.8,328.7L733.2,328.3L716.2,323.9L701.2,322.4L689.9,322.9L682.4,327.9L675.4,328.6L674.2,320.4L668.8,311.8L677.1,308L676.5,300.8L671.7,293.9L670.2,285.9L684.1,286L698.9,279.2L701,269.2L711.9,263.5L709.5,255.6L717.7,252.7Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Belarus</title>
+    </path>
+    <path class="mp-country" data-iso="PT" data-name="Portugal" d="M176.8,519.8L183.1,514.6L189.7,511.6L192.9,521.7L202.3,521.7L205.1,519.1L214.3,519.8L218,530.2L210.2,535.9L208.9,552.2L206.1,555.3L204.7,565.2L197.7,567L203.2,579.7L197.8,593.7L202.9,600L200.3,605.8L193.7,613.9L194.6,621L187.7,626.6L179.3,623.6L170.7,625.9L174.4,609.1L173.9,596L166.8,594L163.5,585.9L165.9,572L172.9,564.3L174.8,555.8L179.1,543.2L179.5,534.3L176.9,526.9Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Portugal</title>
+    </path>
+    <path class="mp-country" data-iso="AT" data-name="Austria" d="M582.7,394.3L582,402.3L573.5,402.4L576.6,406.6L572.2,419.2L569.4,422.6L556,423L548.5,427.5L535.8,426L513.7,420.9L510.1,414.1L495.1,417.5L493.4,421.2L484,418.4L476.2,417.9L469.3,414.3L471.6,409.5L471,406L475.5,404.9L483.3,410.4L485.4,405.2L498.8,406L509.6,402.5L516.9,403.1L521.8,407.1L523.1,403.8L520.6,391.1L525.9,388.7L530.9,379.8L542.4,386L550.6,378.1L555.8,376.6L567.7,382.5L574.8,381.5L581.9,385.2L580.8,387.6Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Austria</title>
+    </path>
+    <path class="mp-country" data-iso="LV" data-name="Latvia" d="M716,223.5L723.3,227.5L725.8,235.8L731.9,246L717.7,252.7L709.5,255.6L694.7,247.2L687,246L684.6,242.4L670.9,244.2L647.1,243L631.4,248.4L630.6,235.3L636.4,224.6L648.9,218.8L661.5,231.5L672.8,231.2L673.8,218.2L685.2,215.2L691.6,217.2L704.5,223.5Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Latvia</title>
+    </path>
+    <path class="mp-country" data-iso="CZ" data-name="Czechia" d="M550.4,337.4L557.8,343.5L568.9,345.1L568.3,350.3L576.6,354.2L578.5,349.3L588.9,351.4L590.6,357.3L601.8,358.5L609.3,367.9L604.9,367.9L602.8,371.4L599.4,372.2L598.7,376.5L595.8,377.5L595.5,379.3L590.5,381.2L583.8,380.9L581.9,385.2L574.8,381.5L567.7,382.5L555.8,376.6L550.6,378.1L542.4,386L530.9,379.8L522.2,371.5L514.4,366.9L512.6,358.9L509.8,353.2L520.5,349.1L525.8,344.4L536.3,340.8L539.9,337.2L543.9,339.4Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Czechia</title>
+    </path>
+    <path class="mp-country" data-iso="HU" data-name="Hungary" d="M659.6,388.5L668.5,393.8L670,399.1L661,403.1L654.9,416.4L646.7,429.8L634.7,433.6L625,432.7L613.6,437.9L608,440.9L595,437.1L583.1,428.6L578.1,426.1L574.8,419.4L572.2,419.2L576.6,406.6L573.5,402.4L582,402.3L582.7,394.3L590.7,399.3L596.5,401.5L609,399.1L610,395.2L616,394.6L623.2,391.6L624.9,392.8L631.8,390.4L635,385.8L639.9,384.6L656.5,390.5Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Hungary</title>
+    </path>
+    <path class="mp-country" data-iso="BG" data-name="Bulgaria" d="M675.3,471.6L680.4,479.9L686.4,478.4L698.7,481.6L721.7,482.7L729,477.5L746.9,472.8L759.1,480.2L768.5,482.3L761.3,490.8L757.1,505.4L763.3,517.2L749.4,514.4L733.9,521L734.7,531.3L720.4,533.3L708.6,526L696.4,531.7L684.5,531.1L682.4,517.4L673.9,510.8L676.3,507.8L674.5,505.4L676.6,498.8L682.1,492.4L673.7,483.6L671.8,476.2Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Bulgaria</title>
+    </path>
+    <path class="mp-country" data-iso="HR" data-name="Croatia" d="M578.1,426.1L583.1,428.6L595,437.1L608,440.9L613.6,437.9L617.8,445.7L623.1,451.4L617.6,458.9L610.3,454.5L599.6,454.8L586.1,451.4L578.9,451.9L575.7,456L570,451.4L567,459.8L575.1,469.2L578.8,475.5L586.3,483.1L592.5,487.6L598.9,496.2L613.2,504L611.7,507.4L596.4,499.9L587,492.5L572.3,486.4L558.6,471.4L561.7,469.9L554.2,461.4L553.7,454.6L543.6,451.4L539.2,460.1L534.4,453.4L534.5,446.4L535,446.1L545.8,446.8L548.5,443.4L553.9,446.7L560,447L559.7,441.5L565,439.4L566.1,431.4Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Croatia</title>
+    </path>
+    <path class="mp-country" data-iso="SK" data-name="Slovakia" d="M665.6,375.7L661.9,380.8L659.6,388.5L656.5,390.5L639.9,384.6L635,385.8L631.8,390.4L624.9,392.8L623.2,391.6L616,394.6L610,395.2L609,399.1L596.5,401.5L590.7,399.3L582.7,394.3L580.8,387.6L581.9,385.2L583.8,380.9L590.5,381.2L595.5,379.3L595.8,377.5L598.7,376.5L599.4,372.2L602.8,371.4L604.9,367.9L609.3,367.9L610.2,369.1L616.2,366.4L624.3,373.2L632.9,369.1L640.1,371.1L650.7,368.4Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Slovakia</title>
+    </path>
+    <path class="mp-country" data-iso="LT" data-name="Lithuania" d="M709.5,255.6L711.9,263.5L701,269.2L698.9,279.2L684.1,286L670.2,285.9L666.1,280.4L658.5,278.4L656.8,273.9L657.8,269L651.2,266.2L635.9,263.1L631.4,248.4L647.1,243L670.9,244.2L684.6,242.4L687,246L694.7,247.2Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Lithuania</title>
+    </path>
+    <path class="mp-country" data-iso="RS" data-name="Serbia" d="M613.6,437.9L625,432.7L634.7,433.6L643.6,441.4L645.8,447.8L655.5,452.5L657.4,460.8L666.9,466.7L671.4,462.1L675.5,464.6L672.1,468L675.3,471.6L671.8,476.2L673.7,483.6L682.1,492.4L676.6,498.8L674.5,505.4L676.3,507.8L673.9,510.8L666.7,511.1L661.4,512.3L660.7,510.8L662.4,508.3L663.9,503.3L661.6,503.4L658.3,499.6L655.6,498.6L653.4,495.3L650.3,494.1L647.9,491.2L645.1,492.3L643.4,499.1L639.8,500.6L640.9,498.8L634.7,494.6L629.4,492.4L626.9,489.6L622.5,486.1L626.2,485.1L627.9,475.5L619.9,467.8L623.2,458.9L617.6,458.9L623.1,451.4L617.8,445.7Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Serbia</title>
+    </path>
+    <path class="mp-country" data-iso="CH" data-name="Switzerland" d="M471,406L471.6,409.5L469.3,414.3L476.2,417.9L484,418.4L482.9,426.5L476.2,429.9L464.8,427.4L461.6,435.4L454.3,436L451.6,432.9L443,439.6L435.5,440.6L428.9,436.3L423.7,427.6L416.3,430.7L416.7,421.7L427.9,410.7L427.5,405.7L434.4,407.5L438.6,404.1L451.5,404.3L454.6,400Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Switzerland</title>
+    </path>
+    <path class="mp-country" data-iso="EE" data-name="Estonia" d="M720.3,190.2L722.9,193.1L714.6,202.6L721.2,218.2L716,223.5L704.5,223.5L691.6,217.2L685.2,215.2L673.8,218.2L674,208.2L669.2,210.4L659.7,204.4L657.3,194.9L674.1,190.4L691,188L706.2,190.7Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Estonia</title>
+    </path>
+    <path class="mp-country" data-iso="DK" data-name="Denmark" d="M474.1,266.8L464.9,269.5L454.1,267.1L448.3,257.3L447.8,239.5L450.2,234.9L454.2,229.8L466.5,228.7L471.3,224L482.5,219.2L482.2,228L478.2,233.5L479.9,238.3L487.6,240.9L484.3,247.5L480.1,245.6L470.1,258.2ZM508.4,247L513.2,255.7L505.2,270L489.9,260L487.8,252.7Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Denmark</title>
+    </path>
+    <path class="mp-country" data-iso="AL" data-name="Albania" d="M654.5,541.5L654.5,547L649.5,550L649,556.8L642.1,567.1L639.3,565.6L638.7,561L629.4,553.9L627.5,543.9L628,529.6L629.8,523.2L626.9,519.9L625.5,513.3L631.7,503.2L633,507L637.1,505.2L640.8,510.8L644.7,512.9L646.3,520.4L644.7,527.4L647.5,536.4Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Albania</title>
+    </path>
+    <path class="mp-country" data-iso="IE" data-name="Ireland" d="M241.5,286.7L242.7,299.6L230,316L202.8,326.9L182.3,324.1L196.5,304.9L191.1,286.4L212.4,272.4L224.2,264.1L226.1,273.6L222,283.2L231,283Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Ireland</title>
+    </path>
+    <path class="mp-country" data-iso="BA" data-name="Bosnia and Herz." d="M613.2,504L598.9,496.2L592.5,487.6L586.3,483.1L578.8,475.5L575.1,469.2L567,459.8L570,451.4L575.7,456L578.9,451.9L586.1,451.4L599.6,454.8L610.3,454.5L617.6,458.9L623.2,458.9L619.9,467.8L627.9,475.5L626.2,485.1L622.5,486.1L619.7,487.9L614.9,492.7Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Bosnia and Herz.</title>
+    </path>
+    <path class="mp-country" data-iso="MD" data-name="Moldova" d="M728.6,392.4L731.8,389.6L741.7,387.7L753.5,393.7L759.9,394.4L767.4,399.7L767.1,406.3L773.1,409.5L776.3,417.7L782.3,422.7L781.6,425.7L784.8,427.7L780.9,429.2L771.7,428.6L769.9,425.9L766.9,427.4L768.4,431L765,437.3L763,444.2L759.4,446.3L755.6,437.2L756.3,428.7L754.7,420.1L744.6,408.4L738.7,400.1L733.4,394.3Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Moldova</title>
+    </path>
+    <path class="mp-country" data-iso="NL" data-name="Netherlands" d="M430.7,293.6L433.4,299.8L429.6,316.6L425.9,323.5L417.1,323.5L419.3,343.1L411.2,338.7L402,330.5L388.3,334.4L377.5,332.9L385.2,327.8L398.7,300.7L418.7,293.1Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Netherlands</title>
+    </path>
+    <path class="mp-country" data-iso="BE" data-name="Belgium" d="M419.3,343.1L417.5,355.9L413.6,356.6L411.8,367.2L398.9,358.6L391.2,360L381,351.1L374.3,343.5L367.4,343.2L365.5,336.6L377.5,332.9L388.3,334.4L402,330.5L411.2,338.7Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Belgium</title>
+    </path>
+    <path class="mp-country" data-iso="SI" data-name="Slovenia" d="M535.8,426L548.5,427.5L556,423L569.4,422.6L572.2,419.2L574.8,419.4L578.1,426.1L566.1,431.4L565,439.4L559.7,441.5L560,447L553.9,446.7L548.5,443.4L545.8,446.8L535,446.1L538.4,444.3L534.4,435.8Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Slovenia</title>
+    </path>
+    <path class="mp-country" data-iso="MK" data-name="Macedonia" d="M673.9,510.8L682.4,517.4L684.5,531.1L681.5,531.8L679.2,535.5L670.6,535L664.8,539.6L654.5,541.5L647.5,536.4L644.7,527.4L646.3,520.4L648.3,520.5L648.8,516.3L657.9,513.1L661.4,512.3L666.7,511.1Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Macedonia</title>
+    </path>
+    <path class="mp-country" data-iso="ME" data-name="Montenegro" d="M637.1,505.2L633,507L631.7,503.2L625.5,513.3L626.9,519.9L623.5,518.3L618.7,511.6L611.7,507.4L613.2,504L614.9,492.7L619.7,487.9L622.5,486.1L626.9,489.6L629.4,492.4L634.7,494.6L640.9,498.8L639.8,500.6Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Montenegro</title>
+    </path>
+    <path class="mp-country" data-iso="XK" data-name="Kosovo" d="M646.3,520.4L644.7,512.9L640.8,510.8L637.1,505.2L639.8,500.6L643.4,499.1L645.1,492.3L647.9,491.2L650.3,494.1L653.4,495.3L655.6,498.6L658.3,499.6L661.6,503.4L663.9,503.3L662.4,508.3L660.7,510.8L661.4,512.3L657.9,513.1L648.8,516.3L648.3,520.5Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Kosovo</title>
+    </path>
+    <path class="mp-country" data-iso="CY" data-name="Cyprus" d="M854.9,663.5L858.1,664.7L862.4,662.8L865.6,663L866.9,664.4L867.5,666.6L868.2,665.8L870.8,666.2L873.7,664.5L875.6,665.3L876.3,667.1L860.2,676L851.8,673.1L847.2,664.4Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Cyprus</title>
+    </path>
+    <path class="mp-country" data-iso="LU" data-name="Luxembourg" d="M417.5,355.9L420.4,360.1L419.5,368.5L415.1,368.9L411.8,367.2L413.6,356.6Z" fill="#D8D8D2" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round">
+      <title>Luxembourg</title>
+    </path>
+  </g>
+  <g class="mp-layer mp-terrain"/>
+  <g class="mp-layer mp-hydro" clip-path="url(#mp-land-clip-1jl03by)">
+    <path class="mp-water" data-kind="lake" fill="#8FB0C4" d="M528.8,194.7L528.9,196.5L528.1,199.5L519.3,204.6L513.5,206.1L508.5,206.1L509.3,201.7L508.7,200.2L511.1,198.8L515.6,198L518,195.9L523.2,192.4Z" stroke="none"/>
+    <path class="mp-water" data-kind="river" fill="none" d="M450.2,395.6L455,397.1L468,393.8L487.6,384.1L502.1,381.4L507.4,376.8L509.1,377.6L512.4,378.2L514.6,378.9L516.8,379.7L521.7,382L527.3,384.5L529.4,385.5L548.2,392.1L552.6,392.5L562.2,389.4L566.6,389.8L581,393.6L590.6,399.1L596.2,401.6L609.1,399.1L612.5,400.6L614.4,403.4L613.4,413L614.5,420.7L613.9,430.8L612.6,435.3L612.7,436.7L613.3,438.1L614.5,439.9L616.4,443.5L617.6,445.7L619.4,447.1L621.9,449.7L623,451.1L624.8,451.5L629.2,452.3L633.3,453.3L634.8,453.7L641.5,460.2L645,461.4L654.3,459.6L657.2,461L667.2,466.8L671.3,462L675.4,464.6L672.3,468.2L675.3,471.5L680.5,479.8L686.7,478.4L698.7,481.6L721.9,482.9L728.8,477.4L746.9,472.9L747.4,473.3L748.1,473.7L749.1,472.9L752.3,471.5L755.5,470.1L757.1,469.7L759.2,468.2L758.5,466.4L755.6,461.4L756.3,451.9L756.7,450.5L758.6,448.3L759.1,446.9L761.3,447.5L764.9,448.9L766.7,450.1L773.5,446.9L781.1,450.1" stroke="#8FB0C4" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="mp-layer mp-borders" fill="none">
+    <path class="mp-hatch" data-kind="disputed" data-name="N. Cyprus" d="M882.3,653.7L874.5,660.3L874.2,662.2L874.7,663.5L876,665.1L875.5,665.3L874.3,664.6L873.8,664.6L873.2,665.1L872.6,665.5L872.1,665.7L871.6,665.7L870.8,666.2L869.6,666.2L868.3,665.7L867.5,666.6L867.2,666.6L867,664.4L866.2,663.5L865.5,663.1L864.7,663.3L863.4,663.1L862.4,662.9L860.6,663.3L859.2,664L858.1,664.6L857.3,664.6L855.7,664L854.7,663.3L854.5,662.9L855.5,663.1L857.2,662.7L857.8,660.5L857.8,658.1L860.8,658.7L864,659.2L866.4,659.2L868.9,658.9L876,656.3L878,654.6L879.2,654.1L881.4,652.8L883.8,652.2Z" fill="url(#mp-stripe-1jl03by)" stroke="none">
+      <title>N. Cyprus — Self admin.; Claimed by Cyprus</title>
+    </path>
+    <path class="mp-hatch" data-kind="breakaway" data-name="Transnistria" d="M757.9,394.8L757.3,394.8L756.7,395L757.7,393.8L758.7,394L761.4,394.4L763.2,396.7L764.1,397.7L764.9,398.1L765.9,397.7L766.6,397.1L767.2,397.5L768.3,399.1L768.9,401L769,402L768.9,403.4L768.5,404.9L768.1,405.9L768.4,406.7L768.9,407.3L769.6,407.7L771.7,408.9L772.6,409.8L773.9,410.6L774.7,410.6L775.2,411L775.4,411.4L775.4,412.6L775.1,413.8L775.3,414.6L776,415.3L776.3,416.3L776.4,417.1L776.9,417.5L778.9,418.7L781.5,419.7L782.2,420.7L782.7,421.8L782.8,423.6L782.8,425.4L782.5,425.2L781,424.6L780.4,424.2L780.2,423.8L780,423.4L779,423L778.6,422.4L778.9,421.8L778.6,421.1L777.9,420.1L777,419.7L776.4,420.3L775.7,419.7L775,418.1L774.2,417.3L772.4,416.9L772.2,416.7L772.5,416.3L773,415.7L772.9,414.9L772,414L771.2,413.4L770.6,413.6L769.9,413.6L769.4,413.6L769.2,413.4L769.3,412.8L769.3,411.8L768.4,410.2L768.6,409.6L768.5,409.1L768.2,408.7L768,408.1L768,407.5L767.6,406.5L766.5,404.9L765.8,403L765.8,400.6L764.3,398.7L761.7,396.9L759.8,396.4L759.1,396.6L758.6,396.2L758.5,395.4Z" fill="url(#mp-stripe-1jl03by)" stroke="none">
+      <title>Transnistria — Self admin.; Claimed by Moldova</title>
+    </path>
+    <path class="mp-hatch" data-kind="disputed" data-name="Crimea" d="M863.2,441.5L863.6,442.1L868.1,447.1L870.1,449.1L871.6,449.7L873.2,449.9L875.9,448.3L877.1,448.1L880,448.7L880.9,447.7L882.2,447.1L884,446.9L886.3,447.5L888.7,448.3L887.9,450.1L887.2,451.5L887.1,453.1L886.8,454.7L884.4,455.5L881.6,455.5L878.9,455.9L877.7,455.3L877,454.7L875.7,454.1L873.9,453.7L872.4,454.1L871.1,456.5L868.1,458.1L867.5,460.2L864.3,459.8L861.7,460L858.1,461.8L855.6,465.4L852.7,467.8L850.3,468.4L847.9,468.2L846.3,467.6L842.7,465.2L842.7,464.2L843.1,463.8L843.6,462.6L844.2,457.9L843.8,456.5L842.8,454.1L839.9,452.3L838,452.7L836.8,452.3L832.2,449.1L829.9,448.9L827.5,449.5L826.5,449.1L825.7,448.1L830.1,444.3L834.5,441.1L836.6,440.7L839.3,439.3L841.9,437.1L841.4,435.5L840.4,434.1L841.2,433.1L841.1,431.7L843.5,431.9L847.1,433.9L848.7,434.3L850.1,434.1L852.2,434.9L854,436.7L855.1,436.5L857.7,436.5L859.5,438.3L860,440.3L862.5,441.5Z" fill="url(#mp-stripe-1jl03by)" stroke="none">
+      <title>Crimea — Admin. by Russia; Claimed by Ukraine</title>
+    </path>
+    <path class="mp-hatch" data-kind="breakaway" data-name="Donetsk People's Republic" d="M904.7,388L904.7,388L906.3,388.4L907.7,389.9L906.9,390.7L907,391.3L909.2,391.5L910.3,393.4L913.3,394.4L913.7,395L913.6,395.8L914.1,396.2L916.6,396.6L917.3,396.9L918,399.1L917.9,399.5L917.8,399.7L915.8,399.5L914.7,399.9L913.6,402.4L912.5,403.2L910.7,404.2L908.6,404.4L907.6,405.3L907.4,406.9L907.7,408.3L907.5,409.1L907.2,409.6L907.1,410L907.3,410.4L907.8,410.6L908.4,410.8L908.5,411.2L908.4,411.6L907.8,412.2L907.6,412.8L907.9,413.6L908,414.6L907.6,414.8L902.2,414.4L901.2,414.6L901.2,414L900.8,412.6L900.4,411.2L900.9,410.2L900.5,409.3L898.2,406.5L896,403.2L895,401.4L894.3,398.9L894.5,397.5L895.2,396.6L897.3,395.2L897.4,392.9L898.4,391.5L899.7,389.4L903,388.4Z" fill="url(#mp-stripe-1jl03by)" stroke="none">
+      <title>Donetsk People's Republic — Self admin.; Claimed by Ukraine</title>
+    </path>
+    <path class="mp-hatch" data-kind="breakaway" data-name="Luhansk People's Republic" d="M917.8,399.7L917.9,399.5L918,399.1L917.3,396.9L916.6,396.6L914.1,396.2L913.6,395.8L913.7,395L913.3,394.4L910.3,393.4L909.2,391.5L907,391.3L906.9,390.7L907.7,389.9L906.3,388.4L904.7,388L904.7,388L904.7,388L904.5,387.4L904.5,386.7L903.6,386.3L903.7,385.7L903.4,385.1L904.2,383.8L905.5,383.4L908,383.8L910.7,383L913.7,384.5L915.8,384.3L916.6,383.6L918.2,383.4L919.9,384.5L921.6,385.5L924.3,385.3L924.3,385.3L926.3,385.7L927.5,386.3L928,387.4L928.6,388.6L928.9,389.8L928.4,390.3L928.6,390.9L928.9,391.1L929.7,391.3L930.3,391.5L930.5,392.1L929.7,393.4L928.9,396L928.8,397.5L929,398.9L928.6,399.9L927.4,399.9L923.3,400.1L919.8,399.9L918.3,399.7Z" fill="url(#mp-stripe-1jl03by)" stroke="none">
+      <title>Luhansk People's Republic — Self admin.; Claimed by Ukraine</title>
+    </path>
+    <path class="mp-border" data-kind="intl" d="M701.7,49.9L705,41.1L688.2,36.2L670,40.4L665.6,49.6L654.8,55.3L640.9,52.2L624.8,52.8L610.1,46.1L603.1,49.4L595.5,49.9L594.7,58.4L571,56.3L568.4,63.6L556.3,63.5L548.8,73L537.3,88.2L518.5,108.2L523.5,113.2L519.3,119L506.3,118.7L498.4,132.7L499.9,153.1L508.8,161L505,179.8L494,190.9L488.3,200.4M365.5,336.6L367.4,343.2L374.3,343.5L381,351.1L391.2,360L398.9,358.6L411.8,367.2L415.1,368.9L419.5,368.5L426.5,373.5L448.1,377.1L440.5,390.3L438.6,404.1L434.4,407.5L427.5,405.7L427.9,410.7L416.7,421.7L416.3,430.7L423.7,427.6L428.9,436.3L428.2,441.9L432.8,449.5L427.3,455.6L431.3,471.2L439.7,473.8L437.9,482.6M367.6,507.6L349.2,510.3L331.8,501L325.9,505.4L297.3,496.1L291.5,488.1M603.1,49.4L620.6,55.7L641.4,64.6L645,85.4L650.1,90.8M795.5,318.9L783.1,320L779.2,324.1L779.6,333.4L773.5,331.6L760.3,332.5L755.8,328.2L750.8,331.4L744.8,328.7L733.2,328.3L716.2,323.9L701.2,322.4L689.9,322.9L682.4,327.9L675.4,328.6L674.2,320.4L668.8,311.8L677.1,308L676.5,300.8L671.7,293.9L670.2,285.9L684.1,286L698.9,279.2L701,269.2L711.9,263.5L709.5,255.6L717.7,252.7L731.9,246M781.1,450.2L773.6,446.8L766.7,450L759.4,446.3L763,444.2L765,437.3L768.4,431L766.9,427.4L769.9,425.9L771.7,428.6L780.9,429.2L784.8,427.7L781.6,425.7L782.3,422.7L776.3,417.7L773.1,409.5L767.1,406.3L767.4,399.7L759.9,394.4L753.5,393.7L741.7,387.7L731.8,389.6L728.6,392.4L722.1,392.4L718.9,397L707.9,398.9L703,401.9L695.5,397.1L685.7,397L676.1,394.9L670,399.1L668.5,393.8L659.6,388.5L661.9,380.8L665.6,375.7L668.9,376.9L664.3,368.2L676.3,352.4L683.5,350.2L684.5,344.9L675.4,328.6M665.6,375.7L650.7,368.4L640.1,371.1L632.9,369.1L624.3,373.2L616.2,366.4L610.2,369.1L609.3,367.9L601.8,358.5L590.6,357.3L588.9,351.4L578.5,349.3L576.6,354.2L568.3,350.3L568.9,345.1L557.8,343.5L550.4,337.4L543.8,325.5L544.7,319.1L540.6,309.3L535,302.8L538.8,297.9L535.1,288.7M658.5,278.4L666.1,280.4L670.2,285.9M670,399.1L661,403.1L654.9,416.4L646.7,429.8L634.7,433.6L625,432.7L613.6,437.9L608,440.9L595,437.1L583.1,428.6L578.1,426.1L574.8,419.4L572.2,419.2M582.7,394.3L582,402.3L573.5,402.4L576.6,406.6L572.2,419.2L569.4,422.6L556,423L548.5,427.5L535.8,426L513.7,420.9L510.1,414.1L495.1,417.5L493.4,421.2L484,418.4L476.2,417.9L469.3,414.3L471.6,409.5L471,406L475.5,404.9L483.3,410.4L485.4,405.2L498.8,406L509.6,402.5L516.9,403.1L521.8,407.1L523.1,403.8L520.6,391.1L525.9,388.7L530.9,379.8L542.4,386L550.6,378.1L555.8,376.6L567.7,382.5L574.8,381.5L581.9,385.2L580.8,387.6L582.7,394.3L590.7,399.3L596.5,401.5L609,399.1L610,395.2L616,394.6L623.2,391.6L624.9,392.8L631.8,390.4L635,385.8L639.9,384.6L656.5,390.5L659.6,388.5M759.4,446.3L755.6,437.2L756.3,428.7L754.7,420.1L744.6,408.4L738.7,400.1L733.4,394.3L728.6,392.4M768.5,482.3L759.1,480.2L746.9,472.8L729,477.5L721.7,482.7L698.7,481.6L686.4,478.4L680.4,479.9L675.3,471.6L672.1,468L675.5,464.6L671.4,462.1L666.9,466.7L657.4,460.8L655.5,452.5L645.8,447.8L643.6,441.4L634.7,433.6M631.4,248.4L647.1,243L670.9,244.2L684.6,242.4L687,246L694.7,247.2L709.5,255.6M673.8,218.2L685.2,215.2L691.6,217.2L704.5,223.5L716,223.5M550.4,337.4L543.9,339.4L539.9,337.2L536.3,340.8L525.8,344.4L520.5,349.1L509.8,353.2L512.6,358.9L514.4,366.9L522.2,371.5L530.9,379.8M471,406L454.6,400L451.5,404.3L438.6,404.1M419.5,368.5L420.4,360.1L417.5,355.9L419.3,343.1L417.1,323.5L425.9,323.5L429.6,316.6L433.4,299.8L430.7,293.6M454.1,267.1L464.9,269.5L474.1,266.8M733.9,521L734.7,531.3L720.4,533.3L708.6,526L696.4,531.7L684.5,531.1L682.4,517.4L673.9,510.8L676.3,507.8L674.5,505.4L676.6,498.8L682.1,492.4L673.7,483.6L671.8,476.2L675.3,471.6M642.1,567.1L649,556.8L649.5,550L654.5,547L654.5,541.5L664.8,539.6L670.6,535L679.2,535.5L681.5,531.8L684.5,531.1M626.9,519.9L625.5,513.3L631.7,503.2L633,507L637.1,505.2L640.8,510.8L644.7,512.9L646.3,520.4L644.7,527.4L647.5,536.4L654.5,541.5M613.6,437.9L617.8,445.7L623.1,451.4L617.6,458.9L610.3,454.5L599.6,454.8L586.1,451.4L578.9,451.9L575.7,456L570,451.4L567,459.8L575.1,469.2L578.8,475.5L586.3,483.1L592.5,487.6L598.9,496.2L613.2,504L611.7,507.4M535,446.1L545.8,446.8L548.5,443.4L553.9,446.7L560,447L559.7,441.5L565,439.4L566.1,431.4L578.1,426.1M484,418.4L482.9,426.5L476.2,429.9L464.8,427.4L461.6,435.4L454.3,436L451.6,432.9L443,439.6L435.5,440.6L428.9,436.3M411.8,367.2L413.6,356.6L417.5,355.9M377.5,332.9L388.3,334.4L402,330.5L411.2,338.7L419.3,343.1M176.8,519.8L183.1,514.6L189.7,511.6L192.9,521.7L202.3,521.7L205.1,519.1L214.3,519.8L218,530.2L210.2,535.9L208.9,552.2L206.1,555.3L204.7,565.2L197.7,567L203.2,579.7L197.8,593.7L202.9,600L200.3,605.8L193.7,613.9L194.6,621M224.2,264.1L226.1,273.6L222,283.2L231,283L241.5,286.7M535.8,426L534.4,435.8L538.4,444.3M581.9,385.2L583.8,380.9L590.5,381.2L595.5,379.3L595.8,377.5L598.7,376.5L599.4,372.2L602.8,371.4L604.9,367.9L609.3,367.9M617.6,458.9L623.2,458.9L619.9,467.8L627.9,475.5L626.2,485.1L622.5,486.1L619.7,487.9L614.9,492.7L613.2,504M646.3,520.4L648.3,520.5L648.8,516.3L657.9,513.1L661.4,512.3L666.7,511.1L673.9,510.8M661.4,512.3L660.7,510.8L662.4,508.3L663.9,503.3L661.6,503.4L658.3,499.6L655.6,498.6L653.4,495.3L650.3,494.1L647.9,491.2L645.1,492.3L643.4,499.1L639.8,500.6L640.9,498.8L634.7,494.6L629.4,492.4L626.9,489.6L622.5,486.1M639.8,500.6L637.1,505.2" fill="none" stroke="#94948C" stroke-width="0.75" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g class="mp-layer mp-roads"/>
+  <g class="mp-layer mp-weather">
+    <path class="mp-pressure-band" data-kind="low" data-depth="8" data-to="980" fill-rule="evenodd" d="M-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,2.3ZM-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,2.3ZM101.4,137.9L120.8,135L138.8,133.8L153.8,134.2L168.8,136.1L177.9,138.5L188.2,144L192.7,149.3L193.6,153.8L193.5,156.5L191.7,161.6L189.8,164.3L186.5,168.2L179.8,173.9L169.9,180L159.2,185.2L141,192.1L119.1,198L104.3,200.7L90.8,202.4L78.8,203.2L68.3,203.2L59.3,202.5L50.3,201.1L38.6,197.8L29.6,191.7L27.7,188.3L26.7,185.3L26.7,180.8L29.1,174.2L32.5,169.8L34.7,167.3L41.3,161.7L50.1,156.1L61.4,150.4L78.1,144Z" stroke="none" fill="#B8412B" fill-opacity="0.56"/>
+    <path class="mp-pressure-band" data-kind="low" data-depth="8" data-from="980" data-to="984" fill-rule="evenodd" d="M-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,2.3ZM101.4,137.9L120.8,135L138.8,133.8L153.8,134.2L168.8,136.1L177.9,138.5L188.2,144L192.7,149.3L193.6,153.8L193.5,156.5L191.7,161.6L189.8,164.3L186.5,168.2L179.8,173.9L169.9,180L159.2,185.2L141,192.1L119.1,198L104.3,200.7L90.8,202.4L78.8,203.2L68.3,203.2L59.3,202.5L50.3,201.1L38.6,197.8L29.6,191.7L27.7,188.3L26.7,185.3L26.7,180.8L29.1,174.2L32.5,169.8L34.7,167.3L41.3,161.7L50.1,156.1L61.4,150.4L78.1,144ZM-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,242.3L-2.4,239.7L-0.2,237.1L2.3,236.6L21.8,238.2L44.3,238.3L68.3,236.9L95,233.7L122.3,229L143.3,224.3L167.2,217.7L186.5,211.4L205.1,204.3L220.2,197.4L240.4,186.4L250.8,179.4L257.9,173.9L264.2,168.1L269.8,161.8L273.9,155.4L276.3,150.4L277.4,146.3L277.9,141.8L277.5,137.3L276,132.1L271.2,125.4L264.6,119.8L252.8,113.5L236.2,108L219.8,104.6L197.8,102L176.3,101.2L153.8,101.7L131.3,103.5L105.8,106.9L84.8,110.9L67.9,114.8L47,120.9L32.1,126.1L19.1,131.4L1.8,139.6L0.7,139.9L-1.1,139.6L-2.4,138.1L-3,135.8L-3,2.3Z" stroke="none" fill="#B8412B" fill-opacity="0.56"/>
+    <path class="mp-pressure-band" data-kind="low" data-depth="8" data-from="984" data-to="988" fill-rule="evenodd" d="M-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,242.3L-2.4,239.7L-0.2,237.1L2.3,236.6L21.8,238.2L44.3,238.3L68.3,236.9L95,233.7L122.3,229L143.3,224.3L167.2,217.7L186.5,211.4L205.1,204.3L220.2,197.4L240.4,186.4L250.8,179.4L257.9,173.9L264.2,168.1L269.8,161.8L273.9,155.4L276.3,150.4L277.4,146.3L277.9,141.8L277.5,137.3L276,132.1L271.2,125.4L264.6,119.8L252.8,113.5L236.2,108L219.8,104.6L197.8,102L176.3,101.2L153.8,101.7L131.3,103.5L105.8,106.9L84.8,110.9L67.9,114.8L47,120.9L32.1,126.1L19.1,131.4L1.8,139.6L0.7,139.9L-1.1,139.6L-2.4,138.1L-3,135.8L-3,2.3ZM-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,266.3L-2.4,264.4L-1.9,264L30.8,263.1L57.8,260.9L86.3,257.5L120,252L149.4,245.9L173.7,239.9L201.8,231.6L228.7,222.2L249.8,213.4L269.7,203.8L290,192.1L307.2,179.9L320.3,168.2L325.2,162.8L330.3,156.3L334.3,149.6L336.6,144.7L338.3,138.8L339,132.8L338.5,126.8L336.4,120.3L331.6,112.9L326.5,107.8L318.9,102.2L307.2,96.1L289.5,89.8L269.3,85L248.3,81.7L224.3,79.5L197.3,78.6L170.3,79.2L141.8,81.1L113,84.4L82.5,89.5L55.1,95.6L30.6,102.3L2.3,112L-0.2,111.8L-1.9,109.8L-3,105.8L-3,2.3Z" stroke="none" fill="#B8412B" fill-opacity="0.56"/>
+    <path class="mp-pressure-band" data-kind="low" data-depth="7" data-from="988" data-to="992" fill-rule="evenodd" d="M-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,266.3L-2.4,264.4L-1.9,264L30.8,263.1L57.8,260.9L86.3,257.5L120,252L149.4,245.9L173.7,239.9L201.8,231.6L228.7,222.2L249.8,213.4L269.7,203.8L290,192.1L307.2,179.9L320.3,168.2L325.2,162.8L330.3,156.3L334.3,149.6L336.6,144.7L338.3,138.8L339,132.8L338.5,126.8L336.4,120.3L331.6,112.9L326.5,107.8L318.9,102.2L307.2,96.1L289.5,89.8L269.3,85L248.3,81.7L224.3,79.5L197.3,78.6L170.3,79.2L141.8,81.1L113,84.4L82.5,89.5L55.1,95.6L30.6,102.3L2.3,112L-0.2,111.8L-1.9,109.8L-3,105.8L-3,2.3ZM-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,290.3L-2.4,288L-1.1,286.6L2.3,285.6L47.8,282L90.4,276.6L123.8,271.1L153.8,265.2L185.6,257.8L216.8,249.2L245.3,239.8L270.7,230L299.9,216.7L321.1,205.1L341.7,191.9L358.2,179.1L364.8,173.3L374.3,163.5L379.6,157.2L384.5,150.4L388.3,143.6L390.8,138L392.8,131.3L393.7,123.8L393.2,117.8L391.6,111.8L390.1,107.9L385.4,101.1L380.4,95.8L373.2,90.1L361.8,83.5L344.3,76.3L330.3,72L320.3,69.5L294.8,64.7L263.3,61.1L231.8,59.4L198.8,59.2L164.3,60.6L129.8,63.7L98.3,67.8L66.8,73.4L32.3,81.3L0.7,90.4L-1.9,90.2L-2.4,89.7L-3,87.8L-3,2.3Z" stroke="none" fill="#B8412B" fill-opacity="0.50"/>
+    <path class="mp-pressure-band" data-kind="low" data-depth="7" data-from="992" data-to="996" fill-rule="evenodd" d="M-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,290.3L-2.4,288L-1.1,286.6L2.3,285.6L47.8,282L90.4,276.6L123.8,271.1L153.8,265.2L185.6,257.8L216.8,249.2L245.3,239.8L270.7,230L299.9,216.7L321.1,205.1L341.7,191.9L358.2,179.1L364.8,173.3L374.3,163.5L379.6,157.2L384.5,150.4L388.3,143.6L390.8,138L392.8,131.3L393.7,123.8L393.2,117.8L391.6,111.8L390.1,107.9L385.4,101.1L380.4,95.8L373.2,90.1L361.8,83.5L344.3,76.3L330.3,72L320.3,69.5L294.8,64.7L263.3,61.1L231.8,59.4L198.8,59.2L164.3,60.6L129.8,63.7L98.3,67.8L66.8,73.4L32.3,81.3L0.7,90.4L-1.9,90.2L-2.4,89.7L-3,87.8L-3,2.3ZM-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,308.3L-2.4,306.3L-1.9,305.8L0.9,305.3L48.6,300.5L96.6,294.2L137.7,287.4L177.8,279.6L215,270.8L246.8,261.7L275.9,251.9L305.9,240L334.3,226.5L362.1,210.8L372.9,203.9L387.6,193.6L406.7,178.1L416.2,169.3L423.5,161.6L432.6,150.5L437.4,143.3L441.5,135.8L444.9,127.5L446.5,120.8L447.2,113.3L446.6,107.3L444.9,100.7L442.8,96.1L438.6,89.6L432.9,83.5L426.1,78L417,72.3L408.9,68.2L402,65.1L388.8,60.2L366.2,53.9L335.8,48L303.8,44L267.8,41.5L230.3,40.6L191.3,41.3L150.8,43.8L113.7,47.6L77.3,52.9L37.5,60.5L2.3,69.2L-0.2,69L-1.9,67.4L-3,63.8L-3,2.3Z" stroke="none" fill="#B8412B" fill-opacity="0.50"/>
+    <path class="mp-pressure-band" data-kind="low" data-depth="6" data-from="996" data-to="1000" fill-rule="evenodd" d="M-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,308.3L-2.4,306.3L-1.9,305.8L0.9,305.3L48.6,300.5L96.6,294.2L137.7,287.4L177.8,279.6L215,270.8L246.8,261.7L275.9,251.9L305.9,240L334.3,226.5L362.1,210.8L372.9,203.9L387.6,193.6L406.7,178.1L416.2,169.3L423.5,161.6L432.6,150.5L437.4,143.3L441.5,135.8L444.9,127.5L446.5,120.8L447.2,113.3L446.6,107.3L444.9,100.7L442.8,96.1L438.6,89.6L432.9,83.5L426.1,78L417,72.3L408.9,68.2L402,65.1L388.8,60.2L366.2,53.9L335.8,48L303.8,44L267.8,41.5L230.3,40.6L191.3,41.3L150.8,43.8L113.7,47.6L77.3,52.9L37.5,60.5L2.3,69.2L-0.2,69L-1.9,67.4L-3,63.8L-3,2.3ZM-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,332.3L-1.9,327.8L0.2,324L57.8,317.5L113.3,310L161.3,302.3L204.1,294L240.8,285.5L275.3,275.7L306.2,265.1L335,253.2L352.7,244.9L371,235.4L384.1,228L402.6,216.6L430.2,197.2L444.2,186.1L457.3,174.7L469.5,162.9L477.5,154.3L486,144L493.3,133.2L497.5,125.3L501.1,116.3L502.9,108.8L503.5,101.3L502.6,93.8L500.8,87.8L498.7,83.3L493.3,75.5L489.5,71.4L482,65.2L474.2,59.9L462.6,53.8L449.1,48.2L438.8,44.7L427.6,41.3L411.8,37.3L380.3,31.3L345.8,26.8L305.3,23.5L261.8,21.9L216.8,22.1L170,24.2L126.8,27.7L83.3,33L45.8,39.1L21.8,43.9L1.3,48.5L-1.1,48.5L-2.4,47.8L-3,45.8L-3,2.3Z" stroke="none" fill="#B8412B" fill-opacity="0.44"/>
+    <path class="mp-pressure-band" data-kind="low" data-depth="5" data-from="1000" data-to="1004" fill-rule="evenodd" d="M-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,332.3L-1.9,327.8L0.2,324L57.8,317.5L113.3,310L161.3,302.3L204.1,294L240.8,285.5L275.3,275.7L306.2,265.1L335,253.2L352.7,244.9L371,235.4L384.1,228L402.6,216.6L430.2,197.2L444.2,186.1L457.3,174.7L469.5,162.9L477.5,154.3L486,144L493.3,133.2L497.5,125.3L501.1,116.3L502.9,108.8L503.5,101.3L502.6,93.8L500.8,87.8L498.7,83.3L493.3,75.5L489.5,71.4L482,65.2L474.2,59.9L462.6,53.8L449.1,48.2L438.8,44.7L427.6,41.3L411.8,37.3L380.3,31.3L345.8,26.8L305.3,23.5L261.8,21.9L216.8,22.1L170,24.2L126.8,27.7L83.3,33L45.8,39.1L21.8,43.9L1.3,48.5L-1.1,48.5L-2.4,47.8L-3,45.8L-3,2.3ZM-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,350.3L-1.9,346L-0.2,343.6L1.9,342.4L92.3,331.5L158.3,322.7L200.3,316.1L233.3,310L267.8,302.2L301,292.9L330.9,282.6L359.8,270.5L377.5,262L396.1,252.1L415.1,241.1L433.3,229.5L451.9,216.8L470.2,203.4L492.2,186.1L507,173.6L520,161.8L532.8,149.2L543.4,137.5L552.7,125.8L560,114.3L565,103.5L567.3,95.3L568.2,86.3L567.3,78.8L565.2,71.9L562.2,66.3L557.8,60.3L551.7,54.2L545.9,49.7L533.8,42.1L521.7,36.2L513.8,33.1L504.6,29.7L489.8,25.1L461.4,18.2L429.8,12.6L407.3,9.5L383.3,6.9L356.3,4.6L329.3,3L273.8,1.5L215.3,2.2L161.3,4.8L104.3,9.7L54.8,16.1L0.9,25.4L-1.9,24.6L-3,21.8L-3,2.3Z" stroke="none" fill="#B8412B" fill-opacity="0.38"/>
+    <path class="mp-pressure-band" data-kind="low" data-depth="4" data-from="1004" data-to="1008" fill-rule="evenodd" d="M-1.9,-1.1L-0.2,-2.4L2.3,-3L957.8,-3L961.1,-1.9L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,350.3L-1.9,346L-0.2,343.6L1.9,342.4L92.3,331.5L158.3,322.7L200.3,316.1L233.3,310L267.8,302.2L301,292.9L330.9,282.6L359.8,270.5L377.5,262L396.1,252.1L415.1,241.1L433.3,229.5L451.9,216.8L470.2,203.4L492.2,186.1L507,173.6L520,161.8L532.8,149.2L543.4,137.5L552.7,125.8L560,114.3L565,103.5L567.3,95.3L568.2,86.3L567.3,78.8L565.2,71.9L562.2,66.3L557.8,60.3L551.7,54.2L545.9,49.7L533.8,42.1L521.7,36.2L513.8,33.1L504.6,29.7L489.8,25.1L461.4,18.2L429.8,12.6L407.3,9.5L383.3,6.9L356.3,4.6L329.3,3L273.8,1.5L215.3,2.2L161.3,4.8L104.3,9.7L54.8,16.1L0.9,25.4L-1.9,24.6L-3,21.8L-3,2.3ZM556,-1.1L557.8,-2.4L560.3,-3L957.8,-3L960.2,-2.4L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,368.3L-2.4,365.5L-1.1,363.2L2.3,361.3L20.3,359.1L183.8,341.1L221,336.5L263.5,329.9L297.8,322.7L318,317.4L335.8,311.9L354,305.3L371.4,298.1L390.1,289.3L407.6,280L425.6,269.6L444,258L474.7,237.1L512.5,209.5L559.2,173.9L596.1,144.2L616.7,126L633.6,108.8L643.7,96.1L647.8,89.7L651.1,83.2L653.5,76.8L654.8,71L655.2,65.3L654.6,58.6L652.9,53L649.6,46.6L646.4,42.1L640.6,36L634.2,30.9L629.1,27.4L623.2,23.9L611.7,18.1L597.8,12.5L585.8,8.4L572.3,4.4L556,0.3L555.6,-0.1Z" stroke="none" fill="#B8412B" fill-opacity="0.32"/>
+    <path class="mp-pressure-band" data-kind="low" data-depth="3" data-from="1008" data-to="1012" fill-rule="evenodd" d="M556,-1.1L557.8,-2.4L560.3,-3L957.8,-3L960.2,-2.4L962.4,-0.2L963,2.3L963,698.5L961.9,701.1L960.2,702.4L957.8,703L2.3,703L-1.1,701.9L-2.4,700.3L-3,698.5L-3,368.3L-2.4,365.5L-1.1,363.2L2.3,361.3L20.3,359.1L183.8,341.1L221,336.5L263.5,329.9L297.8,322.7L318,317.4L335.8,311.9L354,305.3L371.4,298.1L390.1,289.3L407.6,280L425.6,269.6L444,258L474.7,237.1L512.5,209.5L559.2,173.9L596.1,144.2L616.7,126L633.6,108.8L643.7,96.1L647.8,89.7L651.1,83.2L653.5,76.8L654.8,71L655.2,65.3L654.6,58.6L652.9,53L649.6,46.6L646.4,42.1L640.6,36L634.2,30.9L629.1,27.4L623.2,23.9L611.7,18.1L597.8,12.5L585.8,8.4L572.3,4.4L556,0.3L555.6,-0.1ZM839.3,-1.1L840.2,-2.4L842.3,-3L957.8,-3L961.1,-1.9L962.8,0.9L963,698.5L962.4,700.3L961.1,701.9L957.8,703L2.3,703L-0.2,702.4L-1.9,701.1L-3,698.5L-3,386.3L-1.9,383.1L-0.2,382L2.3,381.3L21.8,378.9L54.8,375.3L90.4,372L144.8,368.4L248.3,363L273.8,361L296.3,358.6L320.3,354.8L344.3,349.4L365.9,342.6L387.8,333.8L401.2,327.2L414.3,320L430.3,310.2L443.9,301.2L468.1,283.8L526.7,239.4L558.2,216.3L587.7,195.8L618.3,176L647.1,158.5L678.7,140.6L711.8,123.1L787.6,84L808.5,72L825.5,60.5L833.7,53.8L839.8,47.9L842.9,44.1L848,36.3L850.5,29.3L851.1,21.8L849.3,14.3L845.1,6.8L839.3,0.4Z" stroke="none" fill="#B8412B" fill-opacity="0.26"/>
+    <path class="mp-pressure-band" data-kind="high" data-depth="4" data-from="1016" data-to="1020" fill-rule="evenodd" d="M802,155.9L824.3,154.3L846.8,154L869.3,155.2L890.3,157.7L912.4,161.9L931.9,167L945.8,171.7L957.8,176.4L961.1,178.3L962.4,179.9L963,182.3L963,543.8L961.9,546.7L937,562.2L914.3,574L888.8,584.6L863.4,592.7L836.3,599.1L807.8,603.4L779.3,605.3L750.8,605L728.3,603.3L706.4,600.4L683.3,596.2L657.8,590L634,583.1L603.8,572.7L575.2,561.6L521.7,539.8L492.9,529.3L479.3,525.6L467.3,523.4L456.8,522.7L447.8,523.5L441.8,524.9L436.5,526.8L432,529.1L425.6,533.4L419.4,538.9L414.1,544.8L405.9,556L396.1,572.1L384.3,595.1L351.6,665.3L335,698.8L332.8,701.1L330.5,702.4L327.8,703L2.3,703L-0.2,702.4L-2.4,700.3L-3,698.5L-3,410.3L-1.9,406.3L-0.2,404.3L2.3,403.2L27.8,400.2L53.3,397.9L77.2,396.3L119.3,395.1L161.2,395.8L197.3,398L236.1,402.1L275.6,408L335.3,418.8L357.8,422L369.8,422.8L378.8,422.6L387.8,421.6L396.1,419.6L404.3,416.4L414.4,410.6L422,404.9L431.9,395.8L444.7,382L477.8,342.9L494.9,323.4L516.7,300.4L535.7,282.1L554.6,265.4L570.7,252.3L587.5,239.8L605.5,227.5L629.1,213L653.1,200.1L677.2,188.8L701.9,179L726.8,170.8L752.3,164.1L777.8,159.1ZM743,215.9L761.3,213.4L777.8,212.2L795.8,212.1L812.3,213.2L828.4,215.3L843.8,218.6L858,222.7L873.5,228.6L886.8,235.1L901.6,244.2L912,252L923.8,263.2L929.9,270.2L938.9,282.9L945.3,294.8L950.1,306.8L953.5,319.5L955.5,333.8L955.8,347.3L954.6,360.4L951.7,374.3L947.1,388.5L941.4,401.3L934.3,413.8L925.1,426.8L916.4,437L905.7,447.7L894,457.5L880.8,466.8L865.8,475.6L851.2,482.5L834.8,488.8L816.8,494L797.4,497.9L777.8,500.1L756.8,500.6L737.3,499.6L716.3,496.7L695.5,492.2L676.9,486.6L656,478.5L637.1,469.2L620.3,459.1L605.9,448.7L593.8,438.1L581.8,425.1L576.2,417.5L571.1,409.1L567.9,402.6L565.2,395.6L562.1,383.3L561,369.8L562.3,356.3L565.8,342.8L570.9,330L578.9,315.8L589.5,301.2L601.3,288L613.9,276.1L629.7,263.6L647.4,251.8L666.2,241.4L683.3,233.5L702.8,226.1L722.3,220.4ZM23.2,426L44.3,424.5L63.8,423.9L83.3,423.9L101.3,424.7L119.3,426.1L135.8,428.3L155.7,431.8L167.3,434.6L179.7,438.2L195.1,443.8L208.5,450L217.8,455.3L227.7,462.1L234.4,467.8L240.9,474.2L249.4,485.1L254,493L258.9,503.9L262.3,515.3L264.3,526.6L265.4,539.3L265.4,551.3L264.4,564.3L262.4,578.3L259.4,593.2L255,609.8L250.1,624.8L243.9,641.3L236.2,659.1L227.3,677.2L215,699L212.7,701.1L210.4,702.4L207.8,703L2.3,703L-0.2,702.4L-2.4,700.3L-3,698.5L-3,434.3L-1.9,430.7L0.9,428.5Z" stroke="none" fill="#2F6FA8" fill-opacity="0.32"/>
+    <path class="mp-pressure-band" data-kind="high" data-depth="5" data-from="1020" data-to="1024" fill-rule="evenodd" d="M743,215.9L761.3,213.4L777.8,212.2L795.8,212.1L812.3,213.2L828.4,215.3L843.8,218.6L858,222.7L873.5,228.6L886.8,235.1L901.6,244.2L912,252L923.8,263.2L929.9,270.2L938.9,282.9L945.3,294.8L950.1,306.8L953.5,319.5L955.5,333.8L955.8,347.3L954.6,360.4L951.7,374.3L947.1,388.5L941.4,401.3L934.3,413.8L925.1,426.8L916.4,437L905.7,447.7L894,457.5L880.8,466.8L865.8,475.6L851.2,482.5L834.8,488.8L816.8,494L797.4,497.9L777.8,500.1L756.8,500.6L737.3,499.6L716.3,496.7L695.5,492.2L676.9,486.6L656,478.5L637.1,469.2L620.3,459.1L605.9,448.7L593.8,438.1L581.8,425.1L576.2,417.5L571.1,409.1L567.9,402.6L565.2,395.6L562.1,383.3L561,369.8L562.3,356.3L565.8,342.8L570.9,330L578.9,315.8L589.5,301.2L601.3,288L613.9,276.1L629.7,263.6L647.4,251.8L666.2,241.4L683.3,233.5L702.8,226.1L722.3,220.4ZM23.2,426L44.3,424.5L63.8,423.9L83.3,423.9L101.3,424.7L119.3,426.1L135.8,428.3L155.7,431.8L167.3,434.6L179.7,438.2L195.1,443.8L208.5,450L217.8,455.3L227.7,462.1L234.4,467.8L240.9,474.2L249.4,485.1L254,493L258.9,503.9L262.3,515.3L264.3,526.6L265.4,539.3L265.4,551.3L264.4,564.3L262.4,578.3L259.4,593.2L255,609.8L250.1,624.8L243.9,641.3L236.2,659.1L227.3,677.2L215,699L212.7,701.1L210.4,702.4L207.8,703L2.3,703L-0.2,702.4L-2.4,700.3L-3,698.5L-3,434.3L-1.9,430.7L0.9,428.5ZM737.8,282L752.3,280.1L765.8,279.8L780.4,281.3L792.8,284.4L803.5,288.3L815.2,294.9L822,300L828,306L832.5,312.1L836.9,320.3L840.2,330.2L841.1,341.3L840.5,348.1L839.5,352.8L837.4,359.3L834.4,365.7L829.6,373.2L821.1,382.6L811.2,390.5L803.2,395.3L795.8,398.8L786.4,402.2L777.8,404.4L768.8,406L758.3,406.9L749.3,406.9L738.8,405.9L729.8,404.3L720.3,401.9L711.8,398.7L703.4,394.8L695.5,390.2L688.4,384.8L682.4,379L677.2,372.7L673.2,365.9L670.8,360.3L669,353.3L668.3,345.8L669,338.3L671.2,330L673.7,324.4L677.6,317.7L682.8,311.2L688.8,305.4L695.6,299.8L703.1,295.1L710.3,291.3L719.1,287.4L728.3,284.4ZM-1.9,460.9L-0.2,459.6L2.3,458.9L15.8,457.8L35.3,457.1L53.3,457.6L68.3,458.8L83.2,460.9L95.3,463.4L109.3,467.3L126.7,474.1L137.8,480.1L146.2,485.9L153.7,492.3L160.3,499.2L168,509.9L170.9,515.2L174,522L177.6,533.3L179.9,545.7L180.6,554.3L180.6,564.8L179.8,576L177.8,588.8L174.8,601.7L171,614.3L166,627.8L160.5,640.1L153.7,653.5L146.2,666.3L138.4,678.3L119.9,702.4L117.8,703L2.3,703L-0.2,702.4L-2.4,700.3L-3,698.5L-3,464.3Z" stroke="none" fill="#2F6FA8" fill-opacity="0.38"/>
+    <path class="mp-pressure-band" data-kind="high" data-depth="6" data-from="1024" data-to="1028" fill-rule="evenodd" d="M737.8,282L752.3,280.1L765.8,279.8L780.4,281.3L792.8,284.4L803.5,288.3L815.2,294.9L822,300L828,306L832.5,312.1L836.9,320.3L840.2,330.2L841.1,341.3L840.5,348.1L839.5,352.8L837.4,359.3L834.4,365.7L829.6,373.2L821.1,382.6L811.2,390.5L803.2,395.3L795.8,398.8L786.4,402.2L777.8,404.4L768.8,406L758.3,406.9L749.3,406.9L738.8,405.9L729.8,404.3L720.3,401.9L711.8,398.7L703.4,394.8L695.5,390.2L688.4,384.8L682.4,379L677.2,372.7L673.2,365.9L670.8,360.3L669,353.3L668.3,345.8L669,338.3L671.2,330L673.7,324.4L677.6,317.7L682.8,311.2L688.8,305.4L695.6,299.8L703.1,295.1L710.3,291.3L719.1,287.4L728.3,284.4ZM-1.9,460.9L-0.2,459.6L2.3,458.9L15.8,457.8L35.3,457.1L53.3,457.6L68.3,458.8L83.2,460.9L95.3,463.4L109.3,467.3L126.7,474.1L137.8,480.1L146.2,485.9L153.7,492.3L160.3,499.2L168,509.9L170.9,515.2L174,522L177.6,533.3L179.9,545.7L180.6,554.3L180.6,564.8L179.8,576L177.8,588.8L174.8,601.7L171,614.3L166,627.8L160.5,640.1L153.7,653.5L146.2,666.3L138.4,678.3L119.9,702.4L117.8,703L2.3,703L-0.2,702.4L-2.4,700.3L-3,698.5L-3,464.3ZM-1.9,503.7L6.8,503.2L19.6,503.8L29.3,504.9L39.8,507.1L49.2,509.8L57.8,513.3L64.3,516.6L72.2,521.8L78.7,527.6L84.1,533.8L90.5,544.4L93.1,551.3L94.8,557.2L96,563.9L96.5,572.3L96.1,582.3L94.8,590.3L92.2,600.8L88.9,610.3L85,619.3L79.3,630L72.6,640.3L67.7,646.9L61.2,654.8L53.4,662.9L43.4,672L35.9,677.9L26.7,684.2L17.6,689.6L6.1,695.4L0.7,697.5L-1.9,696.7L-3,693.8L-3,506.3L-2.8,505.1Z" stroke="none" fill="#2F6FA8" fill-opacity="0.44"/>
+    <path class="mp-pressure-band" data-kind="high" data-depth="6" data-from="1028" fill-rule="evenodd" d="M-1.9,503.7L6.8,503.2L19.6,503.8L29.3,504.9L39.8,507.1L49.2,509.8L57.8,513.3L64.3,516.6L72.2,521.8L78.7,527.6L84.1,533.8L90.5,544.4L93.1,551.3L94.8,557.2L96,563.9L96.5,572.3L96.1,582.3L94.8,590.3L92.2,600.8L88.9,610.3L85,619.3L79.3,630L72.6,640.3L67.7,646.9L61.2,654.8L53.4,662.9L43.4,672L35.9,677.9L26.7,684.2L17.6,689.6L6.1,695.4L0.7,697.5L-1.9,696.7L-3,693.8L-3,506.3L-2.8,505.1Z" stroke="none" fill="#2F6FA8" fill-opacity="0.44"/>
+    <path class="mp-isobar" data-value="980" fill="none" d="M101.4,137.9L120.8,135L138.8,133.8L153.8,134.2L168.8,136.1L177.9,138.5L188.2,144L192.7,149.3L193.6,153.8L193.5,156.5L191.7,161.6L189.8,164.3L186.5,168.2L179.8,173.9L169.9,180L159.2,185.2L141,192.1L119.1,198L104.3,200.7L90.8,202.4L78.8,203.2L68.3,203.2L59.3,202.5L50.3,201.1L38.6,197.8L29.6,191.7L27.7,188.3L26.7,185.3L26.7,180.8L29.1,174.2L32.5,169.8L34.7,167.3L41.3,161.7L50.1,156.1L61.4,150.4L78.1,144Z" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="984" fill="none" d="M0,140.6L17.7,131.9L34.6,125.2L54.9,118.5L80.3,111.9L101.8,107.5L128.3,103.8L150.1,101.9L174.8,101.2L197.8,102L218.3,104.4L236.2,108L252.8,113.5L264.6,119.8L271.2,125.4L276,132.1L277.5,137.3L277.9,141.8L277.4,146.3L276.3,150.4L273.9,155.4L269.8,161.8L264.2,168.1L257.9,173.9L250.8,179.4L239.8,186.8L219.4,197.8L204.7,204.4L180.8,213.4L155.7,221.1L134.3,226.4L111.8,231L87.8,234.7L62.3,237.4L39.8,238.4L18.8,238.1L0,236.3" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="988" fill="none" d="M0,112.9L27.8,103.2L53.6,95.9L79.8,90L108.8,85L137.3,81.5L167.3,79.3L195.8,78.6L222.8,79.5L246.8,81.6L269.3,85L289.5,89.8L307.2,96.1L318.9,102.2L326.5,107.8L331.6,112.9L336.4,120.3L338.5,126.8L339,132.8L338.3,138.8L336.6,144.7L334.3,149.6L330.3,156.3L325.2,162.8L320.3,168.2L307.2,179.9L290,192.1L269.7,203.8L249.8,213.4L228.7,222.2L201.8,231.6L173.7,239.9L149.4,245.9L120,252L86.3,257.5L57.8,260.9L27.8,263.3L0,264" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="992" fill="none" d="M0,90.6L30.8,81.6L62.3,74.3L95.3,68.3L128.3,63.8L162.8,60.7L197.3,59.2L231.8,59.4L263.3,61.1L294.8,64.7L320.3,69.5L330.3,72L344.3,76.3L361.8,83.5L373.2,90.1L380.4,95.8L385.4,101.1L390.1,107.9L391.6,111.8L393.2,117.8L393.7,123.8L392.8,131.3L390.8,138L388.3,143.6L384.5,150.4L379.6,157.2L374.3,163.5L364.8,173.3L358.2,179.1L341.7,191.9L319.9,205.8L296.3,218.5L269.2,230.6L241.8,241.1L209.9,251.2L180.5,259.1L146.3,266.8L110.3,273.5L72.8,279L36.8,283.1L0,285.8" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="996" fill="none" d="M0,69.8L35.1,61.1L71.5,53.8L109,48.2L149.3,43.9L189.8,41.4L228.8,40.6L267.8,41.5L303.8,44L335.8,48L366.2,53.9L388.8,60.2L402,65.1L408.9,68.2L417,72.3L426.1,78L432.9,83.5L438.6,89.6L442.8,96.1L444.9,100.7L446.6,107.3L447.2,113.3L446.5,120.8L444.9,127.5L441.5,135.8L437.4,143.3L432.6,150.5L423.5,161.6L416.2,169.3L406.7,178.1L387.6,193.6L372.9,203.9L362.1,210.8L334.3,226.5L305.9,240L275.9,251.9L245.3,262.2L212.3,271.5L176.3,279.9L135.1,287.9L90.8,295L45.8,300.8L0,305.4" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="1000" fill="none" d="M0,48.8L39.8,40.3L80.3,33.5L123.8,28L167.2,24.4L213.8,22.2L258.8,21.9L302.3,23.3L344.3,26.6L380.3,31.3L411.8,37.3L427.6,41.3L438.8,44.7L449.1,48.2L462.6,53.8L474.2,59.9L482,65.2L489.5,71.4L493.3,75.5L498.7,83.3L500.8,87.8L502.6,93.8L503.5,101.3L502.9,108.8L501.1,116.3L497.5,125.3L493.3,133.2L486,144L477.5,154.3L469.5,162.9L457.3,174.7L444.2,186.1L430.2,197.2L402.6,216.6L384.1,228L371,235.4L352.7,244.9L335,253.2L306.2,265.1L275.3,275.7L240.8,285.5L204.1,294L161.3,302.3L113.3,310L57.8,317.5L0,324" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="1004" fill="none" d="M0,25.7L24.8,21L48.8,17L93.8,10.9L140.3,6.4L192.8,3.1L245.3,1.6L297.8,1.9L347.3,4L393.8,7.9L432.8,13L467.3,19.5L485.9,24L497.3,27.4L508.3,31L521.7,36.2L533.8,42.1L543.1,47.7L551.7,54.2L557.7,60.2L562.2,66.3L565.2,71.9L567.3,78.8L568.2,86.3L567.3,95.3L565,103.5L560,114.3L552.7,125.8L543.4,137.5L532.8,149.2L520,161.8L507,173.6L492.2,186.1L470.2,203.4L451.9,216.8L433.3,229.5L415.1,241.1L396.1,252.1L377.5,262L358.9,270.9L330.1,282.9L299.9,293.2L267.8,302.2L231.8,310.3L191.7,317.5L143.2,324.8L83.3,332.6L0,342.6" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="1008" fill="none" d="M554.9,0L582.9,7.5L596.3,11.9L608,16.6L623.8,24.2L632.7,29.8L640.6,36L646.4,42.1L649.6,46.6L652.9,53L654.6,58.6L655.2,65.3L654.8,71L653.5,76.8L651.1,83.2L647.8,89.7L643.7,96.1L633.6,108.8L616.7,126L596.1,144.2L559.2,173.9L512.5,209.5L474.7,237.1L444,258L425.6,269.6L407.6,280L390.1,289.3L371.4,298.1L353.3,305.6L332,313.1L312.3,319L294.1,323.6L276.8,327.4L255.8,331.2L212.3,337.6L165.8,343.1L63.1,354.1L0,361.6" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="1012" fill="none" d="M838.9,0L845.1,6.8L849.3,14.3L851.1,21.8L850.5,29.3L848,36.3L842.9,44.1L839.8,47.9L833.7,53.8L825.5,60.5L808.5,72L787.6,84L711.8,123.1L678.7,140.6L647.1,158.5L618.3,176L587.7,195.8L558.2,216.3L526.7,239.4L468.1,283.8L443.9,301.2L430.3,310.2L414.3,320L401.2,327.2L387.8,333.8L365.9,342.6L342.8,349.8L318.8,355.1L294.8,358.7L272.3,361.1L248.3,363L147.8,368.2L95.4,371.6L45.8,376.2L0,381.6" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="1016" fill="none" d="M960,177.3L944.3,171.1L929.2,166.2L912.4,161.9L896.3,158.6L880.3,156.3L861.8,154.6L843.8,154L825.8,154.2L807.8,155.3L788.3,157.5L770.3,160.4L752.3,164.1L732.5,169.2L715,174.5L696.2,181.1L678.7,188.2L663.8,194.9L647.9,202.7L620.2,218.2L593,235.9L578.6,246.3L563.7,257.9L549.5,269.7L535.7,282.1L510.8,306.5L483.9,335.8L444,382.7L432.3,395.4L426.2,401.2L415.5,409.9L408.3,414.4L399.8,418.3L391.7,420.7L383.3,422.2L375.8,422.7L366.8,422.7L356.3,421.8L330.8,418.1L275.1,408L238.2,402.4L201.8,398.4L165.9,396L125.3,395.1L83.9,396L41.3,398.9L0,403.5" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="1016" fill="none" d="M960,547.8L947.7,555.9L936,562.8L913,574.6L887.3,585.1L862,593.1L835,599.4L807.8,603.4L779.3,605.3L750.8,605L729.8,603.5L707.6,600.6L684.8,596.5L660.8,590.8L635.4,583.5L605.3,573.2L575.2,561.6L520.9,539.4L491.7,529L477.8,525.2L465.8,523.2L455.3,522.7L444.8,524.1L438.9,525.9L432.8,528.6L426.2,533L423,535.6L419.4,538.9L413.7,545.3L408.2,552.5L402.4,561.4L395.3,573.7L384.3,595.1L351.6,665.3L334.4,700" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="1020" fill="none" d="M0,428.5L23.2,426L42.8,424.6L63.8,423.9L83.3,423.9L101.3,424.7L119.3,426.1L137.3,428.5L156.2,431.9L171.8,435.9L183.8,439.6L196.5,444.4L209.1,450.3L218.6,455.8L227.8,462.2L236.7,470L245.8,480.1L252.2,489.6L256.6,498.3L260.7,509.3L263.2,519.8L264.9,531.8L265.5,543.8L265,557.3L263.6,571L260.7,587.3L256.7,603.8L252.3,618.5L246,636L239.1,652.7L231.8,668.3L223.5,684.2L214.4,700" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="1020" fill="none" d="M743,215.9L761.3,213.4L777.8,212.2L795.8,212.1L812.3,213.2L828.4,215.3L843.8,218.6L858,222.7L873.5,228.6L886.8,235.1L901.6,244.2L912,252L923.8,263.2L929.9,270.2L938.9,282.9L945.3,294.8L950.1,306.8L953.5,319.5L955.5,333.8L955.8,347.3L954.6,360.4L951.7,374.3L947.1,388.5L941.4,401.3L934.3,413.8L925.1,426.8L916.4,437L905.7,447.7L894,457.5L880.8,466.8L865.8,475.6L851.2,482.5L834.8,488.8L816.8,494L797.4,497.9L777.8,500.1L756.8,500.6L737.3,499.6L716.3,496.7L695.5,492.2L676.9,486.6L656,478.5L637.1,469.2L620.3,459.1L605.9,448.7L593.8,438.1L581.8,425.1L576.2,417.5L571.1,409.1L567.9,402.6L565.2,395.6L562.1,383.3L561,369.8L562.3,356.3L565.8,342.8L570.9,330L578.9,315.8L589.5,301.2L601.3,288L613.9,276.1L629.7,263.6L647.4,251.8L666.2,241.4L683.3,233.5L702.8,226.1L722.3,220.4Z" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="1024" fill="none" d="M0,459.1L15.8,457.8L30.8,457.2L45.8,457.3L59.3,458L74.3,459.5L88.3,461.8L99.8,464.5L110.2,467.6L120.8,471.5L129.9,475.8L137.8,480.1L146.9,486.4L153.7,492.3L160.3,499.2L168,509.9L170.9,515.2L174,522L177.6,533.3L179.9,545.7L180.6,554.3L180.6,564.8L179.8,576L177.8,588.8L174.8,601.7L171,614.3L166.6,626.3L160.5,640.1L154.4,652.2L146.2,666.3L138.4,678.3L130.6,688.9L121.7,700" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="1024" fill="none" d="M737.8,282L752.3,280.1L765.8,279.8L780.4,281.3L792.8,284.4L803.5,288.3L815.2,294.9L822,300L828,306L832.5,312.1L836.9,320.3L840.2,330.2L841.1,341.3L840.5,348.1L839.5,352.8L837.4,359.3L834.4,365.7L829.6,373.2L821.1,382.6L811.2,390.5L803.2,395.3L795.8,398.8L786.4,402.2L777.8,404.4L768.8,406L758.3,406.9L749.3,406.9L738.8,405.9L729.8,404.3L720.3,401.9L711.8,398.7L703.4,394.8L695.5,390.2L688.4,384.8L682.4,379L677.2,372.7L673.2,365.9L670.8,360.3L669,353.3L668.3,345.8L669,338.3L671.2,330L673.7,324.4L677.6,317.7L682.8,311.2L688.8,305.4L695.6,299.8L703.1,295.1L710.3,291.3L719.1,287.4L728.3,284.4Z" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <path class="mp-isobar" data-value="1028" fill="none" d="M0,503.3L11.3,503.3L23,504.1L32.3,505.5L41.3,507.5L49.8,510L59.1,513.9L65,517L72.2,521.8L78.7,527.6L84.1,533.8L88.3,540.3L90.8,545L93.1,551.3L95.1,558.7L96,563.9L96.5,573.8L96.1,582.3L94.5,591.8L92.2,600.8L88.9,610.3L85,619.3L79.3,630L72.1,641L67,647.8L60.7,655.3L52.6,663.7L43.4,672L35.9,677.9L26.7,684.2L17.6,689.6L0,698" stroke="#80807A" stroke-width="1.1" stroke-linejoin="round"/>
+    <text class="mp-label" data-kind="isobar" x="40.8" y="198.4" transform="rotate(16.1 40.8 198.4)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">980</text>
+    <text class="mp-label" data-kind="isobar" x="277.4" y="146.4" transform="rotate(-75.4 277.4 146.4)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">984</text>
+    <text class="mp-label" data-kind="isobar" x="337.6" y="141.1" transform="rotate(-73.9 337.6 141.1)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">988</text>
+    <text class="mp-label" data-kind="isobar" x="391.5" y="135.8" transform="rotate(-73.8 391.5 135.8)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">992</text>
+    <text class="mp-label" data-kind="isobar" x="443.9" y="129.9" transform="rotate(-67.9 443.9 129.9)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">996</text>
+    <text class="mp-label" data-kind="isobar" x="498.6" y="122.7" transform="rotate(-68.5 498.6 122.7)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1000</text>
+    <text class="mp-label" data-kind="isobar" x="467.5" y="19.5" transform="rotate(13.7 467.5 19.5)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1004</text>
+    <text class="mp-label" data-kind="isobar" x="426.1" y="269.3" transform="rotate(-32.2 426.1 269.3)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1008</text>
+    <text class="mp-label" data-kind="isobar" x="471.7" y="281.2" transform="rotate(-37.2 471.7 281.2)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1012</text>
+    <text class="mp-label" data-kind="isobar" x="263.3" y="406.2" transform="rotate(8.6 263.3 406.2)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1016</text>
+    <text class="mp-label" data-kind="isobar" x="599.8" y="571.1" transform="rotate(21.1 599.8 571.1)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1016</text>
+    <text class="mp-label" data-kind="isobar" x="236.9" y="470.2" transform="rotate(47.9 236.9 470.2)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1020</text>
+    <text class="mp-label" data-kind="isobar" x="872.4" y="228.2" transform="rotate(20.9 872.4 228.2)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1020</text>
+    <text class="mp-label" data-kind="isobar" x="173.1" y="520" transform="rotate(65.3 173.1 520)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1024</text>
+    <text class="mp-label" data-kind="isobar" x="837.5" y="321.8" transform="rotate(71.9 837.5 321.8)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1024</text>
+    <text class="mp-label" data-kind="isobar" x="95" y="588.8" transform="rotate(-80.7 95 588.8)" text-anchor="middle" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1028</text>
+    <g class="mp-front" data-kind="occluded">
+      <path class="mp-front-line" data-kind="occluded" fill="none" d="M92.1,181.7L140.1,174.1L158.6,172L169.1,171.7L177.8,172L186.1,173.1L193.3,174.8L200.4,177.3L207.2,180.6L214.9,185.2L222.1,190.6L233.4,200.6L255.5,223.5L264.1,231.6" stroke-width="2.2" stroke-linejoin="round" stroke="#7A3A9E"/>
+      <path class="mp-front-pip" data-kind="occluded" d="M103.4,180.1L109.1,166L119.1,177.5Z" stroke="none" fill="#7A3A9E"/>
+      <path class="mp-front-pip" data-kind="occluded" d="M141.7,173.9A8,8 0 0 1 157.6,172.1Z" stroke="none" fill="#7A3A9E"/>
+      <path class="mp-front-pip" data-kind="occluded" d="M180.3,172.3L190.9,161.2L195.9,175.6Z" stroke="none" fill="#7A3A9E"/>
+      <path class="mp-front-pip" data-kind="occluded" d="M216.1,186.1A8,8 0 0 1 228.6,196.1Z" stroke="none" fill="#7A3A9E"/>
+      <path class="mp-front-pip" data-kind="occluded" d="M244.7,212.3L259.6,209L255.8,223.8Z" stroke="none" fill="#7A3A9E"/>
+    </g>
+    <g class="mp-front" data-kind="warm">
+      <path class="mp-front-line" data-kind="warm" fill="none" d="M264.1,231.6L300.7,251.8L318.9,262.9L334.7,274.4L341.4,280.2L347.9,286.7L359.3,300.7L370.3,317.6L380.2,335.6L401.5,377.4" stroke-width="2.2" stroke-linejoin="round" stroke="#C62F2B"/>
+      <path class="mp-front-pip" data-kind="warm" d="M275.1,237.8A8,8 0 0 1 289.2,245.4Z" stroke="none" fill="#C62F2B"/>
+      <path class="mp-front-pip" data-kind="warm" d="M311.2,258A8,8 0 0 1 324.5,266.7Z" stroke="none" fill="#C62F2B"/>
+      <path class="mp-front-pip" data-kind="warm" d="M344.1,282.8A8,8 0 0 1 354.7,294.6Z" stroke="none" fill="#C62F2B"/>
+      <path class="mp-front-pip" data-kind="warm" d="M369.1,315.5A8,8 0 0 1 377,329.4Z" stroke="none" fill="#C62F2B"/>
+      <path class="mp-front-pip" data-kind="warm" d="M388.5,351.9A8,8 0 0 1 395.7,366.2Z" stroke="none" fill="#C62F2B"/>
+    </g>
+    <g class="mp-front" data-kind="cold">
+      <path class="mp-front-line" data-kind="cold" fill="none" d="M264.1,231.6L263.2,248L263.4,282L263.1,295.7L261.6,311.1L259,324.6L254.2,339.4L245.2,358.5L234.1,377.9L222.3,395.3L210.4,410.4L197.4,424.5L185,436.1L172.7,445.4L161,452.6L148.5,459.2L93.2,484.3L69.3,496.8" stroke-width="2.2" stroke-linejoin="round" stroke="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="cold" d="M263.3,243.6L276.3,251.7L263.2,259.6Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="cold" d="M263.4,283.6L276.1,292.1L262.8,299.6Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="cold" d="M259.4,323.3L269.3,334.8L254.5,338.5Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="cold" d="M244.3,360.2L251.7,373.6L236.4,374.1Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="cold" d="M223.2,394.1L228.6,408.3L213.4,406.7Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="cold" d="M197.4,424.6L200.4,439.5L185.7,435.5Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="cold" d="M166.3,449.5L165.6,464.7L152.3,457.3Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="cold" d="M130.6,467.6L128.6,482.7L116,474Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="cold" d="M94.1,483.9L92.7,499.1L79.8,491Z" stroke="none" fill="#1F57B8"/>
+    </g>
+    <g class="mp-front" data-kind="stationary">
+      <path class="mp-front-line" data-kind="cold" fill="none" d="M446.8,559.2L479.5,539.2" stroke-width="2.2" stroke-linejoin="round" stroke="#1F57B8"/>
+      <path class="mp-front-line" data-kind="warm" fill="none" d="M479.5,539.2L512.3,519.4" stroke-width="2.2" stroke-linejoin="round" stroke="#C62F2B"/>
+      <path class="mp-front-line" data-kind="cold" fill="none" d="M512.3,519.4L529.4,510.6L547,503.3" stroke-width="2.2" stroke-linejoin="round" stroke="#1F57B8"/>
+      <path class="mp-front-line" data-kind="warm" fill="none" d="M547,503.3L555.8,500.5L566.2,497.9L574.7,496.5L584.4,495.8" stroke-width="2.2" stroke-linejoin="round" stroke="#C62F2B"/>
+      <path class="mp-front-line" data-kind="cold" fill="none" d="M584.4,495.8L592.3,496L601.4,496.8L622.3,500.8" stroke-width="2.2" stroke-linejoin="round" stroke="#1F57B8"/>
+      <path class="mp-front-line" data-kind="warm" fill="none" d="M622.3,500.8L659.3,510.7" stroke-width="2.2" stroke-linejoin="round" stroke="#C62F2B"/>
+      <path class="mp-front-line" data-kind="cold" fill="none" d="M659.3,510.7L679.8,515.6L696.9,518" stroke-width="2.2" stroke-linejoin="round" stroke="#1F57B8"/>
+      <path class="mp-front-line" data-kind="warm" fill="none" d="M696.9,518L707.7,518.2L715.9,517.4L725.7,515.3L734.5,512.5" stroke-width="2.2" stroke-linejoin="round" stroke="#C62F2B"/>
+      <path class="mp-front-line" data-kind="cold" fill="none" d="M734.5,512.5L750.2,505.7L768.7,495.3" stroke-width="2.2" stroke-linejoin="round" stroke="#1F57B8"/>
+      <path class="mp-front-line" data-kind="warm" fill="none" d="M768.7,495.3L800.9,474.7" stroke-width="2.2" stroke-linejoin="round" stroke="#C62F2B"/>
+      <path class="mp-front-line" data-kind="cold" fill="none" d="M800.9,474.7L819.3,463.7L834.4,456.1" stroke-width="2.2" stroke-linejoin="round" stroke="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="cold" d="M456.4,553.5L456.4,538.3L470.1,545.2Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="warm" d="M489,533.3A8,8 0 0 0 502.6,525Z" stroke="none" fill="#C62F2B"/>
+      <path class="mp-front-pip" data-kind="cold" d="M522.2,514.2L523.9,499L536.6,507.4Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="warm" d="M557.7,500A8,8 0 0 0 573.3,496.7Z" stroke="none" fill="#C62F2B"/>
+      <path class="mp-front-pip" data-kind="cold" d="M595.6,496.2L605.3,484.5L611.4,498.4Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="warm" d="M633.1,503.5A8,8 0 0 0 648.6,507.7Z" stroke="none" fill="#C62F2B"/>
+      <path class="mp-front-pip" data-kind="cold" d="M670.1,513.4L680.6,502.3L685.8,516.6Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="warm" d="M708,518.2A8,8 0 0 0 723.8,515.8Z" stroke="none" fill="#C62F2B"/>
+      <path class="mp-front-pip" data-kind="cold" d="M744.8,508.3L746,493L759,501Z" stroke="none" fill="#1F57B8"/>
+      <path class="mp-front-pip" data-kind="warm" d="M778.1,489.4A8,8 0 0 0 791.5,480.7Z" stroke="none" fill="#C62F2B"/>
+      <path class="mp-front-pip" data-kind="cold" d="M810.4,468.8L811.1,453.6L824.4,461Z" stroke="none" fill="#1F57B8"/>
+    </g>
+  </g>
+  <g class="mp-layer mp-places">
+    <circle class="mp-place" data-name="Paris" data-iso="FR" data-rank="1" data-pop="9904000" cx="361.6" cy="380.13" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Paris</title>
+    </circle>
+    <circle class="mp-place" data-name="London" data-iso="GB" data-rank="1" data-pop="8567000" cx="326.94" cy="330.026" r="3.2" fill="#2B2B29" stroke="none">
+      <title>London</title>
+    </circle>
+    <circle class="mp-place" data-name="Rome" data-iso="IT" data-rank="1" data-pop="3339000" cx="517.76" cy="519.487" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Rome</title>
+    </circle>
+    <circle class="mp-place" data-name="Madrid" data-iso="ES" data-rank="1" data-pop="5567000" cx="259.845" cy="550.696" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Madrid</title>
+    </circle>
+    <circle class="mp-place" data-name="Berlin" data-iso="DE" data-rank="1" data-pop="3406000" cx="525.521" cy="311.124" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Berlin</title>
+    </circle>
+    <circle class="mp-place" data-name="Athens" data-iso="GR" data-rank="1" data-pop="3242000" cx="702.218" cy="601.954" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Athens</title>
+    </circle>
+    <circle class="mp-place" data-name="Kiev" data-iso="UA" data-rank="1" data-pop="2709000" cx="781.51" cy="350.036" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Kiev</title>
+    </circle>
+    <circle class="mp-place" data-name="Vienna" data-iso="AT" data-rank="1" data-pop="2400000" cx="573.328" cy="392.821" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Vienna</title>
+    </circle>
+    <circle class="mp-place" data-name="Stockholm" data-iso="SE" data-rank="1" data-pop="1264000" cx="584.647" cy="192.681" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Stockholm</title>
+    </circle>
+    <circle class="mp-place" data-name="Amsterdam" data-iso="NL" data-rank="1" data-pop="1031000" cx="401.456" cy="314.285" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Amsterdam</title>
+    </circle>
+    <circle class="mp-place" data-name="Lisbon" data-iso="PT" data-rank="1" data-pop="2812000" cx="169.637" cy="586.165" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Lisbon</title>
+    </circle>
+    <circle class="mp-place" data-name="Bucharest" data-iso="RO" data-rank="1" data-pop="1942000" cx="728.532" cy="467.52" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Bucharest</title>
+    </circle>
+    <circle class="mp-place" data-name="Brussels" data-iso="BE" data-rank="1" data-pop="1743000" cx="392.251" cy="342.499" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Brussels</title>
+    </circle>
+    <circle class="mp-place" data-name="Warsaw" data-iso="PL" data-rank="1" data-pop="1707000" cx="637.155" cy="316.514" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Warsaw</title>
+    </circle>
+    <circle class="mp-place" data-name="Budapest" data-iso="HU" data-rank="1" data-pop="1679000" cx="615.382" cy="406.469" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Budapest</title>
+    </circle>
+    <circle class="mp-place" data-name="Prague" data-iso="CZ" data-rank="1" data-pop="1162000" cx="542.449" cy="356.63" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Prague</title>
+    </circle>
+    <circle class="mp-place" data-name="Helsinki" data-iso="FI" data-rank="1" data-pop="1115000" cx="676.938" cy="179.025" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Helsinki</title>
+    </circle>
+    <circle class="mp-place" data-name="Kobenhavn" data-iso="DK" data-rank="1" data-pop="1085000" cx="511.373" cy="254.486" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Kobenhavn</title>
+    </circle>
+    <circle class="mp-place" data-name="Dublin" data-iso="IE" data-rank="1" data-pop="1059000" cx="239.728" cy="296.099" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Dublin</title>
+    </circle>
+    <circle class="mp-place" data-name="Oslo" data-iso="NO" data-rank="1" data-pop="835000" cx="483.982" cy="182.989" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Oslo</title>
+    </circle>
+    <circle class="mp-place" data-name="Minsk" data-iso="BY" data-rank="1" data-pop="1805000" cx="729.085" cy="286.064" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Minsk</title>
+    </circle>
+    <circle class="mp-place" data-name="Sofia" data-iso="BG" data-rank="1" data-pop="1185000" cx="688.117" cy="503.227" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Sofia</title>
+    </circle>
+    <circle class="mp-place" data-name="Belgrade" data-iso="RS" data-rank="1" data-pop="1099000" cx="640.3" cy="459.741" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Belgrade</title>
+    </circle>
+    <circle class="mp-place" data-name="Tirana" data-iso="AL" data-rank="1" data-pop="895350" cx="634.722" cy="531.339" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Tirana</title>
+    </circle>
+    <circle class="mp-place" data-name="Riga" data-iso="LV" data-rank="1" data-pop="742572" cx="672.607" cy="232.498" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Riga</title>
+    </circle>
+    <circle class="mp-place" data-name="Zagreb" data-iso="HR" data-rank="1" data-pop="722526" cx="570.059" cy="440.105" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Zagreb</title>
+    </circle>
+    <circle class="mp-place" data-name="Sarajevo" data-iso="BA" data-rank="1" data-pop="696731" cx="609.075" cy="479.395" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Sarajevo</title>
+    </circle>
+    <circle class="mp-place" data-name="Chisinau" data-iso="MD" data-rank="1" data-pop="688134" cx="765.421" cy="416.226" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Chisinau</title>
+    </circle>
+    <circle class="mp-place" data-name="Vilnius" data-iso="LT" data-rank="1" data-pop="542366" cx="694.869" cy="272.081" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Vilnius</title>
+    </circle>
+    <circle class="mp-place" data-name="Tallinn" data-iso="EE" data-rank="1" data-pop="394024" cx="675.82" cy="190.883" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Tallinn</title>
+    </circle>
+    <circle class="mp-place" data-name="Nicosia" data-iso="CY" data-rank="1" data-pop="224300" cx="865.298" cy="662.953" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Nicosia</title>
+    </circle>
+    <circle class="mp-place" data-name="Reykjavik" data-iso="IS" data-rank="1" data-pop="166212" cx="55.251" cy="117.578" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Reykjavik</title>
+    </circle>
+    <circle class="mp-place" data-name="Skopje" data-iso="MK" data-rank="1" data-pop="494087" cx="659.449" cy="517.372" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Skopje</title>
+    </circle>
+    <circle class="mp-place" data-name="Pristina" data-rank="1" data-pop="465186" cx="654.279" cy="503.61" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Pristina</title>
+    </circle>
+    <circle class="mp-place" data-name="Bratislava" data-iso="SK" data-rank="1" data-pop="423737" cx="584.776" cy="393.831" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Bratislava</title>
+    </circle>
+    <circle class="mp-place" data-name="Ljubljana" data-iso="SI" data-rank="1" data-pop="314807" cx="546.97" cy="435.02" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Ljubljana</title>
+    </circle>
+    <circle class="mp-place" data-name="Bern" data-iso="CH" data-rank="1" data-pop="275329" cx="438.543" cy="417.965" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Bern</title>
+    </circle>
+    <circle class="mp-place" data-name="Podgorica" data-iso="ME" data-rank="1" data-pop="145850" cx="624.578" cy="507.744" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Podgorica</title>
+    </circle>
+    <circle class="mp-place" data-name="Luxembourg" data-iso="LU" data-rank="1" data-pop="107260" cx="418.654" cy="365.677" r="3.2" fill="#2B2B29" stroke="none">
+      <title>Luxembourg</title>
+    </circle>
+    <circle class="mp-place" data-name="Geneva" data-iso="CH" data-rank="2" data-pop="1240000" cx="418.111" cy="431.945" r="2.2" fill="#2B2B29" stroke="none">
+      <title>Geneva</title>
+    </circle>
+    <circle class="mp-place" data-name="The Hague" data-iso="NL" data-rank="2" data-pop="1406000" cx="391.898" cy="319.3" r="2.2" fill="#2B2B29" stroke="none">
+      <title>The Hague</title>
+    </circle>
+  </g>
+  <g class="mp-layer mp-labels">
+    <text class="mp-label" data-kind="country" data-iso="NO" data-rank="1" x="444.3" y="170.4" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Norway</text>
+    <text class="mp-label" data-kind="country" data-iso="FR" data-rank="1" x="360" y="426.2" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">France</text>
+    <text class="mp-label" data-kind="country" data-iso="SE" data-rank="1" x="579.3" y="97.1" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Sweden</text>
+    <text class="mp-label" data-kind="country" data-iso="BY" data-rank="1" x="736" y="257.5" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Belarus</text>
+    <text class="mp-label" data-kind="country" data-iso="UA" data-rank="1" x="796.5" y="375.6" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Ukraine</text>
+    <text class="mp-label" data-kind="country" data-iso="PL" data-rank="1" x="612.8" y="300.8" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Poland</text>
+    <text class="mp-label" data-kind="country" data-iso="AT" data-rank="3" x="543.7" y="406.5" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Austria</text>
+    <text class="mp-label" data-kind="country" data-iso="HU" data-rank="2" x="619.8" y="412.6" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Hungary</text>
+    <text class="mp-label" data-kind="country" data-iso="MD" data-rank="3" x="764.6" y="398.8" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Moldova</text>
+    <text class="mp-label" data-kind="country" data-iso="RO" data-rank="1" x="708" y="439.6" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Romania</text>
+    <text class="mp-label" data-kind="country" data-iso="LT" data-rank="2" x="673.1" y="261.7" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Lithuania</text>
+    <text class="mp-label" data-kind="country" data-iso="LV" data-rank="1" x="683.3" y="216.9" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Latvia</text>
+    <text class="mp-label" data-kind="country" data-iso="EE" data-rank="3" x="692.8" y="204.1" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Estonia</text>
+    <text class="mp-label" data-kind="country" data-iso="DE" data-rank="1" x="480.3" y="338.7" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Germany</text>
+    <text class="mp-label" data-kind="country" data-iso="BG" data-rank="2" x="717.5" y="483.8" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Bulgaria</text>
+    <text class="mp-label" data-kind="country" data-iso="GR" data-rank="2" x="665.6" y="569.5" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Greece</text>
+    <text class="mp-label" data-kind="country" data-iso="AL" data-rank="3" x="639.3" y="544.6" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Albania</text>
+    <text class="mp-label" data-kind="country" data-iso="HR" data-rank="3" x="577.3" y="475.9" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Croatia</text>
+    <text class="mp-label" data-kind="country" data-iso="CH" data-rank="3" x="448.5" y="420.5" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Switzerland</text>
+    <text class="mp-label" data-kind="country" data-iso="LU" data-rank="3" x="416.1" y="364.8" text-anchor="middle" dominant-baseline="central" data-fit="0" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Luxembourg</text>
+    <text class="mp-label" data-kind="country" data-iso="BE" data-rank="3" x="397.9" y="345.4" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Belgium</text>
+    <text class="mp-label" data-kind="country" data-iso="NL" data-rank="3" x="410.1" y="297.3" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Netherlands</text>
+    <text class="mp-label" data-kind="country" data-iso="PT" data-rank="3" x="183.5" y="561.7" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Portugal</text>
+    <text class="mp-label" data-kind="country" data-iso="ES" data-rank="1" x="260.8" y="535.1" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Spain</text>
+    <text class="mp-label" data-kind="country" data-iso="IE" data-rank="3" x="215.3" y="283.2" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Ireland</text>
+    <text class="mp-label" data-kind="country" data-iso="IT" data-rank="2" x="514.5" y="489.1" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Italy</text>
+    <text class="mp-label" data-kind="country" data-iso="DK" data-rank="3" x="465" y="245.4" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Denmark</text>
+    <text class="mp-label" data-kind="country" data-iso="GB" data-rank="1" x="308.5" y="314.2" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">
+      <tspan x="308.5" dy="-7.1">United</tspan>
+      <tspan x="308.5" dy="14.3">Kingdom</tspan>
+    </text>
+    <text class="mp-label" data-kind="country" data-iso="IS" data-rank="1" x="100" y="104.4" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Iceland</text>
+    <text class="mp-label" data-kind="country" data-iso="SI" data-rank="3" x="553.4" y="433.7" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Slovenia</text>
+    <text class="mp-label" data-kind="country" data-iso="FI" data-rank="2" x="683.6" y="117.5" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Finland</text>
+    <text class="mp-label" data-kind="country" data-iso="SK" data-rank="2" x="620.1" y="382.7" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Slovakia</text>
+    <text class="mp-label" data-kind="country" data-iso="CZ" data-rank="1" x="556.4" y="344.5" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Czechia</text>
+    <text class="mp-label" data-kind="country" data-iso="CY" data-rank="3" x="860.5" y="668.6" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Cyprus</text>
+    <text class="mp-label" data-kind="country" data-iso="BA" data-rank="3" x="599.9" y="472.8" text-anchor="middle" dominant-baseline="central" data-fit="0" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">
+      <tspan x="599.9" dy="-7.1">Bosnia</tspan>
+      <tspan x="599.9" dy="14.3">and Herz.</tspan>
+    </text>
+    <text class="mp-label" data-kind="country" data-iso="MK" data-rank="3" x="664.2" y="525.6" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Macedonia</text>
+    <text class="mp-label" data-kind="country" data-iso="RS" data-rank="3" x="646.8" y="472" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Serbia</text>
+    <text class="mp-label" data-kind="country" data-iso="ME" data-rank="3" x="624.5" y="501.1" text-anchor="middle" dominant-baseline="central" data-fit="0" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Montenegro</text>
+    <text class="mp-label" data-kind="country" data-iso="XK" data-rank="3" x="650.1" y="505.4" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="13" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Kosovo</text>
+    <text class="mp-label" data-kind="place" data-iso="FR" data-rank="1" data-capital="" x="367.8" y="380.1" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Paris</text>
+    <text class="mp-label" data-kind="place" data-iso="GB" data-rank="1" data-capital="" x="333.1" y="330" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">London</text>
+    <text class="mp-label" data-kind="place" data-iso="IT" data-rank="1" data-capital="" x="524" y="519.5" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Rome</text>
+    <text class="mp-label" data-kind="place" data-iso="ES" data-rank="1" data-capital="" x="266" y="550.7" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Madrid</text>
+    <text class="mp-label" data-kind="place" data-iso="DE" data-rank="1" data-capital="" x="531.7" y="311.1" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Berlin</text>
+    <text class="mp-label" data-kind="place" data-iso="GR" data-rank="1" data-capital="" x="708.4" y="602" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Athens</text>
+    <text class="mp-label" data-kind="place" data-iso="UA" data-rank="1" data-capital="" x="787.7" y="350" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Kiev</text>
+    <text class="mp-label" data-kind="place" data-iso="AT" data-rank="1" data-capital="" x="579.5" y="392.8" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Vienna</text>
+    <text class="mp-label" data-kind="place" data-iso="SE" data-rank="1" data-capital="" x="590.8" y="192.7" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Stockholm</text>
+    <text class="mp-label" data-kind="place" data-iso="NL" data-rank="1" data-capital="" x="407.7" y="314.3" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Amsterdam</text>
+    <text class="mp-label" data-kind="place" data-iso="PT" data-rank="1" data-capital="" x="175.8" y="586.2" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Lisbon</text>
+    <text class="mp-label" data-kind="place" data-iso="RO" data-rank="1" data-capital="" x="734.7" y="467.5" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Bucharest</text>
+    <text class="mp-label" data-kind="place" data-iso="BE" data-rank="1" data-capital="" x="398.5" y="342.5" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Brussels</text>
+    <text class="mp-label" data-kind="place" data-iso="PL" data-rank="1" data-capital="" x="643.4" y="316.5" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Warsaw</text>
+    <text class="mp-label" data-kind="place" data-iso="HU" data-rank="1" data-capital="" x="621.6" y="406.5" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Budapest</text>
+    <text class="mp-label" data-kind="place" data-iso="CZ" data-rank="1" data-capital="" x="548.6" y="356.6" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Prague</text>
+    <text class="mp-label" data-kind="place" data-iso="FI" data-rank="1" data-capital="" x="683.1" y="179" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Helsinki</text>
+    <text class="mp-label" data-kind="place" data-iso="DK" data-rank="1" data-capital="" x="517.6" y="254.5" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Kobenhavn</text>
+    <text class="mp-label" data-kind="place" data-iso="IE" data-rank="1" data-capital="" x="245.9" y="296.1" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Dublin</text>
+    <text class="mp-label" data-kind="place" data-iso="NO" data-rank="1" data-capital="" x="490.2" y="183" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Oslo</text>
+    <text class="mp-label" data-kind="place" data-iso="BY" data-rank="1" data-capital="" x="735.3" y="286.1" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Minsk</text>
+    <text class="mp-label" data-kind="place" data-iso="BG" data-rank="1" data-capital="" x="694.3" y="503.2" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Sofia</text>
+    <text class="mp-label" data-kind="place" data-iso="RS" data-rank="1" data-capital="" x="646.5" y="459.7" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Belgrade</text>
+    <text class="mp-label" data-kind="place" data-iso="AL" data-rank="1" data-capital="" x="640.9" y="531.3" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Tirana</text>
+    <text class="mp-label" data-kind="place" data-iso="LV" data-rank="1" data-capital="" x="678.8" y="232.5" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Riga</text>
+    <text class="mp-label" data-kind="place" data-iso="HR" data-rank="1" data-capital="" x="576.3" y="440.1" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Zagreb</text>
+    <text class="mp-label" data-kind="place" data-iso="BA" data-rank="1" data-capital="" x="615.3" y="479.4" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Sarajevo</text>
+    <text class="mp-label" data-kind="place" data-iso="MD" data-rank="1" data-capital="" x="771.6" y="416.2" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Chisinau</text>
+    <text class="mp-label" data-kind="place" data-iso="LT" data-rank="1" data-capital="" x="701.1" y="272.1" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Vilnius</text>
+    <text class="mp-label" data-kind="place" data-iso="EE" data-rank="1" data-capital="" x="682" y="190.9" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Tallinn</text>
+    <text class="mp-label" data-kind="place" data-iso="CY" data-rank="1" data-capital="" x="871.5" y="663" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Nicosia</text>
+    <text class="mp-label" data-kind="place" data-iso="IS" data-rank="1" data-capital="" x="61.5" y="117.6" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Reykjavik</text>
+    <text class="mp-label" data-kind="place" data-iso="MK" data-rank="1" data-capital="" x="665.6" y="517.4" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Skopje</text>
+    <text class="mp-label" data-kind="place" data-rank="1" data-capital="" x="660.5" y="503.6" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Pristina</text>
+    <text class="mp-label" data-kind="place" data-iso="SK" data-rank="1" data-capital="" x="591" y="393.8" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Bratislava</text>
+    <text class="mp-label" data-kind="place" data-iso="SI" data-rank="1" data-capital="" x="553.2" y="435" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Ljubljana</text>
+    <text class="mp-label" data-kind="place" data-iso="CH" data-rank="1" data-capital="" x="444.7" y="418" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Bern</text>
+    <text class="mp-label" data-kind="place" data-iso="ME" data-rank="1" data-capital="" x="630.8" y="507.7" text-anchor="start" dominant-baseline="central" data-fit="0" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" display="none">Podgorica</text>
+    <text class="mp-label" data-kind="place" data-iso="LU" data-rank="1" data-capital="" x="424.9" y="365.7" text-anchor="start" dominant-baseline="central" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="500" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Luxembourg</text>
+  </g>
+  <g class="mp-layer mp-annotations">
+    <g class="mp-pressure" data-kind="low">
+      <text class="mp-pressure-mark" data-kind="low" x="92.1" y="181.7" text-anchor="middle" dominant-baseline="central" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="30" font-weight="700" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" fill="#B8412B">L</text>
+      <text class="mp-label" data-kind="pressure" x="92.1" y="203.7" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="700" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">979</text>
+    </g>
+    <g class="mp-pressure" data-kind="high">
+      <text class="mp-pressure-mark" data-kind="high" x="-34.4" y="559.2" text-anchor="middle" dominant-baseline="central" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="30" font-weight="700" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" fill="#2F6FA8">H</text>
+      <text class="mp-label" data-kind="pressure" x="-34.4" y="581.2" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="700" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1030</text>
+    </g>
+    <g class="mp-pressure" data-kind="high">
+      <text class="mp-pressure-mark" data-kind="high" x="740.2" y="320.8" text-anchor="middle" dominant-baseline="central" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="30" font-weight="700" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" fill="#2F6FA8">H</text>
+      <text class="mp-label" data-kind="pressure" x="740.2" y="342.8" text-anchor="middle" dominant-baseline="central" fill="#2B2B29" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" font-weight="700" letter-spacing="0" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">1025</text>
+    </g>
+  </g>
+  <g class="mp-layer mp-furniture">
+    <text class="mp-credit" data-anchor="bottom-right" x="936" y="676" text-anchor="end" dominant-baseline="auto" fill="#80807A" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-size="11" letter-spacing="0">An illustration, not a forecast · Natural Earth</text>
+  </g>
+</svg>

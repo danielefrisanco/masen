@@ -194,6 +194,18 @@ export function resolve(
   field = "at",
 ): Point | null {
   assertPosition(at, index, what, field);
+  return locate(at, project, invert);
+}
+
+/**
+ * The same answer for a coordinate nobody typed: a point worked out along a
+ * line, which has no index to name and cannot be out of range.
+ */
+export function locate(
+  at: Position,
+  project: (position: Position) => Point | null,
+  invert: (point: Point) => Position | null,
+): Point | null {
   const point = project(at);
   if (point === null) return null;
   if (!Number.isFinite(point[0]) || !Number.isFinite(point[1])) return null;

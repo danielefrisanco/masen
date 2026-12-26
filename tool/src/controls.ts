@@ -2,7 +2,8 @@ import type { CountryName } from "../../src/index.js";
 import type { Config } from "./config.js";
 import type { Notes } from "./notes.js";
 import { helpFor } from "./help.js";
-import type { PressureCentre } from "../../src/index.js";
+import { FRONT_KINDS } from "../../src/index.js";
+import type { Front, FrontKind, Position, PressureCentre } from "../../src/index.js";
 import {
   markCount,
   MODES,
@@ -225,10 +226,10 @@ export interface Editing {
   readonly tab: Tab;
   readonly onTab: (tab: Tab) => void;
   readonly mode: Mode;
-  /** Whether the last route is still being extended by clicks. */
-  readonly openRoute: boolean;
+  /** Whether the last route or front is still being extended by clicks. */
+  readonly openLine: boolean;
   readonly onMode: (mode: Mode) => void;
-  readonly onFinishRoute: () => void;
+  readonly onFinishLine: () => void;
 }
 
 const MODE_LABELS: Readonly<Record<Mode, string>> = {
@@ -239,7 +240,19 @@ const MODE_LABELS: Readonly<Record<Mode, string>> = {
   route: "trace a route",
   low: "place a low",
   high: "place a high",
+  cold: "draw a cold front",
+  warm: "draw a warm front",
+  occluded: "draw an occluded front",
+  stationary: "draw a stationary front",
 };
+
+/**
+ * One hint for the four fronts, since the gesture is the same. It says where to
+ * start because the order of the clicks is what decides which way the marks
+ * face, and nothing on screen would tell a reader that.
+ */
+const FRONT_HINT =
+  "Click along the front, starting at the low, then finish the line. The marks stand on the left as you go, and can be turned round in the list below.";
 
 /**
  * Every one of these names the keyboard as well as the pointer.
@@ -256,6 +269,10 @@ const MODE_HINTS: Readonly<Record<Mode, string>> = {
   route: "Click each stop in order, then finish the line. The arrows and Enter do the same from the keyboard.",
   low: "Click where the low is centred. Its pressure, size and shape are set in the list below.",
   high: "Click where the high is centred. Its pressure, size and shape are set in the list below.",
+  cold: FRONT_HINT,
+  warm: FRONT_HINT,
+  occluded: FRONT_HINT,
+  stationary: FRONT_HINT,
 };
 
 /**
@@ -303,7 +320,7 @@ export function buildForm(
 
   host.append(tabBar(editing));
   if (editing.tab === "weather") {
-    host.append(weatherGroup(config, onChange, editing, group));
+    host.append(...weatherGroups(config, onChange, editing, group));
     return;
   }
 
@@ -481,8 +498,8 @@ export function buildForm(
         ),
         MODE_HINTS[editing.mode],
       ),
-      ...(editing.openRoute
-        ? [button("Finish this route", editing.onFinishRoute)]
+      ...(editing.openLine
+        ? [button("Finish this route", editing.onFinishLine)]
         : []),
       // Shown only while pins are being dropped. It sets what the *next* click
       // makes, so outside that gesture it is a control with nothing to act on —
@@ -597,24 +614,62 @@ function tabBar(editing: Editing): HTMLElement {
   return bar;
 }
 
-/**
- * An illustrative chart over Europe, for somebody who wants to see what the tab
- * does before placing anything. The same four centres the tests and the plan's
- * renders use.
- */
-const EXAMPLE: readonly PressureCentre[] = [
-  { at: [-18, 60], value: 976, radius: 1100, stretch: 1.6, angle: 60 },
-  { at: [-22, 40], value: 1032, radius: 1600 },
-  { at: [28, 52], value: 1026, radius: 1300 },
-  { at: [12, 44], value: 1004, radius: 500 },
-];
+const FRONT_NAMES: Readonly<Record<FrontKind, string>> = {
+  cold: "Cold front",
+  warm: "Warm front",
+  occluded: "Occluded front",
+  stationary: "Stationary front",
+};
 
-function weatherGroup(
+/** The fronts on the map: what each is, which way it faces, and a way out. */
+function frontList(config: Config, onChange: Change): HTMLElement {
+  const list = document.createElement("div");
+  list.className = "marks";
+  if (config.fronts.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "marks-empty";
+    empty.textContent = "No fronts yet. Choose “draw a cold front” above and click along it.";
+    list.append(empty);
+  }
+  const update = (index: number, patch: Partial<Front>): void =>
+    onChange({
+      fronts: config.fronts.map((front, i) => (i === index ? { ...front, ...patch } : front)),
+    });
+  for (const [index, front] of config.fronts.entries()) {
+    const start = readCoordinate(front.through[0] as Position);
+    const card = document.createElement("div");
+    card.className = "centre";
+    const head = document.createElement("div");
+    head.className = "mark";
+    const kind = select(
+      FRONT_KINDS.map((value) => ({ value, label: FRONT_NAMES[value] })),
+      front.kind,
+      (value) => update(index, { kind: value as FrontKind }),
+    );
+    kind.setAttribute("aria-label", `Kind of the front from ${start}`);
+    const at = document.createElement("span");
+    at.className = "mark-note";
+    at.textContent = `${front.through.length} points from ${start}`;
+    head.append(kind, at, remove("Remove this front", () =>
+      onChange({ fronts: config.fronts.filter((_, i) => i !== index) }),
+    ));
+    card.append(
+      head,
+      checkbox("Marks on the other side", front.flip === true, (on) =>
+        update(index, { flip: on ? true : undefined }),
+      ),
+    );
+    list.append(card);
+  }
+  return list;
+}
+
+function weatherGroups(
   config: Config,
   onChange: Change,
   editing: Editing,
   group: (title: string, children: readonly HTMLElement[], topic?: string) => HTMLElement,
-): HTMLElement {
+): readonly HTMLElement[] {
   const list = document.createElement("div");
   list.className = "marks";
   if (config.centres.length === 0) {
@@ -671,7 +726,7 @@ function weatherGroup(
     list.append(card);
   }
 
-  return group("Pressure", [
+  const gesture = group("Weather", [
     field(
       "Clicking the map",
       select(
@@ -681,6 +736,13 @@ function weatherGroup(
       ),
       MODE_HINTS[editing.mode],
     ),
+    ...(editing.openLine ? [button("Finish this front", editing.onFinishLine)] : []),
+    ...(config.centres.length > 0 || config.fronts.length > 0
+      ? [button("Clear the weather", () => onChange({ centres: [], fronts: [] }))]
+      : []),
+  ]);
+
+  const pressure = group("Pressure", [
     field(
       "Isobar every",
       slider(config.isobarInterval, [1, 10, 1], (value) => onChange({ isobarInterval: value })),
@@ -699,13 +761,9 @@ function weatherGroup(
       "Along the isobars, anticlockwise round a low in the north. Longer where the lines crowd",
     ),
     list,
-    button("Load an example over Europe", () =>
-      onChange({ region: "europe", centres: EXAMPLE, shading: true }),
-    ),
-    ...(config.centres.length > 0
-      ? [button("Clear the weather", () => onChange({ centres: [] }))]
-      : []),
   ]);
+
+  return [gesture, pressure, group("Fronts", [frontList(config, onChange)])];
 }
 
 /** A labelled number input on one line, clamped to its range on change. */

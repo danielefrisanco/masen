@@ -13,6 +13,7 @@ import { DEFAULTS, decode, encode, toOptions, type Config, type Vocabulary } fro
 import {
   decodeMarks,
   encodeMarks,
+  extend,
   markCount,
   readCoordinate,
   relabelPin,
@@ -47,6 +48,24 @@ const VOCABULARY: Vocabulary = {
 };
 
 const round = (search: string): Config => decode(search, VOCABULARY);
+
+describe("a front being clicked", () => {
+  it("gains a point for each place, and none for a double click", () => {
+    const one = extend([], [10, 50]);
+    expect(one).toEqual([[10, 50]]);
+    expect(extend(one, [10, 50])).toBe(one);
+    expect(extend(one, [12, 48])).toEqual([[10, 50], [12, 48]]);
+    // Coming back to an earlier place is a shape somebody meant.
+    expect(extend(extend(one, [12, 48]), [10, 50])).toHaveLength(3);
+  });
+
+  it("knows the antimeridian and the poles are one place under two names", () => {
+    const edge = extend([], [180, 40]);
+    expect(extend(edge, [-180, 40])).toBe(edge);
+    const pole = extend([], [0, 90]);
+    expect(extend(pole, [120, 90])).toBe(pole);
+  });
+});
 
 describe("marks in the URL", () => {
   it("carries nothing when nothing was marked", () => {

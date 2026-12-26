@@ -72,6 +72,10 @@ const CHOSEN: Config = {
     { at: [-18, 60], value: 976, radius: 1100, stretch: 1.6, angle: 60 },
     { at: [28, 52], value: 1026 },
   ],
+  fronts: [
+    { kind: "cold", through: [[-4, 56], [-6, 50], [-13, 45]] },
+    { kind: "stationary", through: [[8, 40], [16, 43]], flip: true },
+  ],
   isobarInterval: 2,
   shading: true,
   wind: true,
@@ -122,6 +126,39 @@ describe("pressure centres in the URL", () => {
     expect(decode("shading=1", VOCABULARY).shading).toBe(true);
     expect(toOptions({ ...DEFAULTS, centres, wind: true }).pressure?.wind).toBe(true);
     expect(toOptions({ ...DEFAULTS, centres }).pressure).not.toHaveProperty("wind");
+  });
+});
+
+describe("fronts in the URL", () => {
+  it("drop what the library would refuse rather than failing the map", async () => {
+    const config = round(
+      // One point; the same point twice; a kind that is not one; and a good one
+      // with a broken pair in the middle of it.
+      "front=cold;10,50|warm;10,50;10,50|gale;1,2;3,4|occluded,flip;1,50;x,y;4,52",
+    );
+    expect(config.fronts).toEqual([
+      { kind: "occluded", through: [[1, 50], [4, 52]], flip: true },
+    ]);
+    await expect(masen(toOptions(config))).resolves.toBeDefined();
+  });
+
+  it("count 180° east and 180° west as one place", () => {
+    expect(round("front=warm;180,40;-180,40").fronts).toEqual([]);
+  });
+
+  it("reach the library with no pressure centre on the map", () => {
+    const fronts = [{ kind: "cold", through: [[0, 50], [2, 45]] }] as const;
+    const options = toOptions({ ...DEFAULTS, fronts });
+    expect(options.fronts).toEqual(fronts);
+    expect(options.pressure).toBeUndefined();
+    expect(toOptions(DEFAULTS).fronts).toBeUndefined();
+  });
+
+  it("are capped, so a crafted link cannot hang the page", () => {
+    const line = `cold;${Array.from({ length: 90 }, (_, i) => `${i},40`).join(";")}`;
+    const { fronts } = round(`front=${Array(50).fill(line).join("|")}`);
+    expect(fronts).toHaveLength(20);
+    expect(fronts[0]?.through).toHaveLength(50);
   });
 });
 

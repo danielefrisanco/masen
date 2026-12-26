@@ -1,4 +1,4 @@
-import { WEATHER_COLOURS } from "../themes/weather-colours.js";
+import { FRONTS_ON_DARK, WEATHER_COLOURS } from "../themes/weather-colours.js";
 
 /**
  * A palette is only colour. It carries no structure, so it can be laid over
@@ -52,6 +52,6 @@ export const dusk = `
   --anno-ink: #0E1620;
   --pressure-low: #F2A077;
   --pressure-high: #6FB0E0;
-  --furniture-ink: #7B8B9C;${WEATHER_COLOURS}
+  --furniture-ink: #7B8B9C;${FRONTS_ON_DARK}${WEATHER_COLOURS}
 }
 `.trim();

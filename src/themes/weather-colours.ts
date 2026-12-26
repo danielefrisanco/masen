@@ -38,3 +38,20 @@ export const WEATHER_COLOURS = `
   --badge-fog-ink: #2F3A40;
   --badge-frost: #8CC6E8;
   --badge-frost-ink: #143C56;`;
+
+/**
+ * The fronts, which are a convention too: blue for cold, red for warm, purple
+ * where one has caught the other. Two sets rather than one, because a front is
+ * a thin line and a blue deep enough for a pale map is lost on a dark one.
+ * `patina` is dark sea and pale land at once and sets its own; `contrast` has
+ * no colours to give, and there the marks say which front it is.
+ */
+export const FRONTS_ON_LIGHT = `
+  --front-cold: #1F57B8;
+  --front-warm: #C62F2B;
+  --front-occluded: #7A3A9E;`;
+
+export const FRONTS_ON_DARK = `
+  --front-cold: #5B9DF0;
+  --front-warm: #F0665A;
+  --front-occluded: #C48AE6;`;

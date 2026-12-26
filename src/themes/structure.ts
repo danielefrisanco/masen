@@ -33,6 +33,7 @@ const DEPTHS = [1, 2, 3, 4, 5, 6, 7, 8];
 const WEATHER = ["white", "sun", "cloud", "edge", "storm", "storm-edge", "rain", "wind"].map(
   (part) => `weather-${part}`,
 );
+const FRONTS = ["cold", "warm", "occluded"];
 const BADGES = ["sun", "partly-cloudy", "cloud", "rain", "snow", "storm", "wind", "fog", "frost"].flatMap(
   (kind) => [`badge-${kind}`, `badge-${kind}-ink`],
 );
@@ -267,6 +268,22 @@ ${rules((n) => `.mp .mp-pressure-band[data-depth="${n}"] { fill-opacity: ${(0.08
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/*
+ * A front is the one thing on a chart a reader looks for first, so it is the
+ * heaviest line in the layer. The marks are filled and never stroked: a stroke
+ * would round off the point that says which front it is.
+ */
+.mp .mp-front-line {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.mp .mp-front-pip { stroke: none; }
+${FRONTS.map(
+  (kind) =>
+    `.mp .mp-front-line[data-kind="${kind}"] { stroke: var(--front-${kind}); }\n` +
+    `.mp .mp-front-pip[data-kind="${kind}"] { fill: var(--front-${kind}); }`,
+).join("\n")}
 .mp .mp-label[data-kind="isobar"] {
   fill: var(--ink-muted);
   font-size: var(--place-label-size);
