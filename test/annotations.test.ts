@@ -144,6 +144,20 @@ describe("pins", () => {
     expect(map.project([-160, -10])).not.toBeNull();
   });
 
+  it("does not mistake a pole for the far side", async () => {
+    // A conic's inverse is short of digits there: ninety north comes back up to
+    // 5.7e-5 degrees out, which a stricter check read as hidden.
+    for (const projection of ["albers", "conic-conformal", "equal-earth"] as const) {
+      const map = await masen({
+        region: "world",
+        projection,
+        detail: "110m",
+        pins: [{ at: [0, 90], label: "North Pole" }],
+      });
+      expect(marks(map.svg).map((m) => m.label), projection).toEqual(["North Pole"]);
+    }
+  });
+
   it("states whether a mark is on the canvas instead of deciding for the caller", async () => {
     const map = await masen({
       region: "west-europe",

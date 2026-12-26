@@ -1,7 +1,7 @@
 import { geoBounds, geoContains, geoPath } from "d3-geo";
 import { assignBins, DEFAULT_BINS } from "./bins.js";
 import { WEATHER_ICON_STYLES, isWeatherIconStyle } from "./weather-icons.js";
-import { arrowLayer, calloutLayer, pinLayer, routeLayer } from "./annotations.js";
+import { arrowLayer, calloutLayer, locate, pinLayer, routeLayer } from "./annotations.js";
 import { frontLayer } from "./fronts.js";
 import { markBoxes, weatherLayer } from "./weather.js";
 import { compassLayer, creditBox, creditLayer, scaleLayer } from "./furniture.js";
@@ -1075,7 +1075,9 @@ export async function masen(options: MapOptions): Promise<MapResult> {
       ) {
         continue;
       }
-      const point = projection([place.position[0], place.position[1]]);
+      // Put back through `invert()`, as a pin is: a globe answers a city behind it
+      // with a pixel on the near side, which drew Tokyo in Saudi Arabia.
+      const point = locate(place.position, projectPoint, invertPoint);
       if (point === null) continue;
       const [x, rawY] = point;
       // A dot belongs on the surface it marks, so it rides up with its prism.

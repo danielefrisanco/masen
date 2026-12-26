@@ -91,6 +91,21 @@ const GALLERY: ReadonlyArray<readonly [string, MapOptions]> = [
     "south-america-orthographic",
     { region: "south-america", projection: "orthographic", theme: "atlas", size: [800, 800] },
   ],
+  // The whole world on a globe, facing Asia. The Americas are behind it, and
+  // none of their cities may be drawn.
+  [
+    "world-globe",
+    {
+      region: "world",
+      projection: "orthographic",
+      center: [100, 10],
+      detail: "110m",
+      theme: "minimal",
+      sea: true,
+      size: [800, 800],
+      title: "The world on a globe, facing Asia",
+    },
+  ],
   [
     "west-europe-cities",
     {

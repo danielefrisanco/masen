@@ -32,13 +32,21 @@ signature — themes in the wild depend on those names.
 - **New tokens** `--front-cold`, `--front-warm` and `--front-occluded`, which
   every bundled theme and palette sets, and three new classes, `mp-front`,
   `mp-front-line` and `mp-front-pip`.
-- **Two gallery maps**, `europe-fronts`, with all four on one invented chart, and
-  `tasman-fronts`, a pair south of the equator with `flip`.
+- **Three gallery maps**: `europe-fronts`, with all four on one invented chart;
+  `tasman-fronts`, a pair south of the equator with `flip`; and `world-globe`.
 
 ### Changed
 
 - With fronts on the map, the isobar values and the wind arrows keep clear of
   them. A map without fronts is drawn exactly as before.
+
+### Fixed
+
+- **Cities behind a globe are no longer drawn on the front of it.** A world map in
+  `orthographic` put Tokyo in Saudi Arabia and Canberra off South Africa. Pins
+  and sea names were already checked for this; the cities were not.
+- A pin exactly on a pole was dropped in `albers` and `conic-conformal`, as if it
+  were on the far side.
 
 ### Removed
 
