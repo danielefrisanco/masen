@@ -1,4 +1,5 @@
-import type { Cover, Water, MapOptions } from "../../src/index.js";
+import { SURROUNDS } from "../../src/index.js";
+import type { Cover, MapOptions, Surround, Water } from "../../src/index.js";
 import { decodeMarks, encodeMarks, MARK_KEYS, NO_MARKS, type Marks } from "./marks.js";
 
 /** The side of the world a world map shows: Greenwich, 180°, or a pole. */
@@ -42,6 +43,8 @@ export interface Config extends Marks {
   view: WorldView;
   projection: string;
   theme: string;
+  /** How the world is told from what is outside it, where the frame shows both. */
+  surround: Surround;
   /** "" means no palette — the theme's own colours. */
   palette: string;
   typeface: string;
@@ -124,6 +127,7 @@ export const DEFAULTS: Config = {
   view: "",
   projection: "conic-conformal",
   theme: "minimal",
+  surround: "lighter",
   palette: "",
   typeface: "",
   detail: "110m",
@@ -286,6 +290,9 @@ export function decode(search: string, vocabulary: Vocabulary): Config {
   pick("pinIcon", ["", ...vocabulary.icons]);
   pick("weatherIcons", vocabulary.weatherIcons);
 
+  const surround = params.get("surround");
+  if ((SURROUNDS as readonly (string | null)[]).includes(surround)) config.surround = surround as Surround;
+
   const detail = params.get("detail");
   if (detail === "110m" || detail === "50m") config.detail = detail;
 
@@ -397,6 +404,7 @@ export function toOptions(config: Config): MapOptions {
     detail: config.detail,
     size: [config.width, config.height],
     theme: config.theme as MapOptions["theme"],
+    ...(config.surround === DEFAULTS.surround ? {} : { surround: config.surround }),
     ...(config.palette === "" ? {} : { palette: config.palette as MapOptions["palette"] }),
     ...(config.typeface === "" ? {} : { typeface: config.typeface as MapOptions["typeface"] }),
     sea: config.sea,

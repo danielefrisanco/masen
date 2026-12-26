@@ -49,6 +49,23 @@ function longitudeSpan([[west], [east]]: Bounds): number {
   return east >= west ? east - west : east - west + 360;
 }
 
+/** Whether a region goes right round the world and very nearly pole to pole. */
+function isWholeWorld(bounds: Bounds): boolean {
+  const [[, south], [, north]] = bounds;
+  return longitudeSpan(bounds) >= GLOBAL_SPAN && north - south >= GLOBAL_HEIGHT;
+}
+
+/**
+ * Whether the edge of the world is part of the picture, where the frame has it.
+ *
+ * It is on a globe and on a map of the whole world. On a regional map it is an
+ * accident of the projection: a conic leaves a gap past the pole, and a map of
+ * North America has a corner of it in the frame that means nothing to a reader.
+ */
+export function showsWorldEdge(name: ProjectionName, bounds: Bounds): boolean {
+  return TWO_AXIS.has(name) || isWholeWorld(bounds);
+}
+
 /** The meridian to put down the middle of the map, wrapped into [-180, 180]. */
 function centralMeridian(bounds: Bounds): number {
   const [[west]] = bounds;
@@ -184,11 +201,7 @@ export function createProjection(
   // A globe of the whole world is fitted to its disc rather than to its land.
   // The land facing the reader is rarely round — the Pacific has almost none —
   // so fitting to it pushed the empty side of the globe off the canvas.
-  const [[, south], [, north]] = frame.bounds;
-  const wholeGlobe =
-    TWO_AXIS.has(name) &&
-    longitudeSpan(frame.bounds) >= GLOBAL_SPAN &&
-    north - south >= GLOBAL_HEIGHT;
+  const wholeGlobe = TWO_AXIS.has(name) && isWholeWorld(frame.bounds);
 
   return projection.fitExtent(
     [

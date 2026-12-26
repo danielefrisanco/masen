@@ -660,10 +660,10 @@ describe("arrows", () => {
 
   it("names which end was wrong", async () => {
     await expect(
-      masen({ region: "europe", arrows: [{ from: [0, 100], to: MADRID }] }),
+      masen({ region: "europe", detail: "110m", arrows: [{ from: [0, 100], to: MADRID }] }),
     ).rejects.toThrow(/arrows\[0\]\.from/);
     await expect(
-      masen({ region: "europe", arrows: [{ from: ODESA, to: [0, 100] }] }),
+      masen({ region: "europe", detail: "110m", arrows: [{ from: ODESA, to: [0, 100] }] }),
     ).rejects.toThrow(/arrows\[0\]\.to/);
   });
 

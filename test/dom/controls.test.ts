@@ -167,6 +167,24 @@ describe("the region list", () => {
 });
 
 describe("controls that come and go", () => {
+  it("asks what is outside the world only where a map can show it", () => {
+    const offered = () => host.textContent!.includes("Outside the world");
+    build({ region: "europe", projection: "mercator" });
+    expect(offered()).toBe(false);
+    build({ region: "world", projection: "mercator" });
+    expect(offered()).toBe(true);
+    const changes = build({ region: "RU", projection: "orthographic" });
+    expect(offered()).toBe(true);
+    const list = [...host.querySelectorAll("select")].find((s) =>
+      [...s.options].some((o) => o.value === "outline"),
+    )!;
+    expect([...list.options].map((o) => o.value)).toEqual(["lighter", "darker", "outline"]);
+    expect(list.value).toBe("lighter");
+    list.value = "darker";
+    list.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(changes).toHaveBeenCalledWith({ surround: "darker" });
+  });
+
   it("offers degree labels only with the grid they annotate", () => {
     build({ graticule: false });
     expect([...host.querySelectorAll(".check span")].map((s) => s.textContent)).not.toContain(

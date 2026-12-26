@@ -378,6 +378,9 @@ export interface Pressure {
   readonly wind?: boolean;
 }
 
+/** How the world is told from what is outside it; see {@link MapOptions.surround}. */
+export type Surround = "lighter" | "darker" | "outline";
+
 /** What a front is, which decides its marks and its colour. */
 export type FrontKind = "cold" | "warm" | "occluded" | "stationary";
 
@@ -848,6 +851,18 @@ export interface MapOptions {
    * of the rest of the bundle.
    */
   readonly sea?: boolean;
+  /**
+   * How the world is told from what is outside it, on a globe or a flat map of
+   * the whole world. A flat map of one region is the same whatever this says,
+   * and so is a globe too close for its edge to be in the frame.
+   *
+   * `"lighter"` and `"darker"` paint everything outside the world, from
+   * `--surround` and `--surround-alt`. `"outline"` leaves the ground
+   * alone and draws a line round the world instead.
+   *
+   * @default "lighter"
+   */
+  readonly surround?: Surround;
   /**
    * Tint the ground by what it is — desert, mountain, glacier.
    *

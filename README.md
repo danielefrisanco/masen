@@ -128,7 +128,7 @@ in the wild.
 
 | Layer group | Feature class | Data attributes | Carries |
 |---|---|---|---|
-| `.mp-ocean` | `.mp-sea` | — | The sea as a shape, under everything |
+| `.mp-ocean` | `.mp-sea`, `.mp-surround` | `data-kind` | The sea as a shape, under everything |
 | `.mp-graticule` | `.mp-grid` | `data-kind` | Parallels, meridians, the equator and tropics |
 | `.mp-neighbours` | `.mp-neighbour` | `data-iso`, `data-name` | Surrounding countries drawn as context |
 | `.mp-land` | `.mp-country` | `data-iso`, `data-name`, `data-unseen` | Filled land polygons, one node per country, largest first |
@@ -450,6 +450,7 @@ every theme in the wild.
 | `--font` / `--label-size` / `--place-label-size` | Type |
 | `--label-halo` / `--label-halo-width` | The casing drawn behind label text |
 | `--road` `--anno` `--anno-ink` `--furniture-ink` | *Reserved* — set them now, they start working when their layer lands |
+| `--surround` `--surround-alt` `--surround-line` | Outside the world, and the line round it |
 | `--graticule` `--graticule-width` `--equator` | *Reserved* — the grid, the equator and the tropics |
 | `--desert` `--forest` `--mountain` `--glacier` | *Reserved* — land cover |
 | `--sea-ink` | *Reserved* — names of seas, gulfs and straits |
@@ -714,6 +715,27 @@ The geometry is read from a file of its own, only when this is on: it is one
 polygon with a hole for every continent, and half again the size of the rest of
 the bundle. It is clipped to the canvas before it is drawn, so an inland frame
 emits nothing at all rather than a megabyte of coastline nobody can see.
+
+### The edge of the world
+
+```ts
+await masen({ region: "world", projection: "orthographic", surround: "darker" });
+```
+
+A globe, or a flat map of the whole world, does not fill its canvas. What is
+left over is told apart from the sea in one of three ways:
+
+| `surround` | |
+|---|---|
+| `lighter` | Painted in `--surround`. The default |
+| `darker` | Painted in `--surround-alt` |
+| `outline` | Left alone, with a line round the world in `--surround-line` |
+
+It is a shape of its own, `.mp-surround`, or `.mp-outline` for the line, drawn
+for a globe or a map of the whole world, and only where the frame shows the edge.
+A flat map of one region is the same whatever this says. On the themes with a
+paper ground, `lighter` is that ground.
+`SURROUNDS` is exported.
 
 ### Ground that is desert where it is desert
 

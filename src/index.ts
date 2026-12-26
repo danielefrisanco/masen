@@ -1,5 +1,6 @@
 import { geoBounds, geoContains, geoPath } from "d3-geo";
 import { assignBins, DEFAULT_BINS } from "./bins.js";
+import { resolveSurround, surroundLayer } from "./surround.js";
 import { WEATHER_ICON_STYLES, isWeatherIconStyle } from "./weather-icons.js";
 import { arrowLayer, calloutLayer, locate, pinLayer, routeLayer } from "./annotations.js";
 import { frontLayer } from "./fronts.js";
@@ -24,7 +25,7 @@ import {
 } from "./labels.js";
 import { heightsFor, prisms, type PrismInput } from "./prism.js";
 import { politicalFill } from "./political.js";
-import { createProjection, resolveCentre } from "./projections.js";
+import { createProjection, resolveCentre, showsWorldEdge } from "./projections.js";
 import { expandPreset, isRegionPreset, presetLabel } from "./regions.js";
 import { referencedFilters } from "./filters.js";
 import { referencedMarkers } from "./markers.js";
@@ -103,6 +104,7 @@ export { PATTERN_NAMES } from "./patterns.js";
 export { ANCHORS, isAnchor } from "./furniture.js";
 export type { Distortion } from "./distortion.js";
 export { FRONT_KINDS } from "./fronts.js";
+export { SURROUNDS } from "./surround.js";
 export { ICONS, ICON_NAMES, ICON_GRID, isIconName } from "./icons.js";
 export {
   WEATHER_ICON_NAMES,
@@ -143,6 +145,7 @@ export type {
   Detail,
   Front,
   FrontKind,
+  Surround,
   GeoJsonFeatureCollection,
   Graticule,
   MapOptions,
@@ -629,6 +632,16 @@ export async function masen(options: MapOptions): Promise<MapResult> {
       projection.clipExtent(null);
     }
     if (shapes.length > 0) content.set("ocean", shapes);
+  }
+
+  // Outside the world, where the frame shows any of it. Checked whether or not
+  // it is drawn, like every option.
+  const surround = resolveSurround(options.surround);
+  const outside = wants("ocean") && showsWorldEdge(projectionName, frame.bounds)
+    ? surroundLayer(surround, projection, path, [width, height])
+    : { ground: [], outline: [] };
+  if (outside.ground.length > 0) {
+    content.set("ocean", [...outside.ground, ...(content.get("ocean") ?? [])]);
   }
 
   /**
@@ -1361,6 +1374,11 @@ export async function masen(options: MapOptions): Promise<MapResult> {
       highlightedNames,
       annotated ? [...marks.labels, ...captions.labels] : [],
     );
+
+  // The line round the world goes over the land it cuts off and under the names.
+  if (outside.outline.length > 0) {
+    content.set("borders", [...(content.get("borders") ?? []), ...outside.outline]);
+  }
 
   const body: SvgNode[] = [
     // `fill="none"` is structural, not stylistic. SVG's default fill is

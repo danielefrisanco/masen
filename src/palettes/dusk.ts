@@ -14,6 +14,9 @@ export const dusk = `
 .mp {
   --bg: #0E1620;
   --sea: #0E1620;
+  --surround: #1E2C3C;
+  --surround-alt: #04070B;
+  --surround-line: #DDE6EA;
   --land: #22303F;
   --land-edge: #2E4053;
   --border: #4A5F73;

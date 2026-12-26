@@ -35,6 +35,12 @@ signature — themes in the wild depend on those names.
 - **Three more views of the world in the tool's region list**: centred on 180°,
   and from above each pole. The poles are drawn on a globe, so choosing one
   switches the projection. Carried in the link as `view=`.
+- **`surround`: how the world is told from what is outside it**, on a globe or a
+  flat map of the whole world. `lighter` (the default) and `darker` paint what is
+  outside, and `outline` draws a line round the world. In the tool, under Look,
+  where a map can show the edge. Three new tokens, `--surround`,
+  `--surround-alt` and `--surround-line`, which every bundled theme and
+  palette sets, and two new classes, `mp-surround` and `mp-outline`.
 - **Five gallery maps**: `europe-fronts`, with all four on one invented chart;
   `tasman-fronts`, a pair south of the equator with `flip`; `world-globe`,
   `world-north-pole` and `world-south-pole`.
@@ -45,6 +51,9 @@ signature — themes in the wild depend on those names.
   them. A map without fronts is drawn exactly as before.
 - The tool's region list says `world — centred on 0°`, since that is the view it
   is. The preset is still `world`, in the library and in links.
+- **A map that shows the edge of the world paints what is outside it.** On six
+  themes and palettes the sea and the canvas are one colour, so a globe had no
+  visible edge. A flat map of one region is drawn exactly as before.
 - **A globe of the whole world is fitted to its disc**, not to the land on it.
   Some views had one side cut off, and every one moves a little.
 

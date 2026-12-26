@@ -3,7 +3,7 @@ import { GLOBE, viewOf } from "./config.js";
 import type { Config, WorldView } from "./config.js";
 import type { Notes } from "./notes.js";
 import { helpFor } from "./help.js";
-import { FRONT_KINDS } from "../../src/index.js";
+import { FRONT_KINDS, SURROUNDS } from "../../src/index.js";
 import type { Front, FrontKind, Position, PressureCentre } from "../../src/index.js";
 import {
   markCount,
@@ -574,6 +574,19 @@ export function buildForm(
         undefined,
         "theme",
       ),
+      // Only where the map can show the edge of the world: a globe, or the whole
+      // world on any projection.
+      ...(config.region === "world" || config.projection === GLOBE
+        ? [
+            field(
+              "Outside the world",
+              select(named(SURROUNDS), config.surround, (value) =>
+                onChange({ surround: value as Config["surround"] }),
+              ),
+              "Lighter or darker than the sea, or a line round the world",
+            ),
+          ]
+        : []),
       field(
         "Palette",
         select(

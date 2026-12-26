@@ -40,6 +40,7 @@ const VOCABULARY: Vocabulary = {
 const CHOSEN: Config = {
   region: "GR,TR,BG",
   // Only `world` has views, so this one can only be the default here.
+  surround: "outline",
   view: "",
   projection: "mercator",
   theme: "atlas",
@@ -192,12 +193,24 @@ describe("the views of the world", () => {
   });
 
   it("draw on every projection they are offered on", async () => {
+    // No cities, names or sea: the question is whether the library accepts it.
+    const bare = "region=world&placeRank=0&labelRank=0&sea=0";
     for (const projection of VOCABULARY.projections) {
-      await masen(toOptions(read(`region=world&view=180&projection=${projection}`)));
+      await masen(toOptions(read(`${bare}&view=180&projection=${projection}`)));
     }
     for (const view of ["north", "south"]) {
-      await masen(toOptions(read(`region=world&view=${view}&projection=orthographic`)));
+      await masen(toOptions(read(`${bare}&view=${view}&projection=orthographic`)));
     }
+  });
+});
+
+describe("what is outside the world", () => {
+  it("travels in the link, and reaches the library only when it was changed", () => {
+    expect(toOptions(DEFAULTS)).not.toHaveProperty("surround");
+    const darker = decode("region=world&surround=darker", VOCABULARY);
+    expect(encode(darker)).toContain("surround=darker");
+    expect(toOptions(darker).surround).toBe("darker");
+    expect(decode("surround=brighter", VOCABULARY).surround).toBe("lighter");
   });
 });
 
