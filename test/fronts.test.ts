@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { masen, type Front, type MapOptions, type MapResult, type Position } from "../src/index.js";
+import { FRONT_KINDS, masen, type Front, type MapOptions, type MapResult, type Position } from "../src/index.js";
 
 /**
  * Fronts, tested by what they claim about the ground.
@@ -324,6 +324,13 @@ describe("fronts on the map", () => {
 describe("a front that cannot be drawn", () => {
   const refuse = (front: unknown, layers = {}): Promise<unknown> =>
     masen({ region: ["FR"], detail: "110m", fronts: [front as Front], layers });
+
+  it("draws every kind the library says there is", async () => {
+    const through: Position[] = [[-8, 50], [2, 47], [12, 49]];
+    const { fronts } = await draw(FRONT_KINDS.map((kind) => ({ kind, through })));
+    expect(fronts.map((front) => front.kind)).toEqual([...FRONT_KINDS]);
+    for (const front of fronts) expect(front.pips.length, front.kind).toBeGreaterThan(1);
+  });
 
   it("is refused by kind", async () => {
     await expect(refuse({ kind: "polar", through: [[0, 50], [1, 50]] })).rejects.toThrow(

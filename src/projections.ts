@@ -183,7 +183,8 @@ export function resolveCentre(
  * Build a projection fitted to `region` inside a `width` × `height` canvas.
  *
  * `fitExtent` solves centring, scale and padding in one call — there is no
- * separate camera to compute.
+ * separate camera to compute. A globe of the whole world is fitted to its disc
+ * rather than to the region's land.
  */
 export function createProjection(
   name: ProjectionName,

@@ -192,15 +192,15 @@ describe("the views of the world", () => {
     }
   });
 
-  it("draw on every projection they are offered on", async () => {
+  it.each([
+    ...VOCABULARY.projections.map((projection) => ["180", projection] as const),
+    ["north", "orthographic"] as const,
+    ["south", "orthographic"] as const,
+  ])("draw: %s on %s", async (view, projection) => {
     // No cities, names or sea: the question is whether the library accepts it.
     const bare = "region=world&placeRank=0&labelRank=0&sea=0";
-    for (const projection of VOCABULARY.projections) {
-      await masen(toOptions(read(`${bare}&view=180&projection=${projection}`)));
-    }
-    for (const view of ["north", "south"]) {
-      await masen(toOptions(read(`${bare}&view=${view}&projection=orthographic`)));
-    }
+    const map = await masen(toOptions(read(`${bare}&view=${view}&projection=${projection}`)));
+    expect(map.svg).toContain('class="mp-country"');
   });
 });
 

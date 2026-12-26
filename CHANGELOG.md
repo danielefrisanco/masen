@@ -16,9 +16,9 @@ wrong while the version number still says they may be.
 attribute, or a token is a breaking change, exactly like changing a function
 signature — themes in the wild depend on those names.
 
-## [Unreleased]
+## [0.22.0] — 2026-12-26
 
-**A chart can have its fronts.**
+**A chart can have its fronts, and a globe its edge.**
 
 ### Added
 
@@ -26,7 +26,7 @@ signature — themes in the wild depend on those names.
   the places you name, with triangles and half-circles along it. The marks stand
   on the left of the line as it is written, which is the way the front moves when
   it is written from the low outward north of the equator; `flip` turns them
-  round. They need no pressure centres.
+  round. They need no pressure centres. `FRONT_KINDS` is exported.
 - **Fronts in the tool's Weather tab**: choose a kind, click along the line and
   finish it. They are carried in the link.
 - **New tokens** `--front-cold`, `--front-warm` and `--front-occluded`, which
@@ -40,7 +40,8 @@ signature — themes in the wild depend on those names.
   outside, and `outline` draws a line round the world. In the tool, under Look,
   where a map can show the edge. Three new tokens, `--surround`,
   `--surround-alt` and `--surround-line`, which every bundled theme and
-  palette sets, and two new classes, `mp-surround` and `mp-outline`.
+  palette sets, and two new classes, `mp-surround` and `mp-outline`. `SURROUNDS`
+  is exported.
 - **Five gallery maps**: `europe-fronts`, with all four on one invented chart;
   `tasman-fronts`, a pair south of the equator with `flip`; `world-globe`,
   `world-north-pole` and `world-south-pole`.

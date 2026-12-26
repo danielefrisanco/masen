@@ -628,12 +628,14 @@ export interface MapOptions {
    * projection is faithful — how far the meridians fan, which way is up, how
    * much the map shears — and not where the subject sits on the paper. Left
    * off, it is the middle of the region, except on a world map, which stays
-   * Atlantic-centred because that is the world map everyone has seen.
+   * Atlantic-centred because that is the world map everyone has seen. A globe
+   * of the whole world is fitted to its disc instead, whichever way it faces.
    *
    * A latitude is accepted only by projections that turn in both axes
-   * (`orthographic`). Tilting a cylinder or a cone off the equator makes an
-   * oblique aspect, which is a different map rather than a recentred one, so
-   * asking for one throws rather than quietly obliging.
+   * (`orthographic`), where `[0, 90]` looks down on the North Pole. Tilting a
+   * cylinder or a cone off the equator makes an oblique aspect, which is a
+   * different map rather than a recentred one, so asking for one throws rather
+   * than quietly obliging.
    */
   readonly center?: number | Position;
   /** @default [1000, 1000] */

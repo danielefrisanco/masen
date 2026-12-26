@@ -61,7 +61,9 @@ click drops a pin, two draw an arrow, a sequence traces a route, and a click on
 a country highlights it. Every mark is stored as a longitude and a latitude
 rather than as a pixel, so changing the projection, the region or the canvas
 size moves the map underneath the marks and leaves them exactly where you put
-them — and they travel in the link with everything else. The Weather tab has
+them — and they travel in the link with everything else. The region list offers
+the world from four sides: centred on 0°, on 180°, and from above each pole. The
+Weather tab has
 gestures of its own: a click places a low or a high, and a row of clicks draws a
 [front](#weather-fronts).
 
@@ -134,7 +136,7 @@ in the wild.
 | `.mp-land` | `.mp-country` | `data-iso`, `data-name`, `data-unseen` | Filled land polygons, one node per country, largest first |
 | `.mp-terrain` | `.mp-cover` | `data-kind` | Desert, mountain and glacier, tinted over the land |
 | `.mp-hydro` | `.mp-water` | `data-kind` | Lakes and rivers, drawn over the land |
-| `.mp-borders` | `.mp-border`, `.mp-hatch` | `data-kind`, `data-name` | Shared boundaries, each drawn once, over the hatched overlays they qualify |
+| `.mp-borders` | `.mp-border`, `.mp-hatch`, `.mp-outline` | `data-kind`, `data-name` | Shared boundaries, each drawn once, over the hatched overlays they qualify |
 | `.mp-roads` | `.mp-road` | `data-kind` | *Reserved* · motorway, trunk, primary |
 | `.mp-weather` | `.mp-isobar`, `.mp-pressure-band`, `.mp-wind`, `.mp-front` | `data-value`, `data-kind`, `data-depth`, `data-from`, `data-to`, `data-speed`, `data-id` | Isobars, the tint between them, the wind and the fronts, over the ground and under the names |
 | `.mp-places` | `.mp-place` | `data-name`, `data-iso`, `data-rank`, `data-pop` | Settlement dots, ranked 1–3 |
@@ -177,9 +179,10 @@ or region changes. `.mp-furniture` is the exception: a credit line or watermark
 is placed on the canvas in fixed user units and must not shift when the camera
 does, which is why it is a layer of its own and sits above everything else.
 
-`.mp-bg` and the `.mp-borders` group ship with `fill="none"`. That is structural,
-not stylistic: SVG's default fill is black, so a full-canvas rectangle or a line
-path with no theme applied would render as a black square and a filled blob.
+`.mp-bg`, `.mp-surround` and the `.mp-borders` group ship with `fill="none"`.
+That is structural, not stylistic: SVG's default fill is black, so a full-canvas
+rectangle or a line path with no theme applied would render as a black square and
+a filled blob.
 Presentation attributes have zero specificity, so any theme rule overrides them.
 
 Every layer group carries `mp-layer` alongside its own class, and **every one is
@@ -830,6 +833,7 @@ pole is a place.
 ```ts
 await masen({ region: "world", projection: "equal-earth", center: 160 });
 await masen({ region: "world", projection: "orthographic", center: [100, 20] });
+await masen({ region: "world", projection: "orthographic", center: [0, 90] }); // the North Pole
 ```
 
 Overrides the automatic centring of the section above.
@@ -837,10 +841,13 @@ Overrides the automatic centring of the section above.
 **This is the projection's axis, not the middle of the canvas.** `fitExtent`
 still frames the region wherever the rotation puts it, so what moves is how far
 the meridians fan, how much the map shears and which way is up — not where your
-subject sits on the paper.
+subject sits on the paper. A globe of the whole world is the exception: it is
+fitted to its disc, so all of the globe is on the canvas whichever way it faces.
 
 It also beats the 180° rule, which is the point: a Pacific-centred world map is
-exactly the thing no automatic rule will ever hand you.
+exactly the thing no automatic rule will ever hand you. Centred on 180° exactly,
+the map is cut along 0°, through Britain, France, Spain and West Africa. Centred
+on 150° the cut falls in the Atlantic and crosses only Greenland.
 
 A latitude is taken only by a projection that turns in both axes —
 `orthographic`. Passing one to a cylinder or a cone throws, rather than quietly
