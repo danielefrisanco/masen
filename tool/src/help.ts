@@ -128,6 +128,11 @@ export const HELP: Readonly<Record<string, readonly HelpEntry[]>> = {
         "A preset is a saved list of countries — nothing you could not have picked by hand. They overlap on purpose: Turkey is in Europe, the Balkans and the Middle East, because a region is a frame someone wants and not a division of the world.",
     },
     {
+      title: "A box",
+      body:
+        "Four sides in degrees, for an area no list of countries describes. It starts as what the map is showing. Longitudes west of Greenwich and latitudes south of the equator are negative. For a box across the 180° line, make west greater than east: 150 to -140 is the Pacific. Every country the box touches is part of the map.",
+    },
+    {
       title: "The frame is not the list",
       body:
         "The canvas has its own shape, so it almost always shows more ground than the countries you named. Turn on Neighbours to fill that margin with the land that is really there, drawn as context beneath your subject.",

@@ -62,8 +62,9 @@ a country highlights it. Every mark is stored as a longitude and a latitude
 rather than as a pixel, so changing the projection, the region or the canvas
 size moves the map underneath the marks and leaves them exactly where you put
 them — and they travel in the link with everything else. The region list offers
-the world from four sides: centred on 0°, on 180°, and from above each pole. The
-Weather tab has
+the world from four sides: centred on 0°, on 180°, and from above each pole. It
+also takes a box, four sides in degrees, for an area no list of countries
+describes. The Weather tab has
 gestures of its own: a click places a low or a high, and a row of clicks draws a
 [front](#weather-fronts).
 
@@ -289,8 +290,15 @@ frame somebody wants, not a partition of the planet — and every one of these i
 an editorial choice with a defensible alternative, which is why they are written
 down in one visible place rather than inferred.
 
-Anything not covered is a list of codes: `region: ["CH", "AT", "SI"]`. To build
-a picker over them, `countryTable()` returns every country the data can draw
+Anything not covered is a list of codes: `region: ["CH", "AT", "SI"]`, or a box
+in degrees, `[west, south, east, north]`, which draws every country it touches:
+
+```ts
+await masen({ region: { bbox: [93, 3, 118, 24] } });       // Southeast Asia
+await masen({ region: { bbox: [150, -30, -140, 25] } });   // the Pacific, across 180°
+```
+
+To build a picker over them, `countryTable()` returns every country the data can draw
 with its name:
 
 ```ts

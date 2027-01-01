@@ -12,7 +12,9 @@ import {
   type MapResult,
   type Point,
   type Position,
+  type Size,
 } from "../../src/index.js";
+import { boxInView } from "./box.js";
 import { decode, encode, toOptions, type Config, type Vocabulary } from "./config.js";
 import { buildForm, type Editing, type Tab } from "./controls.js";
 import { exportSizes, fileName, type ExportSize } from "./export.js";
@@ -118,6 +120,8 @@ let config: Config = decode(opening, VOCABULARY);
  * and never by one that arrived late.
  */
 let drawn: MapResult | null = null;
+/** The canvas it was drawn on, which the form may already have moved on from. */
+let drawnSize: Size = [config.width, config.height];
 
 /** What a click on the map means. Not in the URL: see {@link Editing}. */
 let mode: Mode = "none";
@@ -161,7 +165,15 @@ function say(text: string, state: "" | "busy" | "error" = ""): void {
 }
 
 function editing(): Editing {
-  return { tab, onTab: setTab, mode, openLine, onMode: setMode, onFinishLine: finishLine };
+  return {
+    tab,
+    onTab: setTab,
+    mode,
+    openLine,
+    onMode: setMode,
+    onFinishLine: finishLine,
+    inView: () => boxInView(drawn, drawnSize),
+  };
 }
 
 function refreshForm(): void {
@@ -295,11 +307,13 @@ async function render(): Promise<void> {
   say("Drawing…", "busy");
   const started = performance.now();
   try {
+    const size: Size = [config.width, config.height];
     const result = await masen(toOptions(config));
     // An older render finishing after a newer one has started must not win.
     // Switching detail from 110m to 50m and back is exactly how that happens.
     if (mine !== generation) return;
     drawn = result;
+    drawnSize = size;
     // Only offered once there is something to save. A download button that
     // produces a broken file is worse than one that is not there yet.
     svgButton.disabled = false;

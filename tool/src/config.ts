@@ -1,5 +1,6 @@
 import { SURROUNDS } from "../../src/index.js";
 import type { Cover, MapOptions, Surround, Water } from "../../src/index.js";
+import { readBox, writeBox } from "./box.js";
 import { decodeMarks, encodeMarks, MARK_KEYS, NO_MARKS, type Marks } from "./marks.js";
 
 /** The side of the world a world map shows: Greenwich, 180°, or a pole. */
@@ -27,7 +28,8 @@ export type WorldView = "" | "180" | "north" | "south";
  *
  * **What a URL cannot carry, said plainly:** a caller-supplied GeoJSON region
  * has no short form, and the tool does not pretend otherwise — the region here
- * is a preset name or a list of ISO codes, both of which fit in a query string.
+ * is a preset name, a list of ISO codes or the four sides of a box, all of which
+ * fit in a query string.
  * The library still takes GeoJSON; the *tool* is what declines to encode it.
  *
  * Marks — the highlights, pins, arrows, routes, pressure centres and fronts a
@@ -37,7 +39,10 @@ export type WorldView = "" | "180" | "north" | "south";
  * else.
  */
 export interface Config extends Marks {
-  /** A preset name, or a comma-separated list of ISO codes. */
+  /**
+   * A preset name, a comma-separated list of ISO codes, or a box as
+   * `west,south,east,north`.
+   */
   region: string;
   /** Which side of the world a `world` map faces. "" is Greenwich. */
   view: WorldView;
@@ -275,10 +280,13 @@ export function decode(search: string, vocabulary: Vocabulary): Config {
   };
 
   const region = params.get("region");
-  // A preset, or codes. Anything else is dropped rather than handed on: an
+  // A preset, codes, or a box. Anything else is dropped rather than handed on: an
   // unknown preset name throws inside the library and takes the map with it.
   if (region !== null && (vocabulary.regions.includes(region) || isCodeList(region))) {
     config.region = region;
+  } else if (region !== null) {
+    const box = readBox(region);
+    if (box !== null) config.region = writeBox(box);
   }
   pick("projection", vocabulary.projections);
   const view = params.get("view");
@@ -347,7 +355,7 @@ export function decode(search: string, vocabulary: Vocabulary): Config {
   return config;
 }
 
-/** A comma-separated list of two-letter codes, which is the other legal region. */
+/** A comma-separated list of two-letter codes, which is another legal region. */
 function isCodeList(value: string): boolean {
   const parts = value.split(",");
   return parts.length > 0 && parts.every((part) => /^[A-Za-z]{2,3}$/.test(part.trim()));
@@ -376,6 +384,7 @@ export function toOptions(config: Config): MapOptions {
   const codes = isCodeList(config.region)
     ? config.region.split(",").map((code) => code.trim().toUpperCase())
     : null;
+  const box = readBox(config.region);
 
   const tokens: Record<string, string> = {};
   if (config.borderWidth !== DEFAULTS.borderWidth) {
@@ -398,7 +407,7 @@ export function toOptions(config: Config): MapOptions {
   const view = viewOf(config);
 
   return {
-    region: (codes ?? config.region) as MapOptions["region"],
+    region: (box === null ? (codes ?? config.region) : { bbox: box }) as MapOptions["region"],
     projection: config.projection as MapOptions["projection"],
     ...(view === "" ? {} : { center: WORLD_VIEWS[view] as NonNullable<MapOptions["center"]> }),
     detail: config.detail,

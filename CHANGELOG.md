@@ -16,6 +16,35 @@ wrong while the version number still says they may be.
 attribute, or a token is a breaking change, exactly like changing a function
 signature — themes in the wild depend on those names.
 
+## [Unreleased]
+
+### Added
+
+- **A box as a region in the tool**: "a box…" in the region list, with its four
+  sides to edit. It starts as what the map is showing, and is carried in the link
+  as `region=93,3,118,24`.
+- **A `bbox` may cross the 180° line**, written with its west greater than its
+  east. It used to throw.
+
+### Fixed
+
+- **A box over the United States at 50m left the United States out**, and one over
+  Russia left Russia out at either tier. Any country that crosses the 180° line
+  was affected, and a box holding no other country threw.
+- **Maps of the United States at 50m, and of Russia, had no lakes or rivers**, for
+  the same reason. World maps gain the ones in Russia.
+- **A box more than 180° wide** was framed by the wrong side of the world.
+- A conic map spanning the same distance north and south of the equator was blank
+  when a country on it reached a pole.
+
+### Changed
+
+- **A `bbox` map is framed to exactly the parallels it names**, where its top edge
+  used to bulge toward the pole, so it is drawn slightly larger. A box whose
+  south is not below its north, or with no width, is now refused with a reason.
+- A `bbox` map no longer includes a country only because its distant territories
+  surround the box.
+
 ## [0.22.0] — 2026-12-26
 
 **A chart can have its fronts, and a globe its edge.**

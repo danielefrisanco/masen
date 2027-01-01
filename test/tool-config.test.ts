@@ -247,6 +247,14 @@ describe("the tool's URL", () => {
     expect(decode("region=europe", VOCABULARY).region).toBe("europe");
   });
 
+  it("carries a box in the region, and refuses one that is not a box", () => {
+    expect(round("region=93,3,118,24").region).toBe("93,3,118,24");
+    expect(toOptions(decode("region=150,-30,-140,25", VOCABULARY)).region).toEqual({
+      bbox: [150, -30, -140, 25],
+    });
+    expect(decode("region=93,24,118,3", VOCABULARY).region).toBe(DEFAULTS.region);
+  });
+
   it("pulls a number back into range instead of passing it on", () => {
     const config = decode("width=99999&labelSize=-4&placeRank=9&borderWidth=abc", VOCABULARY);
     expect(config.width).toBe(4000);
