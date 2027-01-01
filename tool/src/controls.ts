@@ -256,6 +256,12 @@ export interface Editing {
   readonly openLine: boolean;
   readonly onMode: (mode: Mode) => void;
   readonly onFinishLine: () => void;
+  /** Find the centres whose isobars run through the traced lines. */
+  readonly onFit: () => void;
+  /** Take the last fit off the map, or null when there is none to take off. */
+  readonly onUndoFit: (() => void) | null;
+  /** How the last fit came out, until a line or a centre changes. */
+  readonly fitted: string;
   /** What the map on screen covers, for a box to start from. */
   readonly inView: () => BBox;
 }
@@ -268,6 +274,7 @@ const MODE_LABELS: Readonly<Record<Mode, string>> = {
   route: "trace a route",
   low: "place a low",
   high: "place a high",
+  isobar: "trace an isobar of another chart",
   cold: "draw a cold front",
   warm: "draw a warm front",
   occluded: "draw an occluded front",
@@ -297,6 +304,8 @@ const MODE_HINTS: Readonly<Record<Mode, string>> = {
   route: "Click each stop in order, then finish the line. The arrows and Enter do the same from the keyboard.",
   low: "Click where the low is centred. Its pressure, size and shape are set in the list below.",
   high: "Click where the high is centred. Its pressure, size and shape are set in the list below.",
+  isobar:
+    "For copying a printed chart. Place its L and H first, with the numbers it gives them. Then click along each of its isobars, finish the line, and say which one it is below.",
   cold: FRONT_HINT,
   warm: FRONT_HINT,
   occluded: FRONT_HINT,
@@ -793,9 +802,9 @@ function weatherGroups(
       ),
       MODE_HINTS[editing.mode],
     ),
-    ...(editing.openLine ? [button("Finish this front", editing.onFinishLine)] : []),
-    ...(config.centres.length > 0 || config.fronts.length > 0
-      ? [button("Clear the weather", () => onChange({ centres: [], fronts: [] }))]
+    ...(editing.openLine ? [button(editing.mode === "isobar" ? "Finish this line" : "Finish this front", editing.onFinishLine)] : []),
+    ...(config.centres.length > 0 || config.fronts.length > 0 || config.traces.length > 0
+      ? [button("Clear the weather", () => onChange({ centres: [], fronts: [], traces: [] }))]
       : []),
   ]);
 
@@ -820,7 +829,73 @@ function weatherGroups(
     list,
   ]);
 
-  return [gesture, pressure, group("Fronts", [frontList(config, onChange)])];
+  const copying = editing.mode === "isobar" || config.traces.length > 0 || editing.onUndoFit !== null;
+  return [
+    gesture,
+    ...(copying ? [group("Traced isobars", traceList(config, onChange, editing))] : []),
+    pressure,
+    group("Fronts", [frontList(config, onChange)]),
+  ];
+}
+
+/** The lines traced off another chart, and the button that turns them into centres. */
+function traceList(config: Config, onChange: Change, editing: Editing): readonly HTMLElement[] {
+  const list = document.createElement("div");
+  list.className = "marks";
+  const undo = editing.onUndoFit === null ? [] : [button("Undo the fit", editing.onUndoFit)];
+  if (config.traces.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "marks-empty";
+    empty.textContent = "No lines yet. Click along one of the chart's isobars.";
+    return [empty, ...undo];
+  }
+  for (const [index, trace] of config.traces.entries()) {
+    const start = readCoordinate(trace.through[0] as Position);
+    const card = document.createElement("div");
+    card.className = "centre";
+    const head = document.createElement("div");
+    head.className = "mark";
+    const at = document.createElement("span");
+    at.className = "mark-note";
+    at.textContent = `${trace.through.length} ${trace.through.length === 1 ? "point" : "points"} from ${start}`;
+    head.append(at, remove("Remove this line", () =>
+      onChange({ traces: config.traces.filter((_, i) => i !== index) }),
+    ));
+    card.append(
+      head,
+      numberField("Isobar, hPa", trace.value, [900, 1080, 1], `Pressure of the line from ${start}`, (value) =>
+        onChange({ traces: config.traces.map((other, i) => (i === index ? { ...other, value } : other)) }),
+      ),
+    );
+    list.append(card);
+  }
+  const fit = button("Fit the map to these lines", editing.onFit);
+  const hint = document.createElement("p");
+  hint.className = "field-hint";
+  hint.textContent = "Keeps the lettered L and H, and replaces the centres without a letter.";
+  const notes = [editing.fitted, undrawn(config)].filter((text) => text !== "");
+  return [
+    list,
+    fit,
+    ...undo,
+    hint,
+    ...notes.map((text) => {
+      const note = document.createElement("p");
+      note.className = "marks-empty";
+      note.textContent = text;
+      return note;
+    }),
+  ];
+}
+
+/** The traced isobars the map has no line for, at the interval it draws. */
+function undrawn(config: Config): string {
+  const missing = [...new Set(config.traces.map(({ value }) => value))]
+    .filter((value) => value % config.isobarInterval !== 0)
+    .sort((a, b) => a - b);
+  return missing.length === 0
+    ? ""
+    : `The map draws an isobar every ${config.isobarInterval} hPa, so it has no line for ${missing.join(", ")}.`;
 }
 
 /** A labelled number input on one line, clamped to its range on change. */

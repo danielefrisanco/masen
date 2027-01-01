@@ -8,6 +8,7 @@ import type {
   PressureCentre,
   Route,
 } from "../../src/index.js";
+import type { Trace } from "./fit.js";
 
 /**
  * The marks a pointer makes, and the query string they survive in.
@@ -42,6 +43,7 @@ export type Mode =
   | "route"
   | "low"
   | "high"
+  | "isobar"
   | FrontKind;
 
 /** The gestures the Marks group offers. */
@@ -49,13 +51,13 @@ export const MODES: readonly Mode[] = ["none", "highlight", "pin", "arrow", "rou
 
 /**
  * The gestures the Weather tab offers: a click drops a low or a high, and a row
- * of clicks draws a front.
+ * of clicks follows an isobar on a chart being copied, or draws a front.
  *
  * A mode for each rather than one with a setting beside it, because the choice is
  * made before the click and a reader should see which one is armed in the same
  * place they chose it.
  */
-export const WEATHER_MODES: readonly Mode[] = ["none", "low", "high", ...FRONT_KINDS];
+export const WEATHER_MODES: readonly Mode[] = ["none", "low", "high", "isobar", ...FRONT_KINDS];
 
 /** Whether a gesture is drawing a front, and so which kind. */
 export function isFrontMode(mode: Mode): mode is FrontKind {
@@ -75,6 +77,14 @@ export interface Marks {
   readonly centres: readonly PressureCentre[];
   /** Weather fronts, drawn from the Weather tab. */
   readonly fronts: readonly Front[];
+  /**
+   * Isobars clicked along on somebody else's chart, for {@link fitCentres}.
+   *
+   * Working notes rather than part of the map: nothing draws them into it. They
+   * are in the link because tracing a chart takes minutes, and a reload that
+   * lost them would lose the work.
+   */
+  readonly traces: readonly Trace[];
 }
 
 export const NO_MARKS: Marks = {
@@ -84,10 +94,11 @@ export const NO_MARKS: Marks = {
   routes: [],
   centres: [],
   fronts: [],
+  traces: [],
 };
 
 /** The keys `encodeMarks` writes, so the general encoder can leave them alone. */
-export const MARK_KEYS = ["highlight", "pins", "arrows", "routes", "centres", "fronts"] as const;
+export const MARK_KEYS = ["highlight", "pins", "arrows", "routes", "centres", "fronts", "traces"] as const;
 
 /**
  * How much of a link a crafted one may take up.
@@ -106,6 +117,8 @@ const LIMITS = {
   centres: 30,
   fronts: 20,
   through: 50,
+  traces: 40,
+  clicks: 100,
   label: 40,
 } as const;
 
@@ -125,6 +138,15 @@ export function place(at: Position): Position {
 
 function round(value: number): number {
   return Number(value.toFixed(PLACES));
+}
+
+/**
+ * A click along a traced isobar, to two decimals: about a kilometre, which is
+ * closer than anybody clicks. A chart takes hundreds of these, and the link
+ * carries them all.
+ */
+export function coarse(at: Position): Position {
+  return [Number(at[0].toFixed(2)), Number(at[1].toFixed(2))];
 }
 
 function pair(at: Position): string {
@@ -198,6 +220,12 @@ export function encodeMarks(marks: Marks, params: URLSearchParams): void {
         .join("|"),
     );
   }
+  if (marks.traces.length > 0) {
+    params.set(
+      "iso",
+      marks.traces.map(({ value, through }) => [value, ...through.map(pair)].join(";")).join("|"),
+    );
+  }
 }
 
 /**
@@ -217,6 +245,7 @@ export function decodeMarks(params: URLSearchParams): Marks {
     routes: readRoutes(params.get("route")),
     centres: readCentres(params.get("wx")),
     fronts: readFronts(params.get("front")),
+    traces: readTraces(params.get("iso")),
   };
 }
 
@@ -352,6 +381,37 @@ function readFronts(raw: string | null): readonly Front[] {
     fronts.push({ kind: kind as FrontKind, through, ...(side === "flip" ? { flip: true } : {}) });
   }
   return fronts;
+}
+
+/** Traced isobars back from a link. One point is kept, as in a route. */
+function readTraces(raw: string | null): readonly Trace[] {
+  if (raw === null) return [];
+  const traces: Trace[] = [];
+  for (const line of raw.split("|")) {
+    if (traces.length >= LIMITS.traces) break;
+    const [head = "", ...tokens] = line.split(";");
+    const value = Number(head);
+    if (head === "" || !Number.isFinite(value)) continue;
+    let through: readonly Position[] = [];
+    for (const token of tokens) {
+      if (through.length >= LIMITS.clicks) break;
+      const parts = token.split(",");
+      const at = coordinate(parts[0], parts[1]);
+      if (at !== null) through = extend(through, coarse(at));
+    }
+    if (through.length > 0) traces.push({ value: Math.min(1080, Math.max(900, value)), through });
+  }
+  return traces;
+}
+
+/**
+ * What the next traced line most likely reads: one step on from the last, or
+ * the line nearest normal pressure when it is the first.
+ */
+export function nextValue(traces: readonly Trace[], interval: number): number {
+  const last = traces.at(-1);
+  if (last === undefined) return Math.round(1013 / interval) * interval;
+  return Math.min(1080, last.value + interval);
 }
 
 /**

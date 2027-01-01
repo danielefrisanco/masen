@@ -79,6 +79,7 @@ const CHOSEN: Config = {
     { kind: "cold", through: [[-4, 56], [-6, 50], [-13, 45]] },
     { kind: "stationary", through: [[8, 40], [16, 43]], flip: true },
   ],
+  traces: [{ value: 1008, through: [[-10.25, 50.5], [0, 52]] }],
   isobarInterval: 2,
   shading: true,
   wind: true,
