@@ -112,7 +112,12 @@ function conicFor(
 ): GeoProjection {
   const [[, south], [, north]] = bounds;
   const span = north - south;
-  const projection = factory().parallels([south + span / 6, north - span / 6]);
+  // Parallels that mirror each other across the equator make the cone a
+  // cylinder, and d3-geo then hands back its bare Mercator, which puts a pole at
+  // infinity instead of clipping it: one country touching a pole, and the whole
+  // map is NaN. A hundredth of a degree keeps it a cone and moves nothing.
+  const tilt = Math.abs(south + north) < 0.01 ? 0.01 : 0;
+  const projection = factory().parallels([south + span / 6, north - span / 6 + tilt]);
   // Centre the developable surface on the region, or it shears badly. The
   // standard parallels stay derived from the region either way: they are what
   // the cone touches, not where it points.
@@ -197,7 +202,13 @@ export function createProjection(
   /** The meridian to build the projection around, overriding the automatic one. */
   centre: Centre | null = null,
 ): GeoProjection {
-  const projection = PROJECTIONS[name](frame.bounds, centre);
+  const [[, south], [, north]] = frame.bounds;
+  const towards =
+    centre ??
+    (frame.facesBounds === true
+      ? { lon: centralMeridian(frame.bounds), lat: (south + north) / 2 }
+      : null);
+  const projection = PROJECTIONS[name](frame.bounds, towards);
 
   // A globe of the whole world is fitted to its disc rather than to its land.
   // The land facing the reader is rarely round — the Pacific has almost none —

@@ -16,7 +16,10 @@ export type Position = readonly [lon: number, lat: number];
 /** A projected point in SVG user units. */
 export type Point = readonly [x: number, y: number];
 
-/** [west, south, east, north] in degrees. */
+/**
+ * [west, south, east, north] in degrees. A box across the 180° line is written
+ * with its west greater than its east: `[150, -30, -140, 25]` is the Pacific.
+ */
 export type BBox = readonly [
   west: number,
   south: number,
