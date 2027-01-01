@@ -49,6 +49,7 @@ const IDLE: Editing = {
   openLine: false,
   onMode: () => {},
   onFinishLine: () => {},
+  inView: () => [-10, 36, 5, 52],
 };
 
 let host: HTMLFormElement;
@@ -136,7 +137,7 @@ describe("the region list", () => {
       "world — north pole",
       "world — south pole",
     ]);
-    expect(labels).toHaveLength(REGION_PRESET_NAMES.length + 3 + 1);
+    expect(labels).toHaveLength(REGION_PRESET_NAMES.length + 3 + 2);
   });
 
   it("turns the map to a globe for a pole, and leaves it alone otherwise", () => {
@@ -151,6 +152,31 @@ describe("the region list", () => {
     });
     choose(holding("world"), "europe");
     expect(changes).toHaveBeenLastCalledWith({ region: "europe", view: "" });
+  });
+
+  it("starts a box from what the map is showing, and edits it a side at a time", () => {
+    const chosen = build();
+    choose(holding("__box"), "__box");
+    expect(chosen).toHaveBeenLastCalledWith({ region: "-10,36,5,52", view: "" });
+
+    const changes = build({ region: "-10,36,5,52" });
+    expect(holding("__box").value).toBe("__box");
+    expect(host.querySelector(".picker")).toBeNull();
+    const type = (name: string, value: string) => {
+      const input = host.querySelector<HTMLInputElement>(`[aria-label="${name} side of the box"]`)!;
+      input.value = value;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    type("East", "20");
+    expect(changes).toHaveBeenLastCalledWith({ region: "-10,36,20,52" });
+    // Typed past the other side, the number stays and the other side moves.
+    type("North", "24");
+    expect(changes).toHaveBeenLastCalledWith({ region: "-10,8,5,24" });
+    type("South", "75");
+    expect(changes).toHaveBeenLastCalledWith({ region: "-10,75,5,85" });
+    // No width at all is refused.
+    type("West", "5");
+    expect(changes).toHaveBeenLastCalledWith({ region: "-10,36,5,52" });
   });
 
   it("shows the view that is on, and leaves the pole with the globe", () => {

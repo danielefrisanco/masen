@@ -12,6 +12,12 @@ export interface FrameGeometry {
   /** What the camera fits to. Not what gets drawn — see `countries`. */
   readonly geometry: { type: "FeatureCollection"; features: unknown[] };
   readonly bounds: [[number, number], [number, number]];
+  /**
+   * Set when the bounds are what the caller asked for rather than what their
+   * countries happen to cover, so the projection faces the middle of them
+   * however wide they are.
+   */
+  readonly facesBounds?: boolean;
   readonly countries: readonly FramedCountry[];
   /**
    * Retained for diagnostics. Always 0 now that nothing is excluded from the

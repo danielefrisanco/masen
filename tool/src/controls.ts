@@ -1,4 +1,5 @@
-import type { CountryName } from "../../src/index.js";
+import type { BBox, CountryName } from "../../src/index.js";
+import { LIMIT, readBox, THINNEST, writeBox } from "./box.js";
 import { GLOBE, viewOf } from "./config.js";
 import type { Config, WorldView } from "./config.js";
 import type { Notes } from "./notes.js";
@@ -150,7 +151,8 @@ const WORLDS: readonly { value: string; label: string; view: WorldView }[] = [
 ];
 
 /** What choosing an entry in the region list changes. */
-function chooseRegion(value: string): Partial<Config> {
+function chooseRegion(value: string, inView: () => BBox): Partial<Config> {
+  if (value === "__box") return { region: writeBox(inView()), view: "" };
   const world = WORLDS.find((entry) => entry.value === value);
   if (world === undefined) return { region: value === "__pick" ? "FR,DE,IT" : value, view: "" };
   const pole = world.view === "north" || world.view === "south";
@@ -254,6 +256,8 @@ export interface Editing {
   readonly openLine: boolean;
   readonly onMode: (mode: Mode) => void;
   readonly onFinishLine: () => void;
+  /** What the map on screen covers, for a box to start from. */
+  readonly inView: () => BBox;
 }
 
 const MODE_LABELS: Readonly<Record<Mode, string>> = {
@@ -349,6 +353,7 @@ export function buildForm(
   }
 
   const isPreset = vocabulary.regions.includes(config.region);
+  const box = readBox(config.region);
   const regions = document.createElement("div");
   regions.className = "stack";
   regions.append(
@@ -358,16 +363,20 @@ export function buildForm(
           name === "world" ? WORLDS : [{ value: name, label: name }],
         ),
         { value: "__pick", label: "pick countries…" },
+        { value: "__box", label: "a box…" },
       ],
-      !isPreset
-        ? "__pick"
-        : config.region === "world"
-          ? WORLDS.find((entry) => entry.view === config.view)!.value
-          : config.region,
-      (value) => onChange(chooseRegion(value)),
+      box !== null
+        ? "__box"
+        : !isPreset
+          ? "__pick"
+          : config.region === "world"
+            ? WORLDS.find((entry) => entry.view === config.view)!.value
+            : config.region,
+      (value) => onChange(chooseRegion(value, editing.inView)),
     ),
   );
-  if (!isPreset) {
+  if (box !== null) regions.append(boxFields(box, (region) => onChange({ region })));
+  else if (!isPreset) {
     regions.append(
       buildPicker({
         countries: vocabulary.countries,
@@ -381,7 +390,7 @@ export function buildForm(
 
   host.append(
     group("Subject", [
-      field("Region", regions, "A preset, or a list of ISO codes", "region", notes["region"]),
+      field("Region", regions, "A preset, a list of countries, or a box", "region", notes["region"]),
       field(
         "Detail",
         select(
@@ -839,6 +848,41 @@ function numberField(
   });
   wrap.append(name, input);
   return wrap;
+}
+
+/**
+ * The four sides of a box.
+ *
+ * The number typed is the number kept. Somebody moving a box from Europe to
+ * Indochina types a north that is below the old south on the way, and holding
+ * it back at that south would leave them with a side they did not type — so the
+ * opposite side moves instead, keeping the box's height.
+ *
+ * West and east are free to cross, because a box whose west is greater than its
+ * east is one across the 180° line; only two equal ones are refused, by handing
+ * back the box as it was.
+ */
+function boxFields(box: BBox, onChange: (region: string) => void): HTMLElement {
+  const [west, south, east, north] = box;
+  const card = document.createElement("div");
+  card.className = "centre";
+  const change = (side: 0 | 1 | 2 | 3) => (value: number): void => {
+    const next = [...box] as [number, number, number, number];
+    next[side] = value;
+    if (next[3] - next[1] < THINNEST) {
+      if (side === 3) next[1] = Math.max(-LIMIT, value - (north - south));
+      else next[3] = Math.min(LIMIT, value + (north - south));
+    }
+    const region = writeBox(next);
+    onChange(readBox(region) === null ? writeBox(box) : region);
+  };
+  card.append(
+    numberField("West", west, [-180, 180, 0.1], "West side of the box", change(0)),
+    numberField("East", east, [-180, 180, 0.1], "East side of the box", change(2)),
+    numberField("South", south, [-LIMIT, LIMIT - THINNEST, 0.1], "South side of the box", change(1)),
+    numberField("North", north, [THINNEST - LIMIT, LIMIT, 0.1], "North side of the box", change(3)),
+  );
+  return card;
 }
 
 function button(label: string, onClick: () => void): HTMLElement {

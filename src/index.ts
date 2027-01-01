@@ -1,4 +1,4 @@
-import { geoBounds, geoContains, geoPath } from "d3-geo";
+import { geoContains, geoPath } from "d3-geo";
 import { assignBins, DEFAULT_BINS } from "./bins.js";
 import { resolveSurround, surroundLayer } from "./surround.js";
 import { WEATHER_ICON_STYLES, isWeatherIconStyle } from "./weather-icons.js";
@@ -23,6 +23,7 @@ import {
   type LabelBox,
   type Placed,
 } from "./labels.js";
+import { boxOf, boxPolygon, checkBBox, holds, overlaps, piecesOf } from "./boxes.js";
 import { heightsFor, prisms, type PrismInput } from "./prism.js";
 import { politicalFill } from "./political.js";
 import { createProjection, resolveCentre, showsWorldEdge } from "./projections.js";
@@ -229,22 +230,9 @@ function samples(geometry: unknown, limit = 32): Array<[number, number]> {
   return Array.from({ length: limit }, (_, i) => points[Math.floor(i * step)] as [number, number]);
 }
 
-type Box = readonly [number, number, number, number];
-
-function boxOf(geometry: unknown): Box {
-  const [[west, south], [east, north]] = geoBounds(geometry as never);
-  return [west, south, east, north];
-}
-
-function overlaps(a: Box, b: Box): boolean {
-  return a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
-}
-
-/** Does a feature's bounding box overlap the requested one? */
+/** Does any piece of a country fall in the requested box? */
 function intersectsBBox(country: CountryFeature, bbox: BBox): boolean {
-  const [[west, south], [east, north]] = geoBounds(country.geometry as never);
-  const [wantWest, wantSouth, wantEast, wantNorth] = bbox;
-  return west <= wantEast && east >= wantWest && south <= wantNorth && north >= wantSouth;
+  return piecesOf(country.geometry).some((piece) => overlaps(piece.box, bbox));
 }
 
 interface ResolvedRegion {
@@ -325,39 +313,14 @@ function resolveRegion(region: Region, all: readonly CountryFeature[]): Resolved
 
   if (typeof region === "object" && region !== null && "bbox" in region) {
     const { bbox } = region as { bbox: BBox };
+    checkBBox(bbox);
     const [west, south, east, north] = bbox;
     const features = all.filter((c) => intersectsBBox(c, bbox));
     // Frame the rectangle that was asked for, not the countries that spill
     // outside it — otherwise a bbox over the Alps zooms out to all of France.
     const rectangle = {
       type: "FeatureCollection" as const,
-      features: [
-        {
-          type: "Feature",
-          properties: {},
-          geometry: {
-            type: "Polygon",
-            // Wound so the *box* is the interior, not the rest of the planet.
-            // d3-geo reads a ring by the right-hand rule on the sphere, and the
-            // other winding describes the complement: `geoBounds` on it came
-            // back as the whole world and `geoArea` as 11.999 steradians of a
-            // 12.566-steradian globe. Every bbox map was framed to the entire
-            // planet — loudly on the conics, which fit a world extent to a
-            // scale of zero and projected every coordinate to NaN, and silently
-            // on the rest, which simply drew a world map when a region was
-            // asked for.
-            coordinates: [
-              [
-                [west, south],
-                [west, north],
-                [east, north],
-                [east, south],
-                [west, south],
-              ],
-            ],
-          },
-        },
-      ],
+      features: [{ type: "Feature", properties: {}, geometry: boxPolygon(bbox) }],
     };
     return {
       features,
@@ -370,6 +333,7 @@ function resolveRegion(region: Region, all: readonly CountryFeature[]): Resolved
           [west, south],
           [east, north],
         ],
+        facesBounds: true,
         countries: features.map((f) => ({ id: f.id, name: f.name, geometry: f.geometry })),
         clipped: 0,
       },
@@ -981,7 +945,11 @@ export async function masen(options: MapOptions): Promise<MapResult> {
         : new Set<Water>(options.water);
 
   if (wants("hydro") && waterKinds.size > 0) {
-    const drawn = frame.countries.map((c) => ({ box: boxOf(c.geometry), geometry: c.geometry }));
+    // By piece rather than by country: a point is in a country when it is in one
+    // of its polygons, and the box round each rules nearly all of them out. At
+    // 50m that is the difference between a quick map of the United States and a
+    // second and a half spent asking Alaska about the Mississippi.
+    const drawn = frame.countries.flatMap((c) => piecesOf(c.geometry));
     const water: SvgNode[] = [];
     for (const kind of ["lake", "river"] as const) {
       if (!waterKinds.has(kind)) continue;
@@ -990,11 +958,11 @@ export async function masen(options: MapOptions): Promise<MapResult> {
         const box = boxOf(f);
         // Box overlap first because it is cheap, then containment because it
         // is the question actually being asked.
-        const near = drawn.filter((country) => overlaps(box, country.box));
+        const near = drawn.filter((piece) => overlaps(box, piece.box));
         if (near.length === 0) return false;
         const points = samples(f);
         return points.some((point) =>
-          near.some((country) => geoContains(country.geometry as never, point)),
+          near.some((piece) => holds(piece.box, point) && geoContains(piece.geometry as never, point)),
         );
       });
       if (kept.length === 0) continue;
