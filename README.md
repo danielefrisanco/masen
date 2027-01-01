@@ -66,7 +66,11 @@ the world from four sides: centred on 0°, on 180°, and from above each pole. I
 also takes a box, four sides in degrees, for an area no list of countries
 describes. The Weather tab has
 gestures of its own: a click places a low or a high, and a row of clicks draws a
-[front](#weather-fronts).
+[front](#weather-fronts). It can also copy a printed chart: place the chart's L
+and H, click along each of its isobars, and it works out the centres whose
+isobars run there. The copy is as good as the tracing, and on ground where the
+pressure is nearly flat it can draw lines the chart does not have, so look it
+over before using it.
 
 **Take it away as a file.** SVG, which is the better format for anyone who
 will restyle it later, or PNG at up to four times the canvas — a map re-renders

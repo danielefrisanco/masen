@@ -49,6 +49,9 @@ const IDLE: Editing = {
   openLine: false,
   onMode: () => {},
   onFinishLine: () => {},
+  onFit: () => {},
+  onUndoFit: null,
+  fitted: "",
   inView: () => [-10, 36, 5, 52],
 };
 
@@ -271,6 +274,71 @@ describe("controls that come and go", () => {
   });
 });
 
+describe("isobars traced off another chart", () => {
+  const traces = [
+    { value: 1008, through: [[0, 50], [5, 52], [9, 51]] },
+    { value: 1010, through: [[0, 45]] },
+  ] as const;
+  const press = (label: string): void => {
+    const found = [...host.querySelectorAll("button")].find((b) => b.textContent === label || b.title === label);
+    expect(found, `no button "${label}"`).toBeDefined();
+    found?.click();
+  };
+  const text = (): string => host.textContent ?? "";
+
+  it("take no room until someone traces one", () => {
+    build({}, { tab: "weather" });
+    expect(text()).not.toContain("Traced isobars");
+    build({}, { tab: "weather", mode: "isobar" });
+    expect(text()).toContain("Traced isobars");
+    expect(text()).not.toContain("Fit the map to these lines");
+  });
+
+  it("are told which isobar they are, and removed one at a time", () => {
+    const changes = build({ traces }, { tab: "weather", mode: "isobar" });
+    expect(text()).toContain("3 points from 50.0°N 0.0°E");
+    expect(text()).toContain("1 point from 45.0°N 0.0°E");
+    const value = host.querySelector<HTMLInputElement>('[aria-label^="Pressure of the line"]');
+    if (value === null) throw new Error("no field for the isobar");
+    value.value = "1004";
+    value.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(changes).toHaveBeenLastCalledWith({ traces: [{ ...traces[0], value: 1004 }, traces[1]] });
+    press("Remove this line");
+    expect(changes).toHaveBeenLastCalledWith({ traces: [traces[1]] });
+    press("Clear the weather");
+    expect(changes).toHaveBeenLastCalledWith({ centres: [], fronts: [], traces: [] });
+  });
+
+  it("are fitted on request, and the panel says how it came out", () => {
+    const onFit = vi.fn();
+    const onFinishLine = vi.fn();
+    build({ traces }, { tab: "weather", mode: "isobar", openLine: true, onFit, onFinishLine, fitted: "Fitted with 3 centres" });
+    press("Finish this line");
+    press("Fit the map to these lines");
+    expect(onFinishLine).toHaveBeenCalledOnce();
+    expect(onFit).toHaveBeenCalledOnce();
+    expect(text()).toContain("Fitted with 3 centres");
+  });
+
+  it("can have the fit undone, even once the lines are gone", () => {
+    build({ traces }, { tab: "weather" });
+    expect(text()).not.toContain("Undo the fit");
+    const onUndoFit = vi.fn();
+    build({ traces }, { tab: "weather", onUndoFit });
+    press("Undo the fit");
+    build({}, { tab: "weather", onUndoFit });
+    press("Undo the fit");
+    expect(onUndoFit).toHaveBeenCalledTimes(2);
+  });
+
+  it("say so when the map draws no line at that pressure", () => {
+    build({ traces, isobarInterval: 4 }, { tab: "weather" });
+    expect(text()).toContain("every 4 hPa, so it has no line for 1010");
+    build({ traces, isobarInterval: 2 }, { tab: "weather" });
+    expect(text()).not.toContain("it has no line for");
+  });
+});
+
 describe("the Weather tab's fronts", () => {
   const fronts = [
     { kind: "cold", through: [[-5, 57], [-5, 51], [-9, 46]], id: "kept" },
@@ -286,7 +354,7 @@ describe("the Weather tab's fronts", () => {
   it("offers all four, and a way to finish only while one is open", () => {
     build({}, { tab: "weather", mode: "cold", openLine: false });
     const modes = [...(field("Clicking the map")?.querySelectorAll("option") ?? [])].map((o) => o.value);
-    expect(modes).toEqual(["none", "low", "high", "cold", "warm", "occluded", "stationary"]);
+    expect(modes).toEqual(["none", "low", "high", "isobar", "cold", "warm", "occluded", "stationary"]);
     expect(buttons().map((b) => b.textContent)).not.toContain("Finish this front");
     const onFinishLine = vi.fn();
     build({ fronts }, { tab: "weather", mode: "cold", openLine: true, onFinishLine });
@@ -317,7 +385,7 @@ describe("the Weather tab's fronts", () => {
   it("clear with the rest of the weather, even with no pressure centre", () => {
     const changes = build({ fronts }, { tab: "weather" });
     press("Clear the weather");
-    expect(changes).toHaveBeenCalledWith({ centres: [], fronts: [] });
+    expect(changes).toHaveBeenCalledWith({ centres: [], fronts: [], traces: [] });
   });
 });
 

@@ -23,6 +23,12 @@ signature — themes in the wild depend on those names.
 - **A box as a region in the tool**: "a box…" in the region list, with its four
   sides to edit. It starts as what the map is showing, and is carried in the link
   as `region=93,3,118,24`.
+- **Copying a printed pressure chart in the tool.** "Trace an isobar of another
+  chart" in the Weather tab: place the chart's L and H, click along its isobars,
+  and "Fit the map to these lines" finds the centres behind them. The letters
+  keep their place and number, and the panel says how far the map's lines are
+  from the clicks. "Undo the fit" takes it off again. The traced lines are in the link as `iso=` and never in a
+  downloaded map.
 - **A `bbox` may cross the 180° line**, written with its west greater than its
   east. It used to throw.
 

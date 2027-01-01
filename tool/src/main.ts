@@ -12,18 +12,22 @@ import {
   type MapResult,
   type Point,
   type Position,
+  type PressureCentre,
   type Size,
 } from "../../src/index.js";
 import { boxInView } from "./box.js";
 import { decode, encode, toOptions, type Config, type Vocabulary } from "./config.js";
 import { buildForm, type Editing, type Tab } from "./controls.js";
 import { exportSizes, fileName, type ExportSize } from "./export.js";
+import { fitCentres, tidy, unfit } from "./fit.js";
 import { rasterise, save } from "./raster.js";
 import {
+  coarse,
   extend,
   isFrontMode,
   MODES,
   NEW_CENTRE,
+  nextValue,
   place,
   readCoordinate,
   WEATHER_MODES,
@@ -133,6 +137,10 @@ let arrowTail: Position | null = null;
 let frontStart: Position | null = null;
 /** Whether clicks are still adding points to the last route or front. */
 let openLine = false;
+/** How the last fit came out. See {@link Editing}. */
+let fitted = "";
+/** The centres as they were before each fit on the map, the latest last. */
+let beforeFits: readonly (readonly PressureCentre[])[] = [];
 
 /**
  * What the last drawn map had to say about the form's own controls.
@@ -172,6 +180,9 @@ function editing(): Editing {
     openLine,
     onMode: setMode,
     onFinishLine: finishLine,
+    onFit: fitToTraces,
+    onUndoFit: beforeFits.length > 0 ? undoFit : null,
+    fitted,
     inView: () => boxInView(drawn, drawnSize),
   };
 }
@@ -181,6 +192,37 @@ function refreshForm(): void {
   // The map only looks clickable while it is: a crosshair over a map nothing
   // responds to is a promise the page does not keep.
   mapHost.classList.toggle("is-picking", mode !== "none");
+}
+
+/**
+ * The traced lines, over the map on the page and nowhere else.
+ *
+ * Added to the document being shown, which is a copy: a saved file is rendered
+ * afresh and has none of this. Shown only while the gesture is armed, so leaving
+ * it shows the map as it will be saved.
+ */
+function drawTraces(): void {
+  const svg = mapHost.querySelector("svg");
+  svg?.querySelector(".traced")?.remove();
+  const map = drawn;
+  if (svg === null || map === null || mode !== "isobar" || config.traces.length === 0) return;
+  const make = (name: string, attributes: Readonly<Record<string, string | number>>, into: Element): Element => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
+    into.append(node);
+    return node;
+  };
+  const layer = make("g", { class: "traced", "aria-hidden": "true" }, svg);
+  for (const { value, through } of config.traces) {
+    const points = through.map((at) => map.project(at)).filter((point) => point !== null);
+    const first = points[0];
+    if (first === undefined) continue;
+    const line = points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+    make("polyline", { points: line, class: "traced-halo" }, layer);
+    make("polyline", { points: line, class: "traced-line" }, layer);
+    for (const [x, y] of points) make("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 3 }, layer);
+    make("text", { x: (first[0] + 7).toFixed(1), y: (first[1] - 7).toFixed(1) }, layer).textContent = String(value);
+  }
 }
 
 function setMode(next: Mode): void {
@@ -194,6 +236,7 @@ function setMode(next: Mode): void {
   // while the form says another.
   openLine = false;
   refreshForm();
+  drawTraces();
 }
 
 /**
@@ -216,11 +259,63 @@ function finishLine(): void {
 
 function apply(patch: Partial<Config>): void {
   config = { ...config, ...patch };
+  if (patch.traces !== undefined || patch.centres !== undefined) fitted = "";
+  // Nothing left of a fit once the weather has been cleared.
+  if (patch.centres?.length === 0 && patch.traces?.length === 0) beforeFits = [];
   refreshForm();
   void loadCountries(config.detail);
   writeUrl();
   writeSizes();
+  drawTraces();
+  // A traced line is not on the map, so a click along one has nothing to redraw.
+  if (Object.keys(patch).every((key) => key === "traces")) return;
   schedule();
+}
+
+/** Take the last fit off the map, and show the traced lines again. */
+function undoFit(): void {
+  const before = beforeFits.at(-1);
+  if (before === undefined) return;
+  beforeFits = beforeFits.slice(0, -1);
+  apply({ centres: unfit(config.centres, before) });
+  setMode("isobar");
+}
+
+/** Places across the whole canvas, on the ground: 21 by 15 of them. */
+function groundInView(map: MapResult, [width, height]: Size): readonly Position[] {
+  const out: Position[] = [];
+  for (let column = 0; column <= 20; column += 1) {
+    for (let row = 0; row <= 14; row += 1) {
+      const at = map.invert([(width * column) / 20, (height * row) / 14]);
+      if (at !== null) out.push(at);
+    }
+  }
+  return out;
+}
+
+/**
+ * Replace the centres without a letter by the ones the traced lines ask for.
+ *
+ * A busy chart takes a second or two, so it waits for the page to say so first.
+ */
+function fitToTraces(): void {
+  const map = drawn;
+  if (map === null) return;
+  finishLine();
+  say("Fitting the map to the traced lines…", "busy");
+  window.setTimeout(() => {
+    const letters = config.centres.filter((centre) => centre.mark !== false);
+    const fit = fitCentres(config.traces, letters, groundInView(map, drawnSize));
+    beforeFits = [...beforeFits, config.centres];
+    apply({ centres: fit.centres.map(tidy) });
+    const count = fit.centres.length - letters.length;
+    fitted =
+      `Fitted with ${count} ${count === 1 ? "centre" : "centres"} without a letter. ` +
+      `Half of your clicks are within ${Math.ceil(fit.typical)} km of their isobar, and nearly all within ${Math.ceil(fit.worst)} km. ` +
+      `To see or change your lines, choose “trace an isobar of another chart” again.`;
+    // The lines have done their work, so the map is shown as it will be saved.
+    setMode("none");
+  }, 30);
 }
 
 /**
@@ -326,6 +421,7 @@ async function render(): Promise<void> {
     mapHost.removeAttribute("aria-busy");
     applyZoom();
     drawCursor();
+    drawTraces();
 
     // Read off the drawn document rather than predicted from the options, and
     // the form is rebuilt only when the answer changed — a rebuild on every
@@ -456,6 +552,18 @@ function act(x: number, y: number): void {
 
   if (mode === "low" || mode === "high") {
     apply({ centres: [...config.centres, { at, value: NEW_CENTRE[mode] }] });
+    return;
+  }
+
+  if (mode === "isobar") {
+    const last = openLine ? config.traces.at(-1) : undefined;
+    const through = extend(last?.through ?? [], coarse(at));
+    openLine = true;
+    apply({
+      traces: last === undefined
+        ? [...config.traces, { value: nextValue(config.traces, config.isobarInterval), through }]
+        : [...config.traces.slice(0, -1), { ...last, through }],
+    });
     return;
   }
 

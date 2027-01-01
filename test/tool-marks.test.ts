@@ -15,6 +15,7 @@ import {
   encodeMarks,
   extend,
   markCount,
+  nextValue,
   readCoordinate,
   relabelPin,
   repinIcon,
@@ -279,5 +280,38 @@ describe("a coordinate as a person reads one", () => {
   it("names the hemisphere rather than signing the number", () => {
     expect(readCoordinate([2.3522, 48.8566])).toBe("48.9°N 2.4°E");
     expect(readCoordinate([-58.38, -34.6])).toBe("34.6°S 58.4°W");
+  });
+});
+
+describe("isobars traced off another chart", () => {
+  const traces = [
+    { value: 1008, through: [[-10.25, 50.5], [0, 52]] },
+    { value: 1012, through: [[179.99, -40]] },
+  ] as const;
+
+  it("come back from a link, a line of one point included", () => {
+    const params = new URLSearchParams();
+    encodeMarks({ ...NO_MARKS, traces }, params);
+    expect(params.get("iso")).toBe("1008;-10.25,50.5;0,52|1012;179.99,-40");
+    expect(decodeMarks(params).traces).toEqual(traces);
+  });
+
+  it("are not part of the map", () => {
+    expect(toOptions({ ...DEFAULTS, traces })).toEqual(toOptions(DEFAULTS));
+  });
+
+  it("drop what does not read, and hold the pressure to what the form takes", () => {
+    const read = (iso: string) => decodeMarks(new URLSearchParams({ iso })).traces;
+    expect(read("")).toEqual([]);
+    expect(read("abc;1,2|;3,4|1000")).toEqual([]);
+    expect(read("5000;1,2;x,y;3,400;5,6")).toEqual([{ value: 1080, through: [[1, 2], [5, 6]] }]);
+    expect(read(Array.from({ length: 90 }, () => "1000;1,2").join("|"))).toHaveLength(40);
+  });
+
+  it("are numbered a step on from the last", () => {
+    expect(nextValue([], 4)).toBe(1012);
+    expect(nextValue([], 2)).toBe(1014);
+    expect(nextValue(traces, 4)).toBe(1016);
+    expect(nextValue([{ value: 1080, through: [[0, 0]] }], 4)).toBe(1080);
   });
 });
