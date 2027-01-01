@@ -28,6 +28,10 @@
   --ink: #1c1b19;
   --ink-soft: #5c574f;
   --line: #e6e2da;
+  /* The edge of something to press or type in, where --line only divides. */
+  --edge: #b9b3a8;
+  --traced: #a81262;
+  --traced-edge: #d9a5c0;
   --error: #8f2f22;
   --note: #8a6410;
   /*
@@ -60,6 +64,9 @@
     --ink: #f3f1ec;
     --ink-soft: #a8a298;
     --line: #2c2924;
+    --edge: #5f594f;
+    --traced: #f29ac6;
+    --traced-edge: #7d3a5d;
     --error: #e8907f;
     --note: #d3a952;
     /* Amber rather than orange on a dark ground: the orange goes muddy against
@@ -297,7 +304,7 @@ main {
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   align-items: start;
   gap: 1.5rem;
   padding: 1.5rem;
@@ -313,8 +320,8 @@ main {
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  padding: 1.1rem;
+  gap: 20px;
+  padding: 12px 20px 20px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -651,70 +658,6 @@ input[type="search"] {
   color: var(--ink-soft);
 }
 
-.mark-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.mark {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-/* A second line, shared with the remove button. A coordinate, a name, an icon
-   and a button do not fit across a nineteen-rem panel; two and two do. */
-.mark-icon {
-  flex: 1 1 8rem;
-  padding: 0.15rem 0.3rem;
-  font: inherit;
-  font-size: 0.76rem;
-  color: var(--ink-soft);
-  background: var(--page);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
-
-/* Tabular and fixed, so a column of coordinates reads as a column rather than
-   stepping in and out with the width of each number — and `flex: 0 0 auto`
-   because a flex item shrinks below its own content by default, which cropped
-   the last letter off every western longitude. */
-.mark-at {
-  flex: 0 0 auto;
-  font-size: 0.74rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
-
-/* An arrow or a route says two coordinates or a count, which is a sentence
-   rather than a column: it takes the width and wraps. */
-.mark-note {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-size: 0.74rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-soft);
-}
-
-/* A small basis, not `auto`. Once the row wraps, a flex item with an automatic
-   basis takes its natural width and pushes the next item onto a line of its own
-   rather than shrinking — which put the coordinate, the name and the remove
-   button on three lines each. */
-.mark-label {
-  flex: 1 1 4rem;
-  min-width: 0;
-  padding: 0.2rem 0.35rem;
-  font: inherit;
-  font-size: 0.8rem;
-  color: var(--ink);
-  background: var(--page);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
-
 .mark-remove {
   flex: 0 0 auto;
 }
@@ -963,6 +906,10 @@ input[type="search"] {
     overflow-y: visible;
   }
 
+  .panel .task-foot {
+    position: static;
+  }
+
   /* And neither does the header. On a phone a pinned bar spends a fifth of the
      screen on a wordmark, and the map went first here for exactly the reason
      that space is the scarce thing. */
@@ -1012,7 +959,7 @@ input[type="search"] {
   font-weight: 600;
 }
 
-/* ---- the two tabs, and the weather tab's centres and fronts ---- */
+/* ---- the two tabs, and the fields of one centre or box ---- */
 
 /*
  * Two tabs over one form. The selected one takes the accent as a rule under
@@ -1026,13 +973,13 @@ input[type="search"] {
 }
 
 .tab {
-  padding: 0.35rem 0.7rem;
+  min-height: 44px;
+  padding: 0 12px;
   font: inherit;
-  font-size: 0.85rem;
   color: var(--ink-soft);
   background: none;
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: 3px solid transparent;
   margin-bottom: -1px;
   cursor: pointer;
 }
@@ -1055,18 +1002,6 @@ input[type="search"] {
   border-top: 1px solid var(--line);
 }
 
-.centre > .mark {
-  grid-column: 1 / -1;
-}
-
-.centre-kind {
-  flex: 0 0 auto;
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-.centre-kind.is-low { color: #b3432b; }
-.centre-kind.is-high { color: #2f6f9f; }
-
 .centre-field {
   display: flex;
   flex-direction: column;
@@ -1085,11 +1020,436 @@ input[type="search"] {
   border: 1px solid var(--line);
   border-radius: 4px;
 }
-.centre-kind.is-unmarked {
-  opacity: 0.35;
+
+/* ---- what to add, and what is there ---- */
+
+.group.is-weather h2 {
+  font-size: 12px;
+  font-weight: 700;
 }
-.centre > .check {
-  grid-column: 1 / -1;
+
+/* Bare here, as the headings of the steps are. */
+.group.is-weather h2::after {
+  content: none;
+}
+
+.group.is-weather .check {
+  min-height: 30px;
+  font-size: 15px;
+  gap: 10px;
+}
+
+.group.is-weather .check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.group.is-weather {
+  gap: 6px;
+  line-height: normal;
+}
+
+.adders {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.adder:hover,
+.adder:focus-visible,
+.pick:hover,
+.wide:not(:disabled):hover {
+  border-color: var(--accent);
+}
+
+.sign {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+}
+.sign.is-low { color: #b3432b; }
+.sign.is-high,
+.sign.is-front { color: #2f6f9f; }
+.is-unmarked .sign { opacity: 0.35; }
+
+@media (prefers-color-scheme: dark) {
+  .sign.is-low { color: #e8836c; }
+  .sign.is-high,
+  .sign.is-front { color: #7fb4dc; }
+}
+
+.things {
+  display: flex;
+  flex-direction: column;
+}
+
+.thing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.thing-name {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+
+button.thing-name {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+button.thing-name:hover {
+  text-decoration: underline;
+}
+
+/* The × of a row, big enough to hit without aiming. */
+.thing .mark-remove,
+.letter .mark-remove {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 20px;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+}
+
+.thing .mark-remove:hover,
+.letter .mark-remove:hover {
+  color: var(--accent);
+}
+
+.plain-link {
+  min-height: 44px;
+  padding: 0 4px;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.thing .plain-link {
+  padding: 0;
+}
+
+.line-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.line-field input[type="number"] {
+  width: 64px;
+  height: 36px;
+  padding: 0 8px;
+  font-size: 15px;
+  background: var(--panel);
+  border-color: var(--edge);
+  border-radius: 6px;
+}
+
+/* ---- one thing at a time ---- */
+
+.panel.is-doing {
+  gap: 18px;
+  line-height: normal;
+  /* A field reached with Tab stops above the buttons, not behind them. */
+  scroll-padding-bottom: 140px;
+}
+
+/* As tall as the room beside the map, so the button that ends a step is always
+   in the same place: the foot of the panel. Under the map there is no such room
+   to fill. */
+@media (min-width: 60.01rem) {
+  .panel.is-doing {
+    min-height: min(714px, calc(100vh - var(--bar-h) - 3rem));
+  }
+}
+
+.task-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-name {
+  font-weight: 600;
+}
+
+.task-head .plain-link {
+  color: var(--ink-soft);
+}
+
+.task-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-bars {
+  display: flex;
+  gap: 6px;
+}
+
+.task-bars span {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.task-bars .is-past {
+  background: var(--accent);
+}
+
+.task-step {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.task-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+/* Focused by the page when a step opens, not by somebody looking for it. */
+.task-title:focus {
+  outline: none;
+}
+
+.task-note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.task-foot {
+  position: sticky;
+  bottom: -20px;
+  margin: auto 0 -20px;
+  padding: 10px 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--panel);
+}
+
+.wide {
+  min-height: 44px;
+  flex: none;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.wide.is-primary {
+  color: var(--panel);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.wide:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.picks {
+  display: flex;
+  gap: 10px;
+}
+
+.pick {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pick[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+}
+
+.letters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.letters:empty {
+  display: none;
+}
+
+.letter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.letter-value {
+  flex: 1;
+  min-width: 0;
+}
+
+.letter input {
+  height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+  background: var(--panel);
+  border-color: var(--edge);
+  border-radius: 6px;
+}
+
+.line-value {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.line-value input[type="number"] {
+  height: 48px;
+  padding: 0 12px;
+  font-size: 18px;
+  background: var(--panel);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.line-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* One pill of two buttons: the number takes the line up again, the × drops it. */
+.line-chip {
+  display: flex;
+  min-height: 36px;
+  border: 1px solid var(--traced-edge);
+  border-radius: 18px;
+}
+
+.line-chip button {
+  padding: 0 4px 0 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--traced);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.line-chip button + button {
+  padding: 0 12px 0 0;
+}
+
+.line-chip button:hover {
+  text-decoration: underline;
+}
+
+.is-doing .field {
+  gap: 6px;
+}
+
+.is-doing .check,
+.is-doing .field-label {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.is-doing .check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.is-doing .field select,
+.is-doing .field input[type="text"],
+.is-doing .centre-field input {
+  height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+  background: var(--panel);
+  border-color: var(--edge);
+  border-radius: 6px;
+}
+
+.is-doing .centre {
+  gap: 14px 10px;
+  padding: 0;
+  border-top: 0;
+}
+
+.is-doing .centre-field {
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.is-doing .chip:not(.mark-remove) {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
 }
 
 /* ---- isobars traced off another chart, over the map while tracing ---- */

@@ -5,7 +5,7 @@ import type { Position, PressureCentre } from "../../src/index.js";
  * The centres behind somebody else's chart.
  *
  * The library draws isobars from centres. This goes the other way: given points
- * clicked along the isobars of a printed chart, it looks for the centres whose
+ * clicked along the isobars of a weather chart, it looks for the centres whose
  * isobars run through them. A real day gets onto a map without any weather data,
  * because the lines on the chart are the data.
  *
@@ -572,9 +572,16 @@ export function fitCentres(
  * of the ones with one. Those go back to what they were `before`. The letters
  * themselves are the person's, so a number typed or a low placed since the fit
  * is kept rather than undone along with it.
+ *
+ * `before` is null when the fit was made on another visit and what came before it
+ * is not known. The letters then go back to the size and shape of a new one.
  */
-export function unfit(now: readonly PressureCentre[], before: readonly PressureCentre[]): readonly PressureCentre[] {
+export function unfit(
+  now: readonly PressureCentre[],
+  before: readonly PressureCentre[] | null,
+): readonly PressureCentre[] {
   const lettered = (centre: PressureCentre): boolean => centre.mark !== false;
+  if (before === null) return now.filter(lettered).map(({ at, value }) => ({ at, value }));
   const letters = now.filter(lettered).map((centre) => {
     const was = before.find(({ at, mark }) => mark !== false && at[0] === centre.at[0] && at[1] === centre.at[1]);
     return was === undefined ? centre : { ...was, value: centre.value };

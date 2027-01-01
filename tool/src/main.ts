@@ -17,7 +17,8 @@ import {
 } from "../../src/index.js";
 import { boxInView } from "./box.js";
 import { decode, encode, toOptions, type Config, type Vocabulary } from "./config.js";
-import { buildForm, type Editing, type Tab } from "./controls.js";
+import { buildForm } from "./controls.js";
+import type { Doing, Editing, Tab } from "./doing.js";
 import { exportSizes, fileName, type ExportSize } from "./export.js";
 import { fitCentres, tidy, unfit } from "./fit.js";
 import { rasterise, save } from "./raster.js";
@@ -25,12 +26,10 @@ import {
   coarse,
   extend,
   isFrontMode,
-  MODES,
   NEW_CENTRE,
   nextValue,
   place,
   readCoordinate,
-  WEATHER_MODES,
   type Mode,
 } from "./marks.js";
 import { forget, recall, recallZoom, remember, rememberZoom } from "./memory.js";
@@ -75,7 +74,7 @@ async function loadCountries(detail: string): Promise<void> {
   try {
     countryLists.set(detail, await countryTable(detail as "110m" | "50m"));
     // The form was built with an empty list; rebuild it now there is one.
-    refreshForm();
+    refreshForm(true);
   } catch {
     // A picker with no list is a degraded form, not a broken page — and the
     // render's own error message will already be saying what went wrong.
@@ -127,20 +126,28 @@ let drawn: MapResult | null = null;
 /** The canvas it was drawn on, which the form may already have moved on from. */
 let drawnSize: Size = [config.width, config.height];
 
-/** What a click on the map means. Not in the URL: see {@link Editing}. */
+/** What a click on the map means. Not in the URL: see {@link Doing}. */
 let mode: Mode = "none";
 /** Which half of the sidebar is showing. */
 let tab: Tab = "map";
+/** The one thing being done, or null when the whole panel is showing. */
+let doing: Doing | null = null;
+/** The map as it was when that task began, which is what Cancel goes back to. */
+let begun: Config = config;
 /** An arrow that has a tail and is waiting for its head. */
 let arrowTail: Position | null = null;
 /** A front that has its first point and is waiting for its second. */
 let frontStart: Position | null = null;
-/** Whether clicks are still adding points to the last route or front. */
+/** Whether clicks are still adding points to the last line, route or front. */
 let openLine = false;
-/** How the last fit came out. See {@link Editing}. */
-let fitted = "";
-/** The centres as they were before each fit on the map, the latest last. */
-let beforeFits: readonly (readonly PressureCentre[])[] = [];
+/** The number typed for a line nobody has clicked along yet. */
+let nextLine: number | null = null;
+/** Half of the clicks along a traced chart are within this many km of its lines. */
+let near = 0;
+/** The centres as they were before the traced chart was first drawn. */
+let beforeFit: readonly PressureCentre[] | null = null;
+/** The same, when the task in hand began. */
+let begunFit: readonly PressureCentre[] | null = null;
 
 /**
  * What the last drawn map had to say about the form's own controls.
@@ -176,30 +183,127 @@ function editing(): Editing {
   return {
     tab,
     onTab: setTab,
+    doing,
+    onDo: begin,
+    onDone: finish,
+    onCancel: cancel,
     mode,
+    onMode: rearm,
+    begun,
+    half: arrowTail !== null || frontStart !== null,
     openLine,
-    onMode: setMode,
-    onFinishLine: finishLine,
-    onFit: fitToTraces,
-    onUndoFit: beforeFits.length > 0 ? undoFit : null,
-    fitted,
+    lineValue: (openLine ? config.traces.at(-1)?.value : nextLine) ?? nextValue(config.traces, config.isobarInterval),
+    onLineValue: numberLine,
+    onNextLine: nextTrace,
+    onReopenLine: reopenLine,
+    onDraw: drawChart,
+    near,
+    onTakeChartOff: takeChartOff,
     inView: () => boxInView(drawn, drawnSize),
   };
 }
 
-function refreshForm(): void {
+/** What a control is called, which outlives the element: the form is rebuilt. */
+function nameOf(element: Element): string {
+  const label = element instanceof HTMLInputElement || element instanceof HTMLSelectElement ? element.labels?.[0] : null;
+  return element.getAttribute("aria-label") ?? label?.textContent ?? element.textContent ?? "";
+}
+
+function controlNamed(name: string): HTMLElement | undefined {
+  return [...formHost.querySelectorAll<HTMLElement>("button, input, select")].find((found) => nameOf(found) === name);
+}
+
+/**
+ * Rebuild the form, keeping the keyboard where it was.
+ *
+ * `typing` also keeps what has been typed and not yet entered, for the rebuilds
+ * nobody asked for: a render that finished, or a country list that arrived.
+ */
+function refreshForm(typing = false): void {
+  const active = document.activeElement;
+  const held = active !== null && formHost.contains(active) ? { name: nameOf(active), value: (active as HTMLInputElement).value } : null;
   buildForm(formHost, config, vocabularyFor(config), apply, editing(), notes);
+  if (held !== null && held.name !== "") {
+    const again = controlNamed(held.name);
+    again?.focus({ preventScroll: true });
+    if (typing && again instanceof HTMLInputElement && again.value !== held.value) again.value = held.value;
+  }
   // The map only looks clickable while it is: a crosshair over a map nothing
   // responds to is a promise the page does not keep.
   mapHost.classList.toggle("is-picking", mode !== "none");
 }
 
 /**
- * The traced lines, over the map on the page and nowhere else.
+ * A press whose control was replaced before the button came up again.
  *
- * Added to the document being shown, which is a copy: a saved file is rendered
- * afresh and has none of this. Shown only while the gesture is armed, so leaving
- * it shows the map as it will be saved.
+ * Typing a number and then clicking Next is two events: the press takes the
+ * focus off the number, which enters it, which rebuilds the form — and the click
+ * is then lost, because the Next that was pressed is gone. So the one standing in
+ * the same place, under the same name, is given the click instead.
+ */
+const PRESSABLE = "button, input, select, label.check";
+let pressed: Element | null = null;
+
+formHost.addEventListener(
+  "mousedown",
+  (event) => {
+    pressed = event.target instanceof Element ? event.target.closest(PRESSABLE) : null;
+  },
+  true,
+);
+
+window.addEventListener("mouseup", (event) => {
+  const was = pressed;
+  pressed = null;
+  if (was === null || was.isConnected) return;
+  const now = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>(PRESSABLE);
+  if (now == null || !formHost.contains(now) || nameOf(now) !== nameOf(was)) return;
+  const typed = now instanceof HTMLSelectElement || (now instanceof HTMLInputElement && now.type !== "checkbox");
+  if (typed) now.focus();
+  else now.click();
+});
+
+// Enter in the only number field of a form submits it, which reloads the page.
+formHost.addEventListener("submit", (event) => event.preventDefault());
+
+/**
+ * What the page lays over the map it shows, and nowhere else.
+ *
+ * All of this is on the document being shown, which is a copy: a saved file is
+ * rendered afresh and has none of it.
+ *
+ * While a chart's letters and lines are being copied, the map's own isobars are
+ * left off. They are not the chart's yet, and would only be in the way. For the
+ * same reason each letter shows the number it was given, where the map prints the
+ * pressure its isobars have there.
+ */
+function dressMap(): void {
+  const svg = mapHost.querySelector("svg");
+  if (svg === null || drawn === null) return;
+  const copying = doing?.task === "chart" && doing.step !== 3;
+  const weather = svg.querySelector<SVGElement>(".mp-weather");
+  if (weather !== null) weather.style.display = copying ? "none" : "";
+  const marks = [...svg.querySelectorAll(".mp-pressure")];
+  const letters = config.centres.filter((centre) => centre.mark !== false);
+  for (const mark of marks) {
+    const text = mark.querySelector(".mp-label");
+    if (text === null) continue;
+    const printed = text.getAttribute("data-printed") ?? text.textContent ?? "";
+    text.setAttribute("data-printed", printed);
+    const x = Number(text.getAttribute("x"));
+    const y = Number(mark.querySelector(".mp-pressure-mark")?.getAttribute("y"));
+    const given = letters.find(({ at }) => {
+      const point = drawn?.project(at);
+      return point != null && Math.hypot(point[0] - x, point[1] - y) < 1;
+    });
+    text.textContent = copying && given !== undefined ? String(given.value) : printed;
+  }
+  drawTraces();
+}
+
+/**
+ * The traced lines, while they are being traced. Leaving that step shows the map
+ * as it will be saved.
  */
 function drawTraces(): void {
   const svg = mapHost.querySelector("svg");
@@ -225,60 +329,140 @@ function drawTraces(): void {
   }
 }
 
-function setMode(next: Mode): void {
-  mode = next;
-  // A half-drawn arrow belongs to the gesture that started it. Leaving it
-  // pending across a mode change is how the next click somewhere else becomes
-  // an arrow from wherever the last one was abandoned.
+/** Forget anything half-drawn: the next click starts something new. */
+function letGo(): void {
   arrowTail = null;
   frontStart = null;
-  // The same goes for a line: the next click would add to a front of one kind
-  // while the form says another.
   openLine = false;
-  refreshForm();
-  drawTraces();
+  nextLine = null;
 }
 
-/**
- * Switch tabs, and disarm a gesture that belongs to the other one.
- *
- * A click armed to drop a pin must not keep dropping pins while the Weather
- * tab is showing, where nothing on screen says a pin gesture is live.
- */
+/** What the map's clicks mean at each task. */
+function modeFor(next: Doing): Mode {
+  if (next.task === "edit") return "none";
+  if (next.task === "front") return "cold";
+  if (next.task !== "chart") return next.task;
+  return next.step === 1 ? "low" : next.step === 2 ? "isobar" : "none";
+}
+
+/** What opened the task, and how far down the panel it was, to go back to. */
+let opener = { name: "", scroll: 0 };
+
+/** Start a task, or go to another step of the one in hand. */
+function begin(next: Doing): void {
+  if (doing === null) {
+    begun = config;
+    begunFit = beforeFit;
+    opener = { name: document.activeElement === null ? "" : nameOf(document.activeElement), scroll: formHost.scrollTop };
+  }
+  doing = next;
+  mode = modeFor(next);
+  letGo();
+  refreshForm();
+  dressMap();
+  arrive();
+}
+
+/** Put the keyboard at the top of the step that has just opened. */
+function arrive(): void {
+  formHost.scrollTop = 0;
+  formHost.querySelector<HTMLElement>(".task-title")?.focus({ preventScroll: true });
+}
+
+/** Leave the task and keep what it made. */
+function finish(): void {
+  doing = null;
+  mode = "none";
+  letGo();
+  refreshForm();
+  dressMap();
+  formHost.scrollTop = opener.scroll;
+  controlNamed(opener.name)?.focus({ preventScroll: true });
+}
+
+/** Leave the task and put the map back as it was. */
+function cancel(): void {
+  // Tracing a chart takes minutes, so this is the one Cancel that asks first.
+  const lost = config.traces.length > 0 && config.traces !== begun.traces;
+  const what = begun.traces.length > 0 ? "your changes to the traced chart" : "the lines you have traced";
+  if (lost && !window.confirm(`Throw away ${what}?`)) return;
+  const changed = config !== begun;
+  beforeFit = begunFit;
+  finish();
+  if (changed) apply(begun);
+}
+
+/** Change which letter, or which kind of front, without leaving the task. */
+function rearm(next: Mode): void {
+  mode = next;
+  const last = config.fronts.length - 1;
+  // A front already being drawn changes kind, and goes on being drawn.
+  if (openLine && isFrontMode(next)) {
+    apply({ fronts: config.fronts.map((front, i) => (i === last ? { ...front, kind: next } : front)) });
+  } else refreshForm();
+}
+
 function setTab(next: Tab): void {
   tab = next;
-  const offered = next === "weather" ? WEATHER_MODES : MODES;
-  if (!offered.includes(mode)) setMode("none");
-  else refreshForm();
+  refreshForm();
 }
 
-function finishLine(): void {
-  openLine = false;
+/** Say which isobar the line in hand is, or the next one will be. */
+function numberLine(value: number): void {
+  if (openLine) {
+    const last = config.traces.length - 1;
+    apply({ traces: config.traces.map((trace, i) => (i === last ? { ...trace, value } : trace)) });
+    return;
+  }
+  nextLine = value;
   refreshForm();
+}
+
+/** Close the line being traced, so the next click starts another. */
+function nextTrace(): void {
+  openLine = false;
+  nextLine = null;
+  refreshForm();
+  fill("Number on this line");
+}
+
+/** Take a finished line up again. The line in hand is always the last. */
+function reopenLine(index: number): void {
+  const line = config.traces[index];
+  if (line === undefined) return;
+  openLine = true;
+  nextLine = null;
+  apply({ traces: [...config.traces.filter((_, i) => i !== index), line] });
+  fill("Number on this line");
+}
+
+/** Put the keyboard in a field with its value selected, ready to be typed over. */
+function fill(name: string): void {
+  // Not where the panel is under the map: a phone would scroll away from it.
+  if (!window.matchMedia("(min-width: 60.01rem)").matches) return;
+  const input = controlNamed(name);
+  if (!(input instanceof HTMLInputElement)) return;
+  input.focus({ preventScroll: true });
+  input.select();
 }
 
 function apply(patch: Partial<Config>): void {
   config = { ...config, ...patch };
-  if (patch.traces !== undefined || patch.centres !== undefined) fitted = "";
-  // Nothing left of a fit once the weather has been cleared.
-  if (patch.centres?.length === 0 && patch.traces?.length === 0) beforeFits = [];
   refreshForm();
   void loadCountries(config.detail);
   writeUrl();
   writeSizes();
-  drawTraces();
+  dressMap();
   // A traced line is not on the map, so a click along one has nothing to redraw.
   if (Object.keys(patch).every((key) => key === "traces")) return;
   schedule();
 }
 
-/** Take the last fit off the map, and show the traced lines again. */
-function undoFit(): void {
-  const before = beforeFits.at(-1);
-  if (before === undefined) return;
-  beforeFits = beforeFits.slice(0, -1);
-  apply({ centres: unfit(config.centres, before) });
-  setMode("isobar");
+/** Take the traced chart off: its lines, and the centres drawn from them. */
+function takeChartOff(): void {
+  const centres = unfit(config.centres, beforeFit);
+  beforeFit = null;
+  apply({ centres, traces: [] });
 }
 
 /** Places across the whole canvas, on the ground: 21 by 15 of them. */
@@ -298,23 +482,21 @@ function groundInView(map: MapResult, [width, height]: Size): readonly Position[
  *
  * A busy chart takes a second or two, so it waits for the page to say so first.
  */
-function fitToTraces(): void {
+function drawChart(): void {
   const map = drawn;
-  if (map === null) return;
-  finishLine();
-  say("Fitting the map to the traced lines…", "busy");
+  if (map === null || config.traces.length === 0) return;
+  openLine = false;
+  say("Drawing the map from your lines…", "busy");
   window.setTimeout(() => {
+    if (doing?.task !== "chart") return;
     const letters = config.centres.filter((centre) => centre.mark !== false);
     const fit = fitCentres(config.traces, letters, groundInView(map, drawnSize));
-    beforeFits = [...beforeFits, config.centres];
+    beforeFit = beforeFit === null ? config.centres : unfit(config.centres, beforeFit);
+    near = Math.ceil(fit.typical);
+    doing = { task: "chart", step: 3 };
+    mode = "none";
     apply({ centres: fit.centres.map(tidy) });
-    const count = fit.centres.length - letters.length;
-    fitted =
-      `Fitted with ${count} ${count === 1 ? "centre" : "centres"} without a letter. ` +
-      `Half of your clicks are within ${Math.ceil(fit.typical)} km of their isobar, and nearly all within ${Math.ceil(fit.worst)} km. ` +
-      `To see or change your lines, choose “trace an isobar of another chart” again.`;
-    // The lines have done their work, so the map is shown as it will be saved.
-    setMode("none");
+    arrive();
   }, 30);
 }
 
@@ -421,7 +603,7 @@ async function render(): Promise<void> {
     mapHost.removeAttribute("aria-busy");
     applyZoom();
     drawCursor();
-    drawTraces();
+    dressMap();
 
     // Read off the drawn document rather than predicted from the options, and
     // the form is rebuilt only when the answer changed — a rebuild on every
@@ -430,7 +612,7 @@ async function render(): Promise<void> {
     const keys = new Set([...Object.keys(found), ...Object.keys(notes)]);
     const changed = [...keys].some((key) => found[key] !== notes[key]);
     notes = found;
-    if (changed) refreshForm();
+    if (changed) refreshForm(true);
     say(`Drawn in ${Math.round(performance.now() - started)} ms.`);
   } catch (error: unknown) {
     if (mine !== generation) return;
@@ -523,7 +705,7 @@ function pickCountry(x: number, y: number): void {
  * mouse and a mark that arrived in a link are the same state, written the same
  * way, and the URL is right without anything having to remember to update it.
  */
-function act(x: number, y: number): void {
+function act(x: number, y: number, byPointer = false): void {
   if (mode === "none") return;
   const svg = mapHost.querySelector("svg");
   if (svg === null || drawn === null) return;
@@ -547,21 +729,26 @@ function act(x: number, y: number): void {
     // map: the next one can be something else.
     const kind = config.pinIcon === "" ? {} : { kind: config.pinIcon };
     apply({ pins: [...config.pins, { at, ...kind }] });
+    if (byPointer) fill(`Label for the pin at ${readCoordinate(at)}`);
     return;
   }
 
   if (mode === "low" || mode === "high") {
     apply({ centres: [...config.centres, { at, value: NEW_CENTRE[mode] }] });
+    // Its number is the next thing wanted, so the keyboard is already there.
+    if (byPointer) fill(`Pressure at ${readCoordinate(at)}`);
     return;
   }
 
   if (mode === "isobar") {
     const last = openLine ? config.traces.at(-1) : undefined;
     const through = extend(last?.through ?? [], coarse(at));
+    const value = nextLine ?? nextValue(config.traces, config.isobarInterval);
+    nextLine = null;
     openLine = true;
     apply({
       traces: last === undefined
-        ? [...config.traces, { value: nextValue(config.traces, config.isobarInterval), through }]
+        ? [...config.traces, { value, through }]
         : [...config.traces.slice(0, -1), { ...last, through }],
     });
     return;
@@ -578,6 +765,7 @@ function act(x: number, y: number): void {
     // library refuses it, and a refusal would take the whole map with it.
     if (frontStart === null) {
       frontStart = at;
+      refreshForm();
       say("Start set. Now click along the front.");
       return;
     }
@@ -592,6 +780,7 @@ function act(x: number, y: number): void {
   if (mode === "arrow") {
     if (arrowTail === null) {
       arrowTail = at;
+      refreshForm();
       // No render follows, so this message survives to be read.
       say("Tail set. Now click where the arrow should point.");
       return;
@@ -652,7 +841,7 @@ mapHost.addEventListener("pointerleave", () => {
   showCursorWhere();
 });
 
-mapHost.addEventListener("click", (event) => act(event.clientX, event.clientY));
+mapHost.addEventListener("click", (event) => act(event.clientX, event.clientY, true));
 
 /**
  * The same map, from a keyboard.
@@ -726,8 +915,10 @@ const ARROWS: Readonly<Record<string, Point>> = {
 };
 
 mapHost.addEventListener("focus", () => {
+  // A click focuses the map too, and a pointer needs no cross.
+  if (!mapHost.matches(":focus-visible")) return;
   if (mode === "none") {
-    say("Choose a gesture under Marks, then use the arrow keys here.");
+    say("Choose something to add in the panel, then use the arrow keys here.");
     return;
   }
   moveCursor(0, 0);
@@ -773,15 +964,17 @@ window.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   if (arrowTail !== null) {
     arrowTail = null;
+    refreshForm();
     say("Arrow abandoned.");
     return;
   }
   if (frontStart !== null) {
     frontStart = null;
+    refreshForm();
     say("Front abandoned.");
     return;
   }
-  if (openLine) finishLine();
+  if (openLine && mode === "isobar") nextTrace();
 });
 
 svgButton.addEventListener("click", () => void saveMap("svg"));

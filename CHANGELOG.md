@@ -23,12 +23,12 @@ signature — themes in the wild depend on those names.
 - **A box as a region in the tool**: "a box…" in the region list, with its four
   sides to edit. It starts as what the map is showing, and is carried in the link
   as `region=93,3,118,24`.
-- **Copying a printed pressure chart in the tool.** "Trace an isobar of another
-  chart" in the Weather tab: place the chart's L and H, click along its isobars,
-  and "Fit the map to these lines" finds the centres behind them. The letters
-  keep their place and number, and the panel says how far the map's lines are
-  from the clicks. "Undo the fit" takes it off again. The traced lines are in the link as `iso=` and never in a
-  downloaded map.
+- **Tracing a weather chart in the tool.** "Trace a weather chart" in the
+  Weather tab, in three steps: place the chart's L and H, click along its isobars,
+  and look over the map drawn from them. The letters keep their place and number,
+  and the panel says how far the map's lines are from the clicks. Edit takes the
+  lines up again and × takes the chart off. The traced lines are in the link as
+  `iso=` and never in a downloaded map.
 - **A `bbox` may cross the 180° line**, written with its west greater than its
   east. It used to throw.
 
@@ -42,6 +42,8 @@ signature — themes in the wild depend on those names.
 - **A box more than 180° wide** was framed by the wrong side of the world.
 - A conic map spanning the same distance north and south of the equator was blank
   when a country on it reached a pole.
+- In the tool, a button clicked straight after typing in a field did nothing, and
+  a slider let go after the first step of a drag.
 
 ### Changed
 
@@ -50,6 +52,10 @@ signature — themes in the wild depend on those names.
   south is not below its north, or with no width, is now refused with a reason.
 - A `bbox` map no longer includes a country only because its distant territories
   surround the box.
+- **The tool's panel shows one thing at a time.** Buttons for what can be added
+  replace the "Clicking the map" list. Pressing one, or the name of something
+  already on the map, shows only its own fields; Done brings the rest back, and
+  Cancel puts the map back as it was.
 
 ## [0.22.0] — 2026-12-26
 

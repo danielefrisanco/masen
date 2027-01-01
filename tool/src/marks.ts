@@ -46,19 +46,6 @@ export type Mode =
   | "isobar"
   | FrontKind;
 
-/** The gestures the Marks group offers. */
-export const MODES: readonly Mode[] = ["none", "highlight", "pin", "arrow", "route"];
-
-/**
- * The gestures the Weather tab offers: a click drops a low or a high, and a row
- * of clicks follows an isobar on a chart being copied, or draws a front.
- *
- * A mode for each rather than one with a setting beside it, because the choice is
- * made before the click and a reader should see which one is armed in the same
- * place they chose it.
- */
-export const WEATHER_MODES: readonly Mode[] = ["none", "low", "high", "isobar", ...FRONT_KINDS];
-
 /** Whether a gesture is drawing a front, and so which kind. */
 export function isFrontMode(mode: Mode): mode is FrontKind {
   return (FRONT_KINDS as readonly string[]).includes(mode);
