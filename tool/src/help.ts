@@ -174,7 +174,7 @@ export const HELP: Readonly<Record<string, readonly HelpEntry[]>> = {
     {
       title: "One click, two clicks, a sequence",
       body:
-        "A pin is one click, an arrow is two — tail then head — and a route is a stop for every click until you finish it. Highlighting is the odd one out: it clicks a country rather than a place, so it only works on the countries you asked for, not on the neighbours drawn behind them.",
+        "Choose what to add and the panel shows only that until you press Done. A pin is one click, an arrow is two — tail then head — and a route is a stop for every click. Highlighting is the odd one out: it clicks a country rather than a place, so it only works on the countries you asked for, not on the neighbours drawn behind them.",
     },
     {
       title: "Marks are on the ground, not on the paper",
@@ -184,7 +184,7 @@ export const HELP: Readonly<Record<string, readonly HelpEntry[]>> = {
     {
       title: "Without a mouse",
       body:
-        "Tab to the map and a small cross appears. The arrow keys move it — ten units a press, one with Shift held — and Enter places the mark where it stands. Escape puts it away. The coordinate above the map follows the cross as well as the pointer, so you can see where you are before committing to it.",
+        "Choose what to add, then Tab to the map and a small cross appears. The arrow keys move it — ten units a press, one with Shift held — and Enter places the mark where it stands. Escape puts it away. The coordinate above the map follows the cross as well as the pointer, so you can see where you are before committing to it.",
     },
     {
       title: "The far side of a globe",

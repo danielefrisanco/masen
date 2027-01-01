@@ -1,20 +1,14 @@
-import type { BBox, CountryName } from "../../src/index.js";
+import type { BBox, CountryName, Position } from "../../src/index.js";
 import { LIMIT, readBox, THINNEST, writeBox } from "./box.js";
 import { GLOBE, viewOf } from "./config.js";
 import type { Config, WorldView } from "./config.js";
 import type { Notes } from "./notes.js";
 import { helpFor } from "./help.js";
-import { FRONT_KINDS, SURROUNDS } from "../../src/index.js";
-import type { Front, FrontKind, Position, PressureCentre } from "../../src/index.js";
-import {
-  markCount,
-  MODES,
-  readCoordinate,
-  relabelPin,
-  repinIcon,
-  WEATHER_MODES,
-  type Mode,
-} from "./marks.js";
+import { SURROUNDS } from "../../src/index.js";
+import { describe, FRONT_NAMES, highlightChips, letterOf, pinSize, sign, taskPanel } from "./doing.js";
+import type { Doing, Editing, Sign } from "./doing.js";
+import { markCount, readCoordinate } from "./marks.js";
+import { button, checkbox, field, named, numberField, remove, select, slider } from "./parts.js";
 import { buildPicker } from "./picker.js";
 
 /**
@@ -34,93 +28,6 @@ import { buildPicker } from "./picker.js";
 
 type Change = (patch: Partial<Config>) => void;
 
-let nextId = 0;
-
-/**
- * A labelled control — and the label is a sibling, never a parent.
- *
- * This wrapped the control in a `<label>` at first, which reads well and is
- * wrong for a `<select>`. A label containing a form control forwards clicks to
- * it, so a click that lands *on* the select fires twice: once natively, opening
- * the menu, and once from the label, closing it again. The symptom is a
- * dropdown that only stays open while the mouse button is held down, which is
- * exactly what it looked like.
- *
- * So the label points at the control by `for` instead. Checkboxes keep their
- * wrapping label, where the pattern is idiomatic and the double-click is
- * harmless — a checkbox has no menu to close.
- */
-/** What the map had to say about this control, if anything. */
-function noteLine(text: string): HTMLElement {
-  const note = document.createElement("p");
-  note.className = "field-note";
-  note.textContent = text;
-  return note;
-}
-
-function field(
-  label: string,
-  control: HTMLElement,
-  hint?: string,
-  topic?: string,
-  note?: string,
-): HTMLElement {
-  const wrap = document.createElement("div");
-  wrap.className = "field";
-
-  // `slider()` hands back a span around its input, so the thing to point at is
-  // not always the element passed in.
-  const target =
-    control instanceof HTMLSelectElement || control instanceof HTMLInputElement
-      ? control
-      : control.querySelector<HTMLElement>("select, input");
-  const name = document.createElement("label");
-  name.className = "field-label";
-  name.textContent = label;
-  if (target !== null) {
-    if (target.id === "") target.id = `f${(nextId += 1)}`;
-    name.htmlFor = target.id;
-  }
-
-  const help = topic === undefined ? null : helpFor(topic);
-  if (help === null) {
-    wrap.append(name);
-  } else {
-    // The label and its `?` share a line, so the explanation sits beside the
-    // thing it explains rather than under it.
-    const row = document.createElement("div");
-    row.className = "field-head";
-    row.append(name, help);
-    wrap.append(row);
-  }
-  wrap.append(control);
-  if (hint !== undefined) {
-    const text = document.createElement("span");
-    text.className = "field-hint";
-    text.textContent = hint;
-    wrap.append(text);
-  }
-  if (note !== undefined) wrap.append(noteLine(note));
-  return wrap;
-}
-
-function select(
-  options: readonly { value: string; label: string }[],
-  value: string,
-  onChange: (value: string) => void,
-): HTMLSelectElement {
-  const element = document.createElement("select");
-  for (const option of options) {
-    const node = document.createElement("option");
-    node.value = option.value;
-    node.textContent = option.label;
-    element.append(node);
-  }
-  element.value = value;
-  element.addEventListener("change", () => onChange(element.value));
-  return element;
-}
-
 /** What each style looks like, since its name alone does not say. */
 const WEATHER_ICON_LABELS: Readonly<Record<string, string>> = {
   solid: "Solid, square-cut",
@@ -131,9 +38,6 @@ const WEATHER_ICON_LABELS: Readonly<Record<string, string>> = {
   colour: "Colour, no disc",
   badge: "A colour per weather",
 };
-
-const named = (names: readonly string[]): { value: string; label: string }[] =>
-  names.map((name) => ({ value: name, label: name }));
 
 /**
  * The world, once for each way of looking at it.
@@ -157,55 +61,6 @@ function chooseRegion(value: string, inView: () => BBox): Partial<Config> {
   if (world === undefined) return { region: value === "__pick" ? "FR,DE,IT" : value, view: "" };
   const pole = world.view === "north" || world.view === "south";
   return { region: "world", view: world.view, ...(pole ? { projection: GLOBE } : {}) };
-}
-
-function checkbox(
-  label: string,
-  checked: boolean,
-  onChange: (checked: boolean) => void,
-  note?: string,
-): HTMLElement {
-  const wrap = document.createElement("label");
-  wrap.className = "check";
-  const box = document.createElement("input");
-  box.type = "checkbox";
-  box.checked = checked;
-  box.addEventListener("change", () => onChange(box.checked));
-  const text = document.createElement("span");
-  text.textContent = label;
-  wrap.append(box, text);
-  if (note === undefined) return wrap;
-
-  // Wrapped, because the note goes *under* the box and its label rather than
-  // beside them — and a label element laying out two lines of its own would put
-  // the checkbox in the middle of them.
-  const stack = document.createElement("div");
-  stack.className = "check-stack";
-  stack.append(wrap, noteLine(note));
-  return stack;
-}
-
-function slider(
-  value: number,
-  [low, high, step]: readonly [number, number, number],
-  onChange: (value: number) => void,
-): HTMLElement {
-  const wrap = document.createElement("span");
-  wrap.className = "slider";
-  const range = document.createElement("input");
-  range.type = "range";
-  range.min = String(low);
-  range.max = String(high);
-  range.step = String(step);
-  range.value = String(value);
-  const readout = document.createElement("output");
-  readout.textContent = String(value);
-  range.addEventListener("input", () => {
-    readout.textContent = range.value;
-    onChange(Number(range.value));
-  });
-  wrap.append(range, readout);
-  return wrap;
 }
 
 export interface Vocabularies {
@@ -237,82 +92,6 @@ const RANKS = (none: string): { value: string; label: string }[] => [
 ];
 
 /**
- * The pointer's state, which is the one thing on this form that is not in the
- * URL.
- *
- * A mode is a thing someone is doing, not a thing they made — and a shared link
- * that drops the reader into arrow-drawing mode would be sharing the tool
- * rather than the map. The marks themselves are in the URL; the gesture that
- * placed them is not.
- */
-/** Which half of the sidebar is showing. Not in the URL, like the gesture. */
-export type Tab = "map" | "weather";
-
-export interface Editing {
-  readonly tab: Tab;
-  readonly onTab: (tab: Tab) => void;
-  readonly mode: Mode;
-  /** Whether the last route or front is still being extended by clicks. */
-  readonly openLine: boolean;
-  readonly onMode: (mode: Mode) => void;
-  readonly onFinishLine: () => void;
-  /** Find the centres whose isobars run through the traced lines. */
-  readonly onFit: () => void;
-  /** Take the last fit off the map, or null when there is none to take off. */
-  readonly onUndoFit: (() => void) | null;
-  /** How the last fit came out, until a line or a centre changes. */
-  readonly fitted: string;
-  /** What the map on screen covers, for a box to start from. */
-  readonly inView: () => BBox;
-}
-
-const MODE_LABELS: Readonly<Record<Mode, string>> = {
-  none: "off — the map is only a map",
-  highlight: "highlight a country",
-  pin: "drop a pin",
-  arrow: "draw an arrow",
-  route: "trace a route",
-  low: "place a low",
-  high: "place a high",
-  isobar: "trace an isobar of another chart",
-  cold: "draw a cold front",
-  warm: "draw a warm front",
-  occluded: "draw an occluded front",
-  stationary: "draw a stationary front",
-};
-
-/**
- * One hint for the four fronts, since the gesture is the same. It says where to
- * start because the order of the clicks is what decides which way the marks
- * face, and nothing on screen would tell a reader that.
- */
-const FRONT_HINT =
-  "Click along the front, starting at the low, then finish the line. The marks stand on the left as you go, and can be turned round in the list below.";
-
-/**
- * Every one of these names the keyboard as well as the pointer.
- *
- * The cross was reachable and undocumented — tab to the map, arrows, Enter —
- * which is a feature only somebody who already knew about it would find. This
- * is the line a person is reading at the moment they are about to click.
- */
-const MODE_HINTS: Readonly<Record<Mode, string>> = {
-  none: "Choose a gesture and the map becomes something you click.",
-  highlight: "Click a country to highlight it, and again to let it go. Or tab to the map and use the arrows and Enter.",
-  pin: "Click anywhere on the ground, or tab to the map and use the arrows and Enter. Name the pin in the list below.",
-  arrow: "Click where the arrow starts, then where it points. The arrows and Enter do the same from the keyboard.",
-  route: "Click each stop in order, then finish the line. The arrows and Enter do the same from the keyboard.",
-  low: "Click where the low is centred. Its pressure, size and shape are set in the list below.",
-  high: "Click where the high is centred. Its pressure, size and shape are set in the list below.",
-  isobar:
-    "For copying a printed chart. Place its L and H first, with the numbers it gives them. Then click along each of its isobars, finish the line, and say which one it is below.",
-  cold: FRONT_HINT,
-  warm: FRONT_HINT,
-  occluded: FRONT_HINT,
-  stationary: FRONT_HINT,
-};
-
-/**
  * Rebuild the whole form from the config it is given.
  *
  * Torn down and rebuilt on every change rather than patched in place. That is
@@ -334,6 +113,11 @@ export function buildForm(
   notes: Notes = {},
 ): void {
   host.replaceChildren();
+  host.classList.toggle("is-doing", editing.doing !== null);
+  if (editing.doing !== null) {
+    host.append(...taskPanel(editing.doing, config, vocabulary.icons, onChange, editing, notes));
+    return;
+  }
 
   // A group's `?` belongs beside its name, not alone on the line below it: a
   // bare question mark floating above a stack of checkboxes reads as a control
@@ -357,7 +141,7 @@ export function buildForm(
 
   host.append(tabBar(editing));
   if (editing.tab === "weather") {
-    host.append(...weatherGroups(config, onChange, editing, group));
+    host.append(...weatherGroups(config, onChange, editing));
     return;
   }
 
@@ -542,44 +326,15 @@ export function buildForm(
     ], "shows"),
 
     group("Marks", [
-      field(
-        "Clicking the map",
-        select(
-          MODES.map((mode) => ({ value: mode, label: MODE_LABELS[mode] })),
-          editing.mode,
-          (value) => editing.onMode(value as Mode),
-        ),
-        MODE_HINTS[editing.mode],
-      ),
-      ...(editing.openLine
-        ? [button("Finish this route", editing.onFinishLine)]
-        : []),
-      // Shown only while pins are being dropped. It sets what the *next* click
-      // makes, so outside that gesture it is a control with nothing to act on —
-      // and an existing pin's icon is changed in its own row below.
-      ...(editing.mode === "pin"
-        ? [
-            field(
-              "Icon for the next pin",
-              iconSelect(vocabulary.icons, config.pinIcon, (value) =>
-                onChange({ pinIcon: value }),
-              ),
-              "Each pin keeps the icon it was dropped with",
-            ),
-          ]
-        : []),
-      // The size is one number for the whole map — it arrives as a token the
-      // geometry reads — so it stays as long as there is a pin to size.
-      ...(config.pins.length > 0 || editing.mode === "pin"
-        ? [
-            field(
-              "Pin size",
-              slider(config.pinSize, [3, 20, 0.5], (value) => onChange({ pinSize: value })),
-              "The mark and the icon inside it grow together",
-            ),
-          ]
-        : []),
-      markList(config, onChange, vocabulary.icons, notes),
+      adders([
+        adder("pin", "A pin", editing, { task: "pin" }),
+        adder("arrow", "An arrow", editing, { task: "arrow" }),
+        adder("route", "A route", editing, { task: "route" }),
+        adder("country", "Highlight a country", editing, { task: "highlight" }),
+      ]),
+      // One number for the whole map, so it is here and not in a pin's own row.
+      ...(config.pins.length > 0 ? [pinSize(config, onChange)] : []),
+      markList(config, onChange, editing, notes),
     ], "marks"),
 
     // Last, because it is the only group whose answers do not change what is on
@@ -680,249 +435,130 @@ function tabBar(editing: Editing): HTMLElement {
   return bar;
 }
 
-const FRONT_NAMES: Readonly<Record<FrontKind, string>> = {
-  cold: "Cold front",
-  warm: "Warm front",
-  occluded: "Occluded front",
-  stationary: "Stationary front",
-};
+/** A button that starts a task. */
+function adder(name: Sign, label: string, editing: Editing, doing: Doing): HTMLElement {
+  const element = button("", () => editing.onDo(doing));
+  element.className = "adder";
+  element.append(sign(name), label);
+  return element;
+}
 
-/** The fronts on the map: what each is, which way it faces, and a way out. */
-function frontList(config: Config, onChange: Change): HTMLElement {
+function adders(children: readonly HTMLElement[]): HTMLElement {
+  const wrap = document.createElement("div");
+  wrap.className = "adders";
+  wrap.append(...children);
+  return wrap;
+}
+
+/** One thing on the map: press its name to change it, or × to take it off. */
+function thing(
+  name: Sign,
+  text: string,
+  { label, onEdit, title, onRemove }: {
+    /** What the row is called out loud, where its text alone does not say. */
+    readonly label?: string;
+    readonly onEdit?: () => void;
+    readonly title: string;
+    readonly onRemove: () => void;
+  },
+  ...beside: readonly HTMLElement[]
+): HTMLElement {
+  const wrap = document.createElement("div");
+  wrap.className = "thing";
+  const body = onEdit === undefined ? document.createElement("span") : button("", onEdit);
+  body.className = "thing-name";
+  body.textContent = text;
+  if (label !== undefined) body.setAttribute("aria-label", label);
+  wrap.append(sign(name), body, ...beside, remove(title, onRemove));
+  return wrap;
+}
+
+function weatherGroups(config: Config, onChange: Change, editing: Editing): readonly HTMLElement[] {
+  const section = (title: string, children: readonly HTMLElement[]): HTMLElement => {
+    const wrap = document.createElement("section");
+    wrap.className = "group is-weather";
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    wrap.append(heading, ...children);
+    return wrap;
+  };
+  const interval = numberField(
+    "Isobar every, hPa",
+    config.isobarInterval,
+    [1, 10, 1],
+    "Isobar every, hPa",
+    (value) => onChange({ isobarInterval: Math.round(value) }),
+  );
+  interval.className = "line-field";
+  return [
+    section("Add", [
+      adders([
+        adder("low", "A low", editing, { task: "low" }),
+        adder("high", "A high", editing, { task: "high" }),
+        adder("front", "A front", editing, { task: "front" }),
+        adder("chart", "Trace a weather chart", editing, { task: "chart", step: 1 }),
+      ]),
+    ]),
+    section("On the map", [weatherList(config, onChange, editing)]),
+    section("Pressure lines", [
+      interval,
+      checkbox("Colour the field", config.shading, (on) => onChange({ shading: on })),
+      checkbox("Wind arrows", config.wind, (on) => onChange({ wind: on })),
+    ]),
+  ];
+}
+
+/** The traced chart, the letters and the fronts, each with a way out. */
+function weatherList(config: Config, onChange: Change, editing: Editing): HTMLElement {
   const list = document.createElement("div");
-  list.className = "marks";
-  if (config.fronts.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "marks-empty";
-    empty.textContent = "No fronts yet. Choose “draw a cold front” above and click along it.";
-    list.append(empty);
+  list.className = "things";
+  const copied = config.traces.length;
+  if (copied > 0) {
+    const again = button("Edit", () => editing.onDo({ task: "chart", step: 2 }));
+    again.className = "plain-link";
+    again.setAttribute("aria-label", "Edit the traced chart");
+    list.append(
+      thing(
+        "chart",
+        `Chart, ${copied} ${copied === 1 ? "line" : "lines"}`,
+        { title: "Take the traced chart off", onRemove: editing.onTakeChartOff },
+        again,
+      ),
+    );
   }
-  const update = (index: number, patch: Partial<Front>): void =>
-    onChange({
-      fronts: config.fronts.map((front, i) => (i === index ? { ...front, ...patch } : front)),
+  for (const [index, centre] of config.centres.entries()) {
+    const bare = centre.mark === false;
+    // The centres a traced chart is made of are the chart's row, not a row each.
+    if (bare && copied > 0) continue;
+    const kind = letterOf(centre);
+    const where = readCoordinate(centre.at);
+    const row = thing(kind, `${centre.value}${bare ? ", no letter" : ""}`, {
+      label: `Edit the ${kind} at ${where}`,
+      onEdit: () => editing.onDo({ task: "edit", what: "centres", index }),
+      title: `Remove the ${kind} at ${where}`,
+      onRemove: () => onChange({ centres: config.centres.filter((_, i) => i !== index) }),
     });
+    row.classList.toggle("is-unmarked", bare);
+    list.append(row);
+  }
   for (const [index, front] of config.fronts.entries()) {
     const start = readCoordinate(front.through[0] as Position);
-    const card = document.createElement("div");
-    card.className = "centre";
-    const head = document.createElement("div");
-    head.className = "mark";
-    const kind = select(
-      FRONT_KINDS.map((value) => ({ value, label: FRONT_NAMES[value] })),
-      front.kind,
-      (value) => update(index, { kind: value as FrontKind }),
+    list.append(
+      thing("front", FRONT_NAMES[front.kind], {
+        label: `Edit the front from ${start}`,
+        onEdit: () => editing.onDo({ task: "edit", what: "fronts", index }),
+        title: `Remove the front from ${start}`,
+        onRemove: () => onChange({ fronts: config.fronts.filter((_, i) => i !== index) }),
+      }),
     );
-    kind.setAttribute("aria-label", `Kind of the front from ${start}`);
-    const at = document.createElement("span");
-    at.className = "mark-note";
-    at.textContent = `${front.through.length} points from ${start}`;
-    head.append(kind, at, remove("Remove this front", () =>
-      onChange({ fronts: config.fronts.filter((_, i) => i !== index) }),
-    ));
-    card.append(
-      head,
-      checkbox("Marks on the other side", front.flip === true, (on) =>
-        update(index, { flip: on ? true : undefined }),
-      ),
-    );
-    list.append(card);
   }
-  return list;
-}
-
-function weatherGroups(
-  config: Config,
-  onChange: Change,
-  editing: Editing,
-  group: (title: string, children: readonly HTMLElement[], topic?: string) => HTMLElement,
-): readonly HTMLElement[] {
-  const list = document.createElement("div");
-  list.className = "marks";
-  if (config.centres.length === 0) {
+  if (list.childElementCount === 0) {
     const empty = document.createElement("p");
-    empty.className = "marks-empty";
-    empty.textContent = "No pressure centres yet. Choose “place a low” above and click the map.";
+    empty.className = "task-note";
+    empty.textContent = "No weather yet.";
     list.append(empty);
   }
-  const update = (index: number, patch: Partial<PressureCentre>): void =>
-    onChange({
-      centres: config.centres.map((centre, i) => (i === index ? { ...centre, ...patch } : centre)),
-    });
-  for (const [index, centre] of config.centres.entries()) {
-    const card = document.createElement("div");
-    card.className = "centre";
-    const head = document.createElement("div");
-    head.className = "mark";
-    const kind = document.createElement("span");
-    kind.className = `centre-kind is-${centre.value < 1013 ? "low" : "high"}${centre.mark === false ? " is-unmarked" : ""}`;
-    kind.textContent = centre.value < 1013 ? "L" : "H";
-    const at = document.createElement("span");
-    at.className = "mark-note";
-    at.textContent = readCoordinate(centre.at);
-    head.append(kind, at, remove("Remove this centre", () =>
-      onChange({ centres: config.centres.filter((_, i) => i !== index) }),
-    ));
-    const where = readCoordinate(centre.at);
-    card.append(
-      head,
-      numberField("Longitude", centre.at[0], [-180, 180, 0.1], `Longitude of the centre at ${where}`, (lon) =>
-        update(index, { at: [lon, centre.at[1]] }),
-      ),
-      numberField("Latitude", centre.at[1], [-85, 85, 0.1], `Latitude of the centre at ${where}`, (lat) =>
-        update(index, { at: [centre.at[0], lat] }),
-      ),
-      numberField("Pressure, hPa", centre.value, [900, 1080, 0.1], `Pressure at ${where}`, (value) =>
-        update(index, { value }),
-      ),
-      numberField("Size, km", centre.radius ?? 1200, [100, 5000, 50], `Size of the centre at ${where}`, (value) =>
-        update(index, { radius: value }),
-      ),
-      numberField("Stretch", centre.stretch ?? 1, [1, 5, 0.1], `Stretch of the centre at ${where}`, (value) =>
-        update(index, { stretch: value }),
-      ),
-      numberField("Angle, °", centre.angle ?? 0, [-180, 180, 5], `Angle of the centre at ${where}`, (value) =>
-        update(index, { angle: value }),
-      ),
-      // A trough, a ridge, or a system off the edge: it bends the lines, and a
-      // letter on it would name a centre the chart does not have.
-      checkbox("Print its letter", centre.mark !== false, (on) =>
-        update(index, { mark: on ? undefined : false }),
-      ),
-    );
-    list.append(card);
-  }
-
-  const gesture = group("Weather", [
-    field(
-      "Clicking the map",
-      select(
-        WEATHER_MODES.map((mode) => ({ value: mode, label: MODE_LABELS[mode] })),
-        editing.mode,
-        (value) => editing.onMode(value as Mode),
-      ),
-      MODE_HINTS[editing.mode],
-    ),
-    ...(editing.openLine ? [button(editing.mode === "isobar" ? "Finish this line" : "Finish this front", editing.onFinishLine)] : []),
-    ...(config.centres.length > 0 || config.fronts.length > 0 || config.traces.length > 0
-      ? [button("Clear the weather", () => onChange({ centres: [], fronts: [], traces: [] }))]
-      : []),
-  ]);
-
-  const pressure = group("Pressure", [
-    field(
-      "Isobar every",
-      slider(config.isobarInterval, [1, 10, 1], (value) => onChange({ isobarInterval: value })),
-      "Hectopascals between lines. Four is the synoptic convention",
-    ),
-    checkbox(
-      "Colour the field",
-      config.shading,
-      (on) => onChange({ shading: on }),
-      "Deeper toward each low and high. Near normal pressure stays bare",
-    ),
-    checkbox(
-      "Wind arrows",
-      config.wind,
-      (on) => onChange({ wind: on }),
-      "Along the isobars, anticlockwise round a low in the north. Longer where the lines crowd",
-    ),
-    list,
-  ]);
-
-  const copying = editing.mode === "isobar" || config.traces.length > 0 || editing.onUndoFit !== null;
-  return [
-    gesture,
-    ...(copying ? [group("Traced isobars", traceList(config, onChange, editing))] : []),
-    pressure,
-    group("Fronts", [frontList(config, onChange)]),
-  ];
-}
-
-/** The lines traced off another chart, and the button that turns them into centres. */
-function traceList(config: Config, onChange: Change, editing: Editing): readonly HTMLElement[] {
-  const list = document.createElement("div");
-  list.className = "marks";
-  const undo = editing.onUndoFit === null ? [] : [button("Undo the fit", editing.onUndoFit)];
-  if (config.traces.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "marks-empty";
-    empty.textContent = "No lines yet. Click along one of the chart's isobars.";
-    return [empty, ...undo];
-  }
-  for (const [index, trace] of config.traces.entries()) {
-    const start = readCoordinate(trace.through[0] as Position);
-    const card = document.createElement("div");
-    card.className = "centre";
-    const head = document.createElement("div");
-    head.className = "mark";
-    const at = document.createElement("span");
-    at.className = "mark-note";
-    at.textContent = `${trace.through.length} ${trace.through.length === 1 ? "point" : "points"} from ${start}`;
-    head.append(at, remove("Remove this line", () =>
-      onChange({ traces: config.traces.filter((_, i) => i !== index) }),
-    ));
-    card.append(
-      head,
-      numberField("Isobar, hPa", trace.value, [900, 1080, 1], `Pressure of the line from ${start}`, (value) =>
-        onChange({ traces: config.traces.map((other, i) => (i === index ? { ...other, value } : other)) }),
-      ),
-    );
-    list.append(card);
-  }
-  const fit = button("Fit the map to these lines", editing.onFit);
-  const hint = document.createElement("p");
-  hint.className = "field-hint";
-  hint.textContent = "Keeps the lettered L and H, and replaces the centres without a letter.";
-  const notes = [editing.fitted, undrawn(config)].filter((text) => text !== "");
-  return [
-    list,
-    fit,
-    ...undo,
-    hint,
-    ...notes.map((text) => {
-      const note = document.createElement("p");
-      note.className = "marks-empty";
-      note.textContent = text;
-      return note;
-    }),
-  ];
-}
-
-/** The traced isobars the map has no line for, at the interval it draws. */
-function undrawn(config: Config): string {
-  const missing = [...new Set(config.traces.map(({ value }) => value))]
-    .filter((value) => value % config.isobarInterval !== 0)
-    .sort((a, b) => a - b);
-  return missing.length === 0
-    ? ""
-    : `The map draws an isobar every ${config.isobarInterval} hPa, so it has no line for ${missing.join(", ")}.`;
-}
-
-/** A labelled number input on one line, clamped to its range on change. */
-function numberField(
-  label: string,
-  value: number,
-  [low, high, step]: readonly [number, number, number],
-  description: string,
-  onChange: (value: number) => void,
-): HTMLElement {
-  const wrap = document.createElement("label");
-  wrap.className = "centre-field";
-  const name = document.createElement("span");
-  name.textContent = label;
-  const input = document.createElement("input");
-  input.type = "number";
-  input.min = String(low);
-  input.max = String(high);
-  input.step = String(step);
-  input.value = String(value);
-  input.setAttribute("aria-label", description);
-  input.addEventListener("change", () => {
-    const next = Number(input.value);
-    if (Number.isFinite(next)) onChange(Math.min(high, Math.max(low, next)));
-  });
-  wrap.append(name, input);
-  return wrap;
+  return list;
 }
 
 /**
@@ -960,43 +596,14 @@ function boxFields(box: BBox, onChange: (region: string) => void): HTMLElement {
   return card;
 }
 
-function button(label: string, onClick: () => void): HTMLElement {
-  const element = document.createElement("button");
-  // A form's default button type is "submit", which reloads the page.
-  element.type = "button";
-  element.className = "action";
-  element.textContent = label;
-  element.addEventListener("click", onClick);
-  return element;
-}
-
 /**
  * Everything on the map that was put there by pointing at it.
  *
  * A list rather than an undo stack, because the marks are not a history: they
  * are the map's contents, and the thing someone wants to change is usually not
- * the last one they made. It is also the only place a pin can be named — the
- * gesture puts it somewhere, and the word belongs to a keyboard.
+ * the last one they made.
  */
-/** The icon list, with the plain mark at the top of it. */
-function iconSelect(
-  icons: readonly string[],
-  value: string,
-  onChange: (value: string) => void,
-): HTMLSelectElement {
-  return select(
-    [{ value: "", label: "none — a plain mark" }, ...named(icons)],
-    value,
-    onChange,
-  );
-}
-
-function markList(
-  config: Config,
-  onChange: Change,
-  icons: readonly string[],
-  notes: Notes,
-): HTMLElement {
+function markList(config: Config, onChange: Change, editing: Editing, notes: Notes): HTMLElement {
   const wrap = document.createElement("div");
   wrap.className = "marks";
 
@@ -1008,72 +615,38 @@ function markList(
     return wrap;
   }
 
-  if (config.highlight.length > 0) {
-    const chips = document.createElement("div");
-    chips.className = "chips";
-    for (const code of config.highlight) {
-      chips.append(
-        chip(`${code} ×`, `Stop highlighting ${code}`, () =>
-          onChange({ highlight: config.highlight.filter((other) => other !== code) }),
-        ),
-      );
-    }
-    wrap.append(row("Highlighted", chips));
-    // A code the region does not contain is the quietest failure on the form:
-    // nothing happens and the chip sits there looking as though it did.
-    const missing = notes["highlight"];
-    if (missing !== undefined) wrap.append(noteLine(missing));
-  }
+  wrap.append(...highlightChips(config, onChange, notes));
 
+  const list = document.createElement("div");
+  list.className = "things";
   for (const [index, pin] of config.pins.entries()) {
-    const line = document.createElement("div");
-    line.className = "mark";
-    const at = document.createElement("span");
-    at.className = "mark-at";
-    at.textContent = readCoordinate(pin.at);
-    const label = document.createElement("input");
-    label.type = "text";
-    label.className = "mark-label";
-    label.value = pin.label ?? "";
-    label.placeholder = "Label";
-    label.setAttribute("aria-label", `Label for the pin at ${readCoordinate(pin.at)}`);
-    label.addEventListener("change", () => {
-      onChange({ pins: relabelPin(config.pins, index, label.value) });
-    });
-    const icon = iconSelect(icons, pin.kind ?? "", (value) => {
-      onChange({ pins: repinIcon(config.pins, index, value) });
-    });
-    icon.className = "mark-icon";
-    icon.setAttribute("aria-label", `Icon for the pin at ${readCoordinate(pin.at)}`);
-    line.append(at, label, icon, remove("Remove this pin", () =>
-      onChange({ pins: config.pins.filter((_, i) => i !== index) }),
-    ));
-    wrap.append(line);
+    const where = readCoordinate(pin.at);
+    list.append(
+      thing("pin", describe.pin(pin), {
+        label: `Edit the pin at ${where}`,
+        onEdit: () => editing.onDo({ task: "edit", what: "pins", index }),
+        title: `Remove the pin at ${where}`,
+        onRemove: () => onChange({ pins: config.pins.filter((_, i) => i !== index) }),
+      }),
+    );
   }
-
   for (const [index, arrow] of config.arrows.entries()) {
-    const line = document.createElement("div");
-    line.className = "mark";
-    const at = document.createElement("span");
-    at.className = "mark-note";
-    at.textContent = `${readCoordinate(arrow.from)} → ${readCoordinate(arrow.to)}`;
-    line.append(at, remove("Remove this arrow", () =>
-      onChange({ arrows: config.arrows.filter((_, i) => i !== index) }),
-    ));
-    wrap.append(line);
+    list.append(
+      thing("arrow", describe.arrow(arrow), {
+        title: "Remove this arrow",
+        onRemove: () => onChange({ arrows: config.arrows.filter((_, i) => i !== index) }),
+      }),
+    );
   }
-
   for (const [index, route] of config.routes.entries()) {
-    const line = document.createElement("div");
-    line.className = "mark";
-    const at = document.createElement("span");
-    at.className = "mark-note";
-    at.textContent = `Route · ${route.stops.length} ${route.stops.length === 1 ? "stop" : "stops"}`;
-    line.append(at, remove("Remove this route", () =>
-      onChange({ routes: config.routes.filter((_, i) => i !== index) }),
-    ));
-    wrap.append(line);
+    list.append(
+      thing("route", describe.route(route), {
+        title: "Remove this route",
+        onRemove: () => onChange({ routes: config.routes.filter((_, i) => i !== index) }),
+      }),
+    );
   }
+  if (list.childElementCount > 0) wrap.append(list);
 
   wrap.append(
     button("Clear every mark", () =>
@@ -1081,38 +654,6 @@ function markList(
     ),
   );
   return wrap;
-}
-
-function row(title: string, body: HTMLElement): HTMLElement {
-  const wrap = document.createElement("div");
-  wrap.className = "mark-group";
-  const name = document.createElement("span");
-  name.className = "field-hint";
-  name.textContent = title;
-  wrap.append(name, body);
-  return wrap;
-}
-
-function chip(text: string, title: string, onClick: () => void): HTMLElement {
-  const element = document.createElement("button");
-  element.type = "button";
-  element.className = "chip";
-  element.title = title;
-  element.setAttribute("aria-label", title);
-  element.textContent = text;
-  element.addEventListener("click", onClick);
-  return element;
-}
-
-function remove(title: string, onClick: () => void): HTMLElement {
-  const element = document.createElement("button");
-  element.type = "button";
-  element.className = "chip mark-remove";
-  element.title = title;
-  element.setAttribute("aria-label", title);
-  element.textContent = "×";
-  element.addEventListener("click", onClick);
-  return element;
 }
 
 function numberBox(value: number, onChange: (value: number) => void): HTMLElement {

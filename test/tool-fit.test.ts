@@ -131,6 +131,8 @@ describe("fitting centres to a traced chart", () => {
     const placed: PressureCentre = { at: [40, 40], value: 992 };
     const since = [{ ...(fitted[0] as PressureCentre), value: 970 }, ...fitted.slice(2), placed];
     expect(unfit(since, before)).toEqual([{ at: LOW.at, value: 970 }, placed, ridge]);
+    // After a reload nobody knows what came before: the letters stay, as new ones.
+    expect(unfit(since, null)).toEqual([{ at: LOW.at, value: 970 }, placed]);
   });
 
   it("comes back from a link as it was fitted", () => {

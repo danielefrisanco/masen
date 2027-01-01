@@ -10,7 +10,8 @@ import {
   TYPEFACE_NAMES,
 } from "../../src/index.js";
 import { DEFAULTS, type Config } from "../../tool/src/config.js";
-import { buildForm, type Editing, type Vocabularies } from "../../tool/src/controls.js";
+import { buildForm, type Vocabularies } from "../../tool/src/controls.js";
+import type { Doing, Editing } from "../../tool/src/doing.js";
 
 /**
  * The form, in a document.
@@ -45,13 +46,22 @@ const VOCABULARY: Vocabularies = {
 const IDLE: Editing = {
   tab: "map",
   onTab: () => {},
+  doing: null,
+  onDo: () => {},
+  onDone: () => {},
+  onCancel: () => {},
   mode: "none",
-  openLine: false,
   onMode: () => {},
-  onFinishLine: () => {},
-  onFit: () => {},
-  onUndoFit: null,
-  fitted: "",
+  begun: DEFAULTS,
+  half: false,
+  openLine: false,
+  lineValue: 1012,
+  onLineValue: () => {},
+  onNextLine: () => {},
+  onReopenLine: () => {},
+  onDraw: () => {},
+  near: 0,
+  onTakeChartOff: () => {},
   inView: () => [-10, 36, 5, 52],
 };
 
@@ -71,6 +81,33 @@ function field(label: string): HTMLElement | null {
   }
   return null;
 }
+
+/** A button by what it says, leaving out the sign drawn beside it. */
+function buttonNamed(label: string): HTMLButtonElement | undefined {
+  const said = (button: HTMLButtonElement): string =>
+    [...button.childNodes]
+      .filter((node) => !(node instanceof HTMLElement && node.classList.contains("sign")))
+      .map((node) => node.textContent)
+      .join("");
+  return [...host.querySelectorAll("button")].find(
+    (button) => button.getAttribute("aria-label") === label || said(button) === label,
+  );
+}
+
+function press(label: string): void {
+  const found = buttonNamed(label);
+  expect(found, `no button "${label}"`).toBeDefined();
+  found?.click();
+}
+
+function enter(name: string, value: string): void {
+  const input = host.querySelector<HTMLInputElement | HTMLSelectElement>(`[aria-label^="${name}"]`);
+  if (input === null) throw new Error(`no field "${name}"`);
+  input.value = value;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+const text = (): string => host.textContent ?? "";
 
 beforeEach(() => {
   document.body.replaceChildren();
@@ -225,25 +262,10 @@ describe("controls that come and go", () => {
     );
   });
 
-  /**
-   * The icon dropdown sets what the *next* click drops. Outside the gesture it
-   * is a control with nothing to act on.
-   */
-  it("offers the next pin's icon only while pins are being dropped", () => {
-    build({}, { mode: "none" });
-    expect(field("Icon for the next pin")).toBeNull();
-    build({}, { mode: "arrow" });
-    expect(field("Icon for the next pin")).toBeNull();
-    build({}, { mode: "pin" });
-    expect(field("Icon for the next pin")).not.toBeNull();
-  });
-
   it("offers the pin size when there is a pin to size", () => {
     build();
     expect(field("Pin size")).toBeNull();
     build({ pins: [{ at: [0, 0] }] });
-    expect(field("Pin size")).not.toBeNull();
-    build({}, { mode: "pin" });
     expect(field("Pin size")).not.toBeNull();
   });
 
@@ -264,128 +286,201 @@ describe("controls that come and go", () => {
     expect([...(shown?.options ?? [])].map((o) => o.value)).toEqual(["0", "1", "2", "3"]);
     expect(shown?.options[0]?.textContent).toBe("none — no city dots");
   });
+});
 
-  it("offers to finish a route only while one is open", () => {
-    const text = (): string[] => [...host.querySelectorAll("button")].map((b) => b.textContent ?? "");
-    build({}, { mode: "route", openLine: false });
-    expect(text()).not.toContain("Finish this route");
-    build({}, { mode: "route", openLine: true });
-    expect(text()).toContain("Finish this route");
+/**
+ * Asked for by the person who uses it: while doing something, see only what
+ * belongs to it, and everything again once it is done.
+ */
+describe("one thing at a time", () => {
+  const TASKS: readonly Doing[] = [
+    ...(["highlight", "pin", "arrow", "route", "low", "high", "front"] as const).map((task) => ({ task })),
+    ...([1, 2, 3] as const).map((step) => ({ task: "chart" as const, step })),
+  ];
+
+  it("starts a task from a button, in either tab", () => {
+    const onDo = vi.fn();
+    build({}, { onDo });
+    for (const label of ["A pin", "An arrow", "A route", "Highlight a country"]) press(label);
+    build({}, { tab: "weather", onDo });
+    for (const label of ["A low", "A high", "A front", "Trace a weather chart"]) press(label);
+    expect(onDo.mock.calls.map(([doing]) => doing)).toEqual([
+      { task: "pin" }, { task: "arrow" }, { task: "route" }, { task: "highlight" },
+      { task: "low" }, { task: "high" }, { task: "front" }, { task: "chart", step: 1 },
+    ]);
+  });
+
+  it("hides everything else until it is over", () => {
+    for (const doing of TASKS) {
+      build({}, { doing });
+      expect(host.querySelectorAll("h2"), doing.task).toHaveLength(1);
+      expect(host.querySelector(".tabs, .adders, .group")).toBeNull();
+      const onCancel = vi.fn();
+      build({}, { doing, onCancel });
+      press("Cancel");
+      expect(onCancel).toHaveBeenCalledOnce();
+    }
+    build();
+    expect(host.querySelector(".tabs")).not.toBeNull();
+    expect(host.classList.contains("is-doing")).toBe(false);
+  });
+
+  it("ends a single step with Done", () => {
+    for (const doing of TASKS.filter(({ task }) => task !== "chart")) {
+      const onDone = vi.fn();
+      build({}, { doing, onDone });
+      press("Done");
+      expect(onDone, doing.task).toHaveBeenCalledOnce();
+    }
+  });
+
+  it("lists what the task added, not what was there before", () => {
+    const old = { at: [0, 50], value: 990 } as const;
+    const fresh = { at: [9, 40], value: 985 } as const;
+    const changes = build(
+      { centres: [old, fresh] },
+      { doing: { task: "low" }, mode: "low", begun: { ...DEFAULTS, centres: [old] } },
+    );
+    expect(host.querySelectorAll(".letter")).toHaveLength(1);
+    enter("Pressure at", "970");
+    expect(changes).toHaveBeenLastCalledWith({ centres: [old, { ...fresh, value: 970 }] });
+  });
+
+  it("says where an arrow is up to", () => {
+    build({}, { doing: { task: "arrow" }, mode: "arrow" });
+    expect(text()).toContain("Click where the arrow starts");
+    build({}, { doing: { task: "arrow" }, mode: "arrow", half: true });
+    expect(text()).toContain("Now click where it points");
   });
 });
 
-describe("isobars traced off another chart", () => {
+describe("tracing a weather chart", () => {
   const traces = [
     { value: 1008, through: [[0, 50], [5, 52], [9, 51]] },
     { value: 1010, through: [[0, 45]] },
   ] as const;
-  const press = (label: string): void => {
-    const found = [...host.querySelectorAll("button")].find((b) => b.textContent === label || b.title === label);
-    expect(found, `no button "${label}"`).toBeDefined();
-    found?.click();
-  };
-  const text = (): string => host.textContent ?? "";
-
-  it("take no room until someone traces one", () => {
-    build({}, { tab: "weather" });
-    expect(text()).not.toContain("Traced isobars");
-    build({}, { tab: "weather", mode: "isobar" });
-    expect(text()).toContain("Traced isobars");
-    expect(text()).not.toContain("Fit the map to these lines");
+  const low = { at: [-20, 56], value: 970 } as const;
+  const bend = { at: [3, 40], value: 1001, mark: false } as const;
+  const at = (step: 1 | 2 | 3): Partial<Editing> => ({
+    tab: "weather",
+    doing: { task: "chart", step },
+    mode: step === 1 ? "low" : step === 2 ? "isobar" : "none",
   });
 
-  it("are told which isobar they are, and removed one at a time", () => {
-    const changes = build({ traces }, { tab: "weather", mode: "isobar" });
-    expect(text()).toContain("3 points from 50.0°N 0.0°E");
-    expect(text()).toContain("1 point from 45.0°N 0.0°E");
-    const value = host.querySelector<HTMLInputElement>('[aria-label^="Pressure of the line"]');
-    if (value === null) throw new Error("no field for the isobar");
-    value.value = "1004";
-    value.dispatchEvent(new Event("change", { bubbles: true }));
-    expect(changes).toHaveBeenLastCalledWith({ traces: [{ ...traces[0], value: 1004 }, traces[1]] });
-    press("Remove this line");
+  it("takes the letters first, each with only its number", () => {
+    const onMode = vi.fn();
+    const onDo = vi.fn();
+    const changes = build({ centres: [low, bend] }, { ...at(1), onMode, onDo });
+    expect(buttonNamed("Low")?.getAttribute("aria-pressed")).toBe("true");
+    press("High");
+    expect(onMode).toHaveBeenCalledWith("high");
+    // The centre without a letter is not one of the chart's.
+    expect(host.querySelectorAll("input")).toHaveLength(1);
+    enter("Pressure at", "968");
+    expect(changes).toHaveBeenLastCalledWith({ centres: [{ ...low, value: 968 }, bend] });
+    press("Remove the low at 56.0°N 20.0°W");
+    expect(changes).toHaveBeenLastCalledWith({ centres: [bend] });
+    press("Next");
+    expect(onDo).toHaveBeenCalledWith({ task: "chart", step: 2 });
+  });
+
+  it("then the lines, the one in hand above and the finished ones below", () => {
+    const calls = { onLineValue: vi.fn(), onNextLine: vi.fn(), onReopenLine: vi.fn(), onDraw: vi.fn() };
+    const changes = build({ traces }, { ...at(2), openLine: true, lineValue: 1010, ...calls });
+    expect(host.querySelector("input")?.value).toBe("1010");
+    expect(buttonNamed("Go back to the line 1010")).toBeUndefined();
+    enter("Number on this line", "1012");
+    expect(calls.onLineValue).toHaveBeenCalledWith(1012);
+    press("Go back to the line 1008");
+    expect(calls.onReopenLine).toHaveBeenCalledWith(0);
+    press("Remove the line 1008");
     expect(changes).toHaveBeenLastCalledWith({ traces: [traces[1]] });
-    press("Clear the weather");
-    expect(changes).toHaveBeenLastCalledWith({ centres: [], fronts: [], traces: [] });
+    press("Start the next line");
+    press("Draw the map");
+    expect(calls.onNextLine).toHaveBeenCalledOnce();
+    expect(calls.onDraw).toHaveBeenCalledOnce();
+    // With the line finished, both are in the list.
+    build({ traces }, at(2));
+    expect(buttonNamed("Go back to the line 1010")).toBeDefined();
   });
 
-  it("are fitted on request, and the panel says how it came out", () => {
-    const onFit = vi.fn();
-    const onFinishLine = vi.fn();
-    build({ traces }, { tab: "weather", mode: "isobar", openLine: true, onFit, onFinishLine, fitted: "Fitted with 3 centres" });
-    press("Finish this line");
-    press("Fit the map to these lines");
-    expect(onFinishLine).toHaveBeenCalledOnce();
-    expect(onFit).toHaveBeenCalledOnce();
-    expect(text()).toContain("Fitted with 3 centres");
+  it("has nothing to draw, or to finish, before the first click", () => {
+    build({}, at(2));
+    expect(buttonNamed("Draw the map")?.disabled).toBe(true);
+    expect(buttonNamed("Start the next line")?.disabled).toBe(true);
   });
 
-  it("can have the fit undone, even once the lines are gone", () => {
-    build({ traces }, { tab: "weather" });
-    expect(text()).not.toContain("Undo the fit");
-    const onUndoFit = vi.fn();
-    build({ traces }, { tab: "weather", onUndoFit });
-    press("Undo the fit");
-    build({}, { tab: "weather", onUndoFit });
-    press("Undo the fit");
-    expect(onUndoFit).toHaveBeenCalledTimes(2);
-  });
-
-  it("say so when the map draws no line at that pressure", () => {
-    build({ traces, isobarInterval: 4 }, { tab: "weather" });
+  it("then says how close it came, and about a line it cannot draw", () => {
+    const onDo = vi.fn();
+    const onDone = vi.fn();
+    build({ traces, isobarInterval: 4 }, { ...at(3), near: 10, onDo, onDone });
+    expect(text()).toContain("Drawn from your 2 lines. Half of your clicks are within 10 km");
     expect(text()).toContain("every 4 hPa, so it has no line for 1010");
-    build({ traces, isobarInterval: 2 }, { tab: "weather" });
+    press("Back to the lines");
+    expect(onDo).toHaveBeenCalledWith({ task: "chart", step: 2 });
+    press("Yes, done");
+    expect(onDone).toHaveBeenCalledOnce();
+    build({ traces, isobarInterval: 2 }, at(3));
     expect(text()).not.toContain("it has no line for");
+  });
+
+  it("is one row afterwards, to edit or to take off", () => {
+    const onDo = vi.fn();
+    const onTakeChartOff = vi.fn();
+    build({ traces, centres: [low, bend] }, { tab: "weather", onDo, onTakeChartOff });
+    // The chart and its L. What it was drawn from is not a list of its own.
+    expect([...host.querySelectorAll(".thing-name")].map((name) => name.textContent)).toEqual(["Chart, 2 lines", "970"]);
+    press("Edit the traced chart");
+    expect(onDo).toHaveBeenCalledWith({ task: "chart", step: 2 });
+    press("Take the traced chart off");
+    expect(onTakeChartOff).toHaveBeenCalledOnce();
   });
 });
 
-describe("the Weather tab's fronts", () => {
+describe("the Weather tab's list", () => {
   const fronts = [
     { kind: "cold", through: [[-5, 57], [-5, 51], [-9, 46]], id: "kept" },
     { kind: "warm", through: [[-5, 57], [5, 49]], flip: true },
   ] as const;
-  const buttons = (): HTMLButtonElement[] => [...host.querySelectorAll("button")];
-  const press = (label: string): void => {
-    const found = buttons().find((b) => b.textContent === label || b.title === label);
-    expect(found, `no button "${label}"`).toBeDefined();
-    found?.click();
-  };
+  const bend = { at: [3, 40], value: 1001, mark: false } as const;
 
-  it("offers all four, and a way to finish only while one is open", () => {
-    build({}, { tab: "weather", mode: "cold", openLine: false });
-    const modes = [...(field("Clicking the map")?.querySelectorAll("option") ?? [])].map((o) => o.value);
-    expect(modes).toEqual(["none", "low", "high", "isobar", "cold", "warm", "occluded", "stationary"]);
-    expect(buttons().map((b) => b.textContent)).not.toContain("Finish this front");
-    const onFinishLine = vi.fn();
-    build({ fronts }, { tab: "weather", mode: "cold", openLine: true, onFinishLine });
-    press("Finish this front");
-    expect(onFinishLine).toHaveBeenCalledOnce();
+  it("opens the one that was pressed, with its own fields", () => {
+    const onDo = vi.fn();
+    build({ fronts, centres: [bend] }, { tab: "weather", onDo });
+    // With no traced chart, a centre without a letter is somebody's own.
+    expect(text()).toContain("1001, no letter");
+    press("Edit the low at 40.0°N 3.0°E");
+    expect(onDo).toHaveBeenLastCalledWith({ task: "edit", what: "centres", index: 0 });
+    press("Edit the front from 57.0°N 5.0°W");
+    expect(onDo).toHaveBeenLastCalledWith({ task: "edit", what: "fronts", index: 0 });
+
+    const changes = build({ centres: [bend] }, { doing: { task: "edit", what: "centres", index: 0 } });
+    enter("Size of the centre", "2000");
+    expect(changes).toHaveBeenLastCalledWith({ centres: [{ ...bend, radius: 2000 }] });
+    host.querySelector<HTMLInputElement>("input[type=checkbox]")?.click();
+    expect(changes).toHaveBeenLastCalledWith({ centres: [{ ...bend, mark: undefined }] });
   });
 
-  it("change kind without losing anything else about the front", () => {
-    const changes = build({ fronts }, { tab: "weather" });
-    const kind = host.querySelector<HTMLSelectElement>('[aria-label^="Kind of the front"]');
-    expect(kind?.value).toBe("cold");
-    if (kind === null) return;
-    kind.value = "occluded";
-    kind.dispatchEvent(new Event("change", { bubbles: true }));
+  it("changes a front's kind without losing anything else about it", () => {
+    const changes = build({ fronts }, { doing: { task: "edit", what: "fronts", index: 0 } });
+    enter("Kind of the front", "occluded");
     expect(changes).toHaveBeenCalledWith({ fronts: [{ ...fronts[0], kind: "occluded" }, fronts[1]] });
-  });
-
-  it("turn round, and are removed one at a time", () => {
-    const changes = build({ fronts }, { tab: "weather" });
-    const boxes = [...host.querySelectorAll<HTMLInputElement>(".centre input[type=checkbox]")];
-    expect(boxes.map((b) => b.checked)).toEqual([false, true]);
-    boxes[0]?.click();
+    host.querySelector<HTMLInputElement>("input[type=checkbox]")?.click();
     expect(changes).toHaveBeenLastCalledWith({ fronts: [{ ...fronts[0], flip: true }, fronts[1]] });
-    press("Remove this front");
-    expect(changes).toHaveBeenLastCalledWith({ fronts: [fronts[1]] });
   });
 
-  it("clear with the rest of the weather, even with no pressure centre", () => {
+  it("offers all four kinds while a front is being added", () => {
+    const onMode = vi.fn();
+    build({}, { doing: { task: "front" }, mode: "cold", onMode });
+    expect([...host.querySelectorAll("option")].map((option) => option.value)).toEqual(["cold", "warm", "occluded", "stationary"]);
+    enter("Kind of front", "warm");
+    expect(onMode).toHaveBeenCalledWith("warm");
+  });
+
+  it("removes them one at a time", () => {
     const changes = build({ fronts }, { tab: "weather" });
-    press("Clear the weather");
-    expect(changes).toHaveBeenCalledWith({ centres: [], fronts: [], traces: [] });
+    press("Remove the front from 57.0°N 5.0°W");
+    expect(changes).toHaveBeenLastCalledWith({ fronts: [fronts[1]] });
   });
 });
 
@@ -397,12 +492,8 @@ describe("the mark list", () => {
 
   /** The second bug a person found, now through the control that caused it. */
   it("keeps a pin's icon when its name is typed in", () => {
-    const changes = build({ pins });
-    const input = host.querySelector<HTMLInputElement>(".mark-label");
-    expect(input).not.toBeNull();
-    if (input === null) return;
-    input.value = "Charles de Gaulle";
-    input.dispatchEvent(new Event("change", { bubbles: true }));
+    const changes = build({ pins }, { doing: { task: "edit", what: "pins", index: 0 } });
+    enter("Label for the pin", "Charles de Gaulle");
     expect(changes).toHaveBeenCalledWith({
       pins: [
         { at: [2.35, 48.86], kind: "airport", label: "Charles de Gaulle" },
@@ -412,30 +503,24 @@ describe("the mark list", () => {
   });
 
   it("keeps a pin's name when its icon is chosen", () => {
-    const changes = build({ pins });
-    const icons = host.querySelectorAll<HTMLSelectElement>(".mark-icon");
-    const second = icons[1];
-    expect(second).toBeDefined();
-    if (second === undefined) return;
-    second.value = "hospital";
-    second.dispatchEvent(new Event("change", { bubbles: true }));
+    const changes = build({ pins }, { doing: { task: "edit", what: "pins", index: 1 } });
+    enter("Icon for the pin", "hospital");
     expect(changes).toHaveBeenCalledWith({
       pins: [pins[0], { at: [13.4, 52.5], label: "Berlin", kind: "hospital" }],
     });
   });
 
-  it("shows each pin's own icon rather than one for all of them", () => {
-    build({ pins });
-    expect([...host.querySelectorAll<HTMLSelectElement>(".mark-icon")].map((s) => s.value)).toEqual([
-      "airport",
-      "",
-    ]);
+  it("calls a pin by its name, or by where it is", () => {
+    const onDo = vi.fn();
+    build({ pins }, { onDo });
+    expect([...host.querySelectorAll(".thing-name")].map((name) => name.textContent)).toEqual(["48.9°N 2.4°E", "Berlin"]);
+    press("Edit the pin at 52.5°N 13.4°E");
+    expect(onDo).toHaveBeenCalledWith({ task: "edit", what: "pins", index: 1 });
   });
 
   it("removes the mark that was asked for", () => {
     const changes = build({ pins });
-    const remove = host.querySelectorAll<HTMLButtonElement>(".mark-remove");
-    remove[0]?.click();
+    host.querySelectorAll<HTMLButtonElement>(".mark-remove")[0]?.click();
     expect(changes).toHaveBeenCalledWith({ pins: [pins[1]] });
   });
 

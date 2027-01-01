@@ -56,21 +56,21 @@ you can send and the link rebuilds it exactly:
 
 Only what you changed is written down, so a fresh page has a clean URL.
 
-**The map is also something you click.** Choose a gesture and point at it: one
+**The map is also something you click.** Choose what to add and point at it: one
 click drops a pin, two draw an arrow, a sequence traces a route, and a click on
-a country highlights it. Every mark is stored as a longitude and a latitude
-rather than as a pixel, so changing the projection, the region or the canvas
-size moves the map underneath the marks and leaves them exactly where you put
-them — and they travel in the link with everything else. The region list offers
-the world from four sides: centred on 0°, on 180°, and from above each pole. It
-also takes a box, four sides in degrees, for an area no list of countries
-describes. The Weather tab has
-gestures of its own: a click places a low or a high, and a row of clicks draws a
-[front](#weather-fronts). It can also copy a printed chart: place the chart's L
-and H, click along each of its isobars, and it works out the centres whose
-isobars run there. The copy is as good as the tracing, and on ground where the
-pressure is nearly flat it can draw lines the chart does not have, so look it
-over before using it.
+a country highlights it. While you are adding something the panel shows that and
+nothing else, and the rest comes back when you press Done. Every mark is stored
+as a longitude and a latitude rather than as a pixel, so changing the
+projection, the region or the canvas size moves the map underneath the marks and
+leaves them exactly where you put them — and they travel in the link with
+everything else. The region list offers the world from four sides: centred on
+0°, on 180°, and from above each pole. It also takes a box, four sides in
+degrees, for an area no list of countries describes. The Weather tab adds a low
+or a high with a click, and a [front](#weather-fronts) with a row of them. It
+can also trace a weather chart, in three steps: place the chart's L and H, click
+along each of its isobars, and look over the map it draws from them. The copy is
+as good as the tracing, and on ground where the pressure is nearly flat it can
+draw lines the chart does not have, so look it over before using it.
 
 **Take it away as a file.** SVG, which is the better format for anyone who
 will restyle it later, or PNG at up to four times the canvas — a map re-renders
