@@ -120,6 +120,25 @@ export function checkbox(
   return stack;
 }
 
+/**
+ * A control with a line under it saying what it does.
+ *
+ * Grey like a field's hint and not amber like a note: a note is what this map
+ * had to say, and this is the same on every map. It is a description and not
+ * part of the label, so a screen reader says the name first, then this.
+ */
+export function explained(control: HTMLElement, text: string): HTMLElement {
+  const wrap = document.createElement("div");
+  wrap.className = "explained";
+  const hint = document.createElement("span");
+  hint.className = "field-hint";
+  hint.id = `h${(nextId += 1)}`;
+  hint.textContent = text;
+  control.querySelector("input")?.setAttribute("aria-describedby", hint.id);
+  wrap.append(control, hint);
+  return wrap;
+}
+
 export function slider(
   value: number,
   [low, high, step]: readonly [number, number, number],
