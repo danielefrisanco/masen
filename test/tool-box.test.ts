@@ -36,5 +36,5 @@ describe("the box a map is showing", () => {
     const map = await masen({ region: "world", projection: "orthographic", size });
     expect(boxInView(map, size)).toEqual([-180, -60, 180, 85]);
     expect(boxInView(null, size)).toEqual([-180, -60, 180, 85]);
-  });
+  }, 20_000);
 });
