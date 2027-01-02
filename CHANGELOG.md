@@ -26,6 +26,9 @@ signature — themes in the wild depend on those names.
   guesses: "Congo" comes back with the two countries it could be, and a name it
   does not know comes back unmatched. The names are in `data/names.json`, read
   only when it is called.
+- **An MCP server, so that Claude can draw maps with masen.** It is a package of
+  its own in [`mcp/`](mcp/README.md), with its own changelog, and it is not part
+  of `masen-map` on npm.
 
 ## [0.23.0] — 2027-01-02
 

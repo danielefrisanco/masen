@@ -85,6 +85,15 @@ site, and a GitHub Action deploys it from `main`. The tool is a thin form over
 library is a callback — a UI can build the entire configuration as data and hand
 it over.
 
+## Ask Claude for a map
+
+[`mcp/`](https://github.com/danielefrisanco/masen/tree/main/mcp) is an MCP server
+that gives masen to Claude: "draw western Europe with Italy highlighted" comes
+back as a picture in the chat, with the SVG and a PNG on your computer. It is a
+package of its own that uses this one from outside, and it is not on npm yet. Its
+[README](https://github.com/danielefrisanco/masen/blob/main/mcp/README.md) says
+how to add it.
+
 ## Status
 
 Early, but complete enough to use, and **on npm**. Phases 0–10b, 13, 15 and 16

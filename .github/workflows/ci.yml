@@ -46,3 +46,9 @@ jobs:
       # Builds the data, typechecks, tests, builds both module systems, and
       # verifies every export path resolves — the same gate as `prepublishOnly`.
       - run: npm run check
+      # The MCP server is a package of its own that uses this one as built
+      # above, so it is checked after it.
+      - run: npm ci
+        working-directory: mcp
+      - run: npm run check
+        working-directory: mcp
