@@ -48,6 +48,20 @@ export interface Omissions {
    * library inventing any geometry.
    */
   readonly unseen: readonly string[];
+  /**
+   * Keys of `values`, or of the values in `extrude`, that name no country.
+   *
+   * `highlight` throws on a code it does not know. A table of numbers cannot,
+   * because a real one has rows that are not countries: the World Bank's lists
+   * the world as `1W` and the euro area as `XC` beside France. So the map is
+   * drawn without them, and the same silence covered a misspelt code, whose
+   * country then lies there in the plain land colour as if nobody had counted.
+   *
+   * As the caller wrote them. A code that is a country and is not on this map
+   * is not here: a table of the world under a map of Europe is an ordinary
+   * thing to want.
+   */
+  readonly unknown: readonly string[];
 }
 
 /**
@@ -67,6 +81,7 @@ export function omissionsOf(
   requested: readonly string[],
   drawn: readonly string[],
   unseen: readonly string[] = [],
+  unknown: readonly string[] = [],
 ): Omissions {
   const present = new Set(drawn);
   // Ordered as the caller wrote them, not sorted: a list that comes back in the
@@ -80,5 +95,5 @@ export function omissionsOf(
   }
   // Deduplicated for the same reason `absent` is: a country arrives here once
   // per drawn feature, and a MultiPolygon is still one country.
-  return { absent, unseen: [...new Set(unseen)] };
+  return { absent, unseen: [...new Set(unseen)], unknown: [...new Set(unknown)] };
 }

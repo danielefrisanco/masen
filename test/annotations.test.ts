@@ -860,6 +860,51 @@ describe("routes", () => {
     ).rejects.toThrow(/routes\[0\]\.stops\[0\]\.at/);
   });
 
+  const PAIR = [
+    { kind: "plane", colour: "#1F57B8", stops: [{ at: STOCKHOLM }, { at: KIRUNA }] },
+    { kind: "train", stops: [{ at: STOCKHOLM }, { at: SUNDSVALL }] },
+  ];
+
+  it("gives one route its own colour, and leaves the other the theme's", async () => {
+    const map = await masen({ region: ["SE", "NO", "FI"], theme: "minimal", routes: PAIR });
+    const [plane, train] = routeGroups(await map.render());
+    // Flattened, because a reader that ignores the stylesheet is the one that
+    // would lose it, and the PNG of the MCP server is made from these.
+    expect(attribute(plane as string, "style")).toBe("--anno:#1F57B8");
+    expect([...(plane as string).matchAll(/stroke="([^"]*)"/g)].map((m) => m[1])).toEqual(["#1F57B8", "#1F57B8", "#1F57B8"]);
+    expect([...(train as string).matchAll(/stroke="([^"]*)"/g)].map((m) => m[1])).toEqual(["#8E2F1C", "#8E2F1C", "#8E2F1C"]);
+  });
+
+  it("writes nothing on a route without a colour", async () => {
+    const map = await masen({ region: ["SE", "NO", "FI"], routes: [PAIR[1]!] });
+    expect(routeGroups(map.svg)[0]).not.toContain("style=");
+  });
+
+  it("takes a token of the theme as a colour, so it follows the theme", async () => {
+    const routes = [{ ...PAIR[0]!, colour: "var(--front-cold)" }];
+    const colours = new Set<string>();
+    for (const theme of ["minimal", "noir"]) {
+      const map = await masen({ region: ["SE", "NO", "FI"], theme, routes });
+      const stroke = /mp-route-line"[^>]*stroke="([^"]*)"/.exec(await map.render())?.[1];
+      expect(stroke).toMatch(/^#/);
+      colours.add(stroke as string);
+    }
+    expect(colours.size).toBe(2);
+  });
+
+  it.each(["red", "#abc", "#1F57B8CC", "rgb(31, 87, 184)", "hsl(216 71% 42% / 80%)", " navy "])("takes %j", async (colour) => {
+    const map = await masen({ region: ["SE"], routes: [{ ...PAIR[0]!, colour }] });
+    expect(attribute(routeGroups(map.svg)[0] as string, "style")).toBe(`--anno:${colour.trim()}`);
+  });
+
+  it.each(["", "steel blue", "1F57B8", "#12", "red;display:none", "url(https://example.com/a.svg#b)", "var(--anno)", "rgb(1,2,3);fill:red"])(
+    "refuses %j, which would leave the route undrawn or style something else",
+    async (colour) => {
+      const routes = [PAIR[1]!, { ...PAIR[0]!, colour }];
+      await expect(masen({ region: ["SE"], routes })).rejects.toThrow(/routes\[1\]\.colour is not a colour/);
+    },
+  );
+
   it("runs beneath the marks, alongside the arrows", async () => {
     const map = await masen({
       region: ["SE", "NO", "FI"],

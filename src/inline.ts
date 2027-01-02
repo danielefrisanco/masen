@@ -248,6 +248,21 @@ function shadowFilter(value: string, index: number, scope: string): ShadowFilter
   };
 }
 
+/**
+ * The tokens an element carries itself, in its `style` attribute.
+ *
+ * A route in its own colour is the one place the library writes one. Only
+ * custom properties are read: they are all it writes, and anything else there
+ * is honoured by the reader without help.
+ */
+function ownTokens(element: SvgElement): readonly (readonly [string, string])[] {
+  const style = element.attributes["style"];
+  if (typeof style !== "string") return [];
+  return [...style.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)].map(
+    ([, name, value]) => [name as string, (value as string).trim()] as const,
+  );
+}
+
 export interface InlineResult {
   readonly root: SvgElement;
   /** Selectors that were skipped because they are beyond this matcher. */
@@ -311,6 +326,8 @@ export function inlineStyles(
         }
       }
     }
+    // Last, because a `style` attribute beats every selector.
+    for (const [name, value] of ownTokens(node)) tokens.set(name, value);
 
     const painted: Record<string, string> = {};
     for (const candidate of applicable) {

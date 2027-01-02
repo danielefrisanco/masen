@@ -1117,7 +1117,7 @@ bar reading 237 km is a bar nobody can step across a map.
 const map = await masen({ region: "europe", detail: "110m" });
 
 map.omissions();
-// { absent: ["AD", "LI", "MT", "MC", "SM", "VA"], unseen: [] }
+// { absent: ["AD", "LI", "MT", "MC", "SM", "VA"], unseen: [], unknown: [] }
 ```
 
 The same argument as `distortion()`, applied to a worse failure. A scale bar
@@ -1141,8 +1141,13 @@ library draws — so a country that had disappeared comes back at the size of th
 smallest mark already on the map and no larger. No geometry is invented; the
 polygon is the one Natural Earth supplies, drawn with a pen thick enough to see.
 
-Both lists are empty for a world map, a bounding box or caller-supplied GeoJSON.
+Those two lists are empty for a world map, a bounding box or caller-supplied GeoJSON.
 None of those names a list of countries, so there is nothing to fall short of.
+
+`unknown` is the keys of `values` and `extrude` that name no country at all, as
+you wrote them: a misspelt code, a three-letter one, or a row such as `1W`, which
+is the whole world in the World Bank's tables. The map is drawn without them. A
+country that exists and is not on this map is not reported.
 
 ### Watermarks
 
@@ -1371,6 +1376,20 @@ they mean there), and a leg is an arrow without a head.
 `kind: "minor"` draws a smaller ring, which is how a branch reads as a branch
 rather than as a second main line. `marks: false` leaves the bare line. The
 route's own `label` becomes its `<title>` and part of the map's description.
+
+`colour` gives one route its own ink, so that two routes can be told apart:
+
+```ts
+routes: [
+  { colour: "#1F57B8", stops: [/* the flight */] },
+  { colour: "#C62F2B", stops: [/* the train */] },
+]
+```
+
+It takes any CSS colour, or a token of the theme, such as `"var(--front-cold)"`,
+which then follows the theme. It is written on the route as `--anno`, the token
+every annotation is drawn with, so the theme still decides the width and the
+ring. Something that is not a colour is refused.
 
 **A stop the camera cannot see breaks the line rather than being threaded
 past.** Skipping it would draw a leg between two places that are not next to

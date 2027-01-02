@@ -48,6 +48,22 @@ describe("flattening", () => {
     expect(plain?.kind === "element" && plain.attributes["fill"]).toBe("#abc");
   });
 
+  it("reads the tokens an element carries itself, over the stylesheet's", () => {
+    const { root } = inlineStyles(
+      el("svg", { class: "mp" }, [
+        el("g", { class: "a", style: "--ink:#0a0; --other: #00f" }, [el("path", { class: "b" })]),
+        el("g", { class: "a" }, [el("path", { class: "b" })]),
+      ]),
+      parseCss(".mp { --ink: #111; } .a { --ink: #222; } .b { stroke: var(--ink); fill: var(--other, none); }"),
+      "test",
+    );
+    const paint = root.children.map((group) => {
+      const path = group.kind === "element" ? group.children[0] : undefined;
+      return path?.kind === "element" ? [path.attributes["stroke"], path.attributes["fill"]] : [];
+    });
+    expect(paint).toEqual([["#0a0", "#00f"], ["#222", "none"]]);
+  });
+
   it("transfers only real presentation attributes", () => {
     const { root } = inlineStyles(
       el("svg", { class: "mp" }, [el("path", { class: "a" })]),

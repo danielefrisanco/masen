@@ -469,6 +469,16 @@ export async function masen(options: MapOptions): Promise<MapResult> {
     source === undefined
       ? null
       : assignBins(source, options.bins ?? DEFAULT_BINS, resolveId);
+  // Both, because they can be two different tables and either can hold the slip.
+  // `resolveId` hands an unknown number back as it is, and that is no country
+  // unless the data has one under it.
+  const unknown = [
+    ...Object.keys(options.values ?? {}),
+    ...(typeof options.extrude === "object" ? Object.keys(options.extrude.values) : []),
+  ].filter((code) => {
+    const id = resolveId(code);
+    return id === null || (/^\d+$/.test(id) && !world.countries.some((country) => country.id === id));
+  });
   // Political fill defers to a band: a country carrying a number is already
   // saying something with its colour, and two encodings on one fill is one of
   // them lying. So this only ever fills what `values` left alone.
@@ -521,7 +531,7 @@ export async function masen(options: MapOptions): Promise<MapResult> {
   function omissions(): Omissions {
     // `unseen` is filled as the land layer is built, which happens below this
     // point, so the report is composed on demand rather than captured here.
-    return omissionsOf(resolved.requested, drawnIds, unseen);
+    return omissionsOf(resolved.requested, drawnIds, unseen, unknown);
   }
 
   function projectPoint(position: Position): Point | null {

@@ -7,6 +7,7 @@ The option is `routes`, a list, and each route has:
 | Option | What it does |
 |---|---|
 | `stops` | Required. The places in order. Each has `at`, as `[longitude, latitude]`, and may have a `label`, an `offset` to move the label, and `"kind": "minor"` for a smaller mark. |
+| `colour` | The colour of this route, such as `"#1F57B8"`. Give each route its own when there are several. |
 | `marks` | `false` leaves only the line. |
 | `label` | The name of the route, for screen readers and the tooltip. It is **not printed** on the map. |
 | `id`, `kind` | Your own name and type for it, to find or style it in the SVG. Rarely needed. |
