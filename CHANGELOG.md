@@ -18,6 +18,10 @@ signature — themes in the wild depend on those names.
 
 ## [Unreleased]
 
+## [0.23.0] — 2027-01-02
+
+**A weather chart can be traced, and a map framed by a box.**
+
 ### Added
 
 - **A box as a region in the tool**: "a box…" in the region list, with its four
