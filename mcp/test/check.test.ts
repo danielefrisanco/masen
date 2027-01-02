@@ -34,6 +34,7 @@ describe("the check", () => {
     ["more groups than colours", { bins: 7 }, /bins: too big/],
     ["part of a group", { bins: 1.5 }, /bins: expected a whole number/],
     ["a route to nowhere", { routes: [{ stops: [{ at: [12, 42] }] }] }, /routes\[0\]\.stops: too small/],
+    ["a colour by another name", { routes: [{ stops: [{ at: [12, 42] }, { at: [9, 45] }], color: "red" }] }, /routes\[0\]: there is no "color" here\. It can have .*colour/],
     ["a detail that has no data", { detail: "10m" }, /detail: expected one of "110m"\|"50m"/],
   ])("refuses %s", (_, options, expected) => {
     expect(why({ ...italy, ...options })).toMatch(expected);

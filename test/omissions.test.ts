@@ -189,3 +189,39 @@ describe("countries too small to read", () => {
     }
   });
 });
+
+/**
+ * A number for a country that does not exist.
+ *
+ * `highlight` throws on one. `values` drew the map and said nothing, so a
+ * misspelt code looked like a country nobody had counted.
+ */
+describe("numbers for no country", () => {
+  const at = { region: "europe", detail: "110m" } as const;
+
+  it("names the codes that are no country, as they were written", async () => {
+    const map = await masen({ ...at, values: { FR: 1, zz: 2, FRA: 3, "": 4, 999: 5 } });
+    expect([...map.omissions().unknown].sort()).toEqual(["", "999", "FRA", "zz"]);
+  });
+
+  it("still draws the map, because a real table has rows such as the world", async () => {
+    const plain = await masen({ ...at, values: { FR: 1, DE: 2 } });
+    const table = await masen({ ...at, values: { FR: 1, DE: 2, "1W": 3, XC: 4 } });
+    expect(table.svg).toBe(plain.svg);
+    expect(table.omissions().unknown).toEqual(["1W", "XC"]);
+  });
+
+  it("reads the numbers that raise a country too, and says each code once", async () => {
+    const map = await masen({ ...at, values: { ZZ: 1, FR: 1 }, extrude: { values: { ZZ: 2, QQ: 3, FR: 1 } } });
+    expect(map.omissions().unknown).toEqual(["ZZ", "QQ"]);
+  });
+
+  it("says nothing of a real country that is not on this map", async () => {
+    const map = await masen({ ...at, values: { FR: 1, BR: 2, XK: 3, 250: 4, "076": 5 } });
+    expect(map.omissions().unknown).toEqual([]);
+  });
+
+  it("says nothing when there are no numbers", async () => {
+    expect((await masen({ ...at, extrude: 20 })).omissions().unknown).toEqual([]);
+  });
+});

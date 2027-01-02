@@ -90,7 +90,7 @@ const SCHEMA = only<MapOptions>()({
   weatherIcons: z.enum(WEATHER_ICON_STYLES).optional(),
   callouts: z.array(only<Callout>()({ at: lonLat, text, offset, width: more, id: own, kind: own })).optional(),
   arrows: z.array(only<Arrow>()({ from: lonLat, to: lonLat, bow: any, id: own, kind: own })).optional(),
-  routes: z.array(only<Route>()({ stops: z.array(stop).min(2), label: own, marks: flag, id: own, kind: own })).optional(),
+  routes: z.array(only<Route>()({ stops: z.array(stop).min(2), label: own, marks: flag, colour: own, id: own, kind: own })).optional(),
   pressure: only<Pressure>()({ centres: z.array(centre).min(1), interval: gap.optional(), labels: flag, shading: flag, wind: flag }).optional(),
   fronts: z.array(only<Front>()({ kind: z.enum(FRONT_KINDS), through: z.array(lonLat).min(2), flip: flag, id: own })).optional(),
   neighbours: flag,

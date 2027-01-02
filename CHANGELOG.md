@@ -26,6 +26,13 @@ signature — themes in the wild depend on those names.
   guesses: "Congo" comes back with the two countries it could be, and a name it
   does not know comes back unmatched. The names are in `data/names.json`, read
   only when it is called.
+- **A colour for one route.** `colour` on a route draws its line and its rings
+  in it, so that a flight and a train on one map can be told apart. It takes a
+  CSS colour or a token of the theme, and the other marks keep theirs.
+- **`omissions().unknown`: the numbers that were for no country.** A misspelt
+  code in `values` or `extrude` was passed over in silence, and its country
+  looked like one without data. The map is still drawn, because a real table has
+  rows that are not countries, such as the world.
 - **An MCP server, so that Claude can draw maps with masen.** It is a package of
   its own in [`mcp/`](mcp/README.md), with its own changelog, and it is not part
   of `masen-map` on npm.

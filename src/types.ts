@@ -287,6 +287,16 @@ export interface Route {
   readonly label?: string;
   /** Draw the stop marks. `false` leaves the bare line. @default true */
   readonly marks?: boolean;
+  /**
+   * The ink of this one route, its line and its rings: `"#1F57B8"`, `"navy"`,
+   * `"rgb(31, 87, 184)"`, or a token of the theme, `"var(--front-cold)"`.
+   *
+   * Two routes on one map are two claims, and a reader has to tell them apart.
+   * It is written on the route as `--anno`, the token the theme already draws
+   * it with, so the theme keeps the width, the ring and the casing, and every
+   * other mark keeps its colour. Left out, the route takes the theme's.
+   */
+  readonly colour?: string;
   /** The caller's handle, written out as `data-id`. */
   readonly id?: string;
   /** What kind of thing this is, written out as `data-kind` for a theme. */

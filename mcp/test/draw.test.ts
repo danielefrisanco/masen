@@ -205,6 +205,26 @@ describe("the picture", () => {
     expect(colour([2.5, 47])).toBe("#D8D8D2");
   });
 
+  it("has each route in its own colour", async () => {
+    const from = [9, 45.3] as const;
+    const ends = { "#1F57B8": [12, 44.3], "#2E8B57": [8.3, 44.9] } as const;
+    const routes = Object.entries(ends).map(([colour, to]) => ({ colour, marks: false, stops: [{ at: from }, { at: to }] }));
+    const options = check({ ...bare, region: ["IT"], size: [400, 400], routes }) as MapOptions;
+    const map = await masen(options);
+    // Four times the size, because the middle of a thin slanted line is a blend.
+    const { at } = lookIn((await draw(options, [1600])).pngs[0] as Buffer);
+    const halfway = (to: readonly [number, number]): string => {
+      const [a, b] = [from, to].map((place) => map.project(place) ?? [0, 0]) as [[number, number], [number, number]];
+      return at((a[0] + b[0]) * 2, (a[1] + b[1]) * 2);
+    };
+    expect(Object.values(ends).map(halfway)).toEqual(Object.keys(ends));
+  });
+
+  it("is refused for a route in a colour that is none, which would not be drawn", async () => {
+    const routes = [{ colour: "steel blue", stops: [{ at: [9, 45] as const }, { at: [12, 42] as const }] }];
+    await expect(draw({ ...bare, routes })).rejects.toThrow(/routes\[0\]\.colour is not a colour: "steel blue"/);
+  });
+
   it("is white where the theme has no background", async () => {
     expect((await look(bare)).at(2, 2)).toBe("#FFFFFF");
   });

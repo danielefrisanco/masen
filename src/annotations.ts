@@ -593,6 +593,30 @@ const STOP_RADIUS = 4.5;
 /** A minor stop, drawn smaller so a branch reads as a branch. */
 const MINOR_STOP_RADIUS = 3;
 
+/** `#1F57B8`, a colour by name, or a function such as `rgb()` or `var()`. */
+const COLOUR = /^(?:#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|[a-z]+|(?!url\()[a-z-]+\([^;{}<>"]+\))$/i;
+
+/**
+ * A route's own ink, as the token the theme draws every route with.
+ *
+ * Refused when it is not a colour, because the alternative is silent: a
+ * property whose variable does not resolve falls back to no stroke at all, and
+ * the route is not on the map. It goes into a `style` attribute too, where a
+ * semicolon would start a second declaration.
+ */
+function ink(colour: string | undefined, index: number): string | undefined {
+  if (colour === undefined) return undefined;
+  const value = colour.trim();
+  // `--anno` set from itself is a circle, and CSS answers one with nothing.
+  if (!COLOUR.test(value) || /--anno(?![\w-])/.test(value)) {
+    throw new Error(
+      `masen: routes[${index}].colour is not a colour: "${colour}". ` +
+        `Expected one such as "#1F57B8", "navy" or "rgb(31, 87, 184)".`,
+    );
+  }
+  return `--anno:${value}`;
+}
+
 /**
  * Build the routes.
  *
@@ -705,6 +729,7 @@ export function routeLayer(
         "g",
         {
           class: "mp-anno mp-route",
+          style: ink(route.colour, index),
           "data-id": route.id,
           "data-kind": route.kind,
           // One visible stop is enough: a route running off the edge is still
