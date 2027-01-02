@@ -17,7 +17,10 @@ The first version, for one computer. It is not on npm yet.
 - **SVG and PNG** of every map, in `masen-maps` in the home folder, and never
   over a file that is already there. The picture is shown in the chat as well.
 - **What somebody would miss is said**: a mark outside the map, a country
-  without a number or a name, an icon that does not exist, a scale bar left out.
+  without a number or a name, an icon that does not exist. A scale bar or a north
+  arrow left out comes with a projection that would have one.
+- **The numbers each colour covers** come back with the map, because the map has
+  no key, and with a warning when one colour has both gains and losses.
 - **The options are checked first.** masen skips a misspelt key and leaves a
   country grey when its number is in quotes. Here each is refused, with what to
   change and where it is explained.
