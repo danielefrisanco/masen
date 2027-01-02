@@ -314,6 +314,20 @@ hold the same countries**, 177 at 110m against 241 at 50m, because the coarse
 one drops the small ones. `isoTable()` answers a different question and carries
 no names: it is the code-to-numeric-id map the topology is keyed by.
 
+To go the other way, from a table somebody typed to codes, use `matchCountries()`:
+
+```ts
+await matchCountries(["United States", "Korea, Rep.", "FRA", "Congo", "Atlantis"]);
+// US, KR, FR,
+// { input: "Congo", code: null, candidates: ["CD", "CG"] }     two countries
+// { input: "Atlantis", code: null, candidates: [] }            none
+```
+
+It takes names, two- and three-letter codes and ISO numbers, and ignores case,
+accents, punctuation and word order. **It never guesses at a spelling**: a row it
+cannot place comes back with `code: null`, so look at those before you draw, or
+the map is missing countries without saying so.
+
 ### The presets
 
 | Theme | |

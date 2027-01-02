@@ -36,6 +36,7 @@ import { createRequire } from "node:module";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { feature } from "topojson-client";
 import { geoContains } from "d3-geo";
+import { COUNTRY_ALIASES } from "./country-aliases.mjs";
 
 const require = createRequire(import.meta.url);
 const TIERS = ["110m", "50m"];
@@ -237,4 +238,8 @@ for (const tier of TIERS) {
         .join(", ")}, loaded only when \`terrain\` is on)`,
   );
 }
+const names = JSON.parse(await readFile("vendor/country-names.raw.json", "utf8"));
+for (const entry of names) entry.names.push(...(COUNTRY_ALIASES[entry.code] ?? []));
+await writeFile("data/names.json", JSON.stringify(names), "utf8");
+console.log(`  data/names.json  (${names.length} countries, loaded only when a table is matched)`);
 console.log("data built");
