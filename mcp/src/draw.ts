@@ -1,7 +1,7 @@
 /** Draw a map, and say what is not on it that somebody would expect to be. */
 import { Resvg } from "@resvg/resvg-js";
 import {
-  countryTable, isIconName, masen, TOKENS,
+  countryTable, isIconName, LAYERS, masen, TOKENS,
   type MapOptions, type MapResult, type Position,
 } from "masen-map";
 
@@ -34,13 +34,61 @@ function attributes(svg: string, className: string, attribute: string): Set<stri
   return new Set([...tags].flatMap(([tag]) => new RegExp(`${attribute}="([^"]*)"`).exec(tag)?.[1] ?? []));
 }
 
+const inWords = new Intl.DisplayNames(["en"], { type: "region" });
+const countries = (count: number): string => (count === 1 ? "1 country" : `${count} countries`);
+
+/** What each colour stands for, read from the map itself: masen decides, and draws no key. */
+function groupsOn(svg: string): string[] {
+  const groups = new Map<number, number[]>();
+  for (const [, group, value] of svg.matchAll(/<[a-z]+ class="mp-(?:country|prism)[ "][^>]*data-bin="(\d+)" data-value="([^"]*)"/g)) {
+    groups.set(Number(group), [...(groups.get(Number(group)) ?? []), Number(value)]);
+  }
+  if (groups.size === 0) return [];
+  const ranges = [...groups]
+    .sort(([a], [b]) => a - b)
+    .map(([group, all]) => ({ name: `--bin-${group}`, count: all.length, low: Math.min(...all), high: Math.max(...all) }));
+  const said = ranges.map(({ name, count, low, high }) => `${name} is ${low === high ? low : `${low} to ${high}`} (${countries(count)})`);
+  return [
+    `The numbers each colour covers: ${said.join(", ")}. The map has no key, so write this down.`,
+    ...ranges
+      .filter(({ low, high }) => low < 0 && high > 0)
+      .map(({ name }) => `${name} has numbers below and above zero, so gains and losses look the same. The function values says how to keep them apart.`),
+  ];
+}
+
+/** The flat projections to offer, the ones with true sizes first. */
+const FLAT = ["albers", "conic-conformal", "mercator"] as const;
+
+const ONLY_FURNITURE = Object.fromEntries(LAYERS.map(({ name }) => [name, name === "furniture"]));
+
+/**
+ * The scale bar or the arrow that was asked for and is not there, and a
+ * projection that would draw it. Each one is tried without its countries, which
+ * are what takes the time.
+ */
+async function leftOut(svg: string, options: MapOptions): Promise<string[]> {
+  const { region, size, padding, detail, theme, scaleBar, compass } = options;
+  const missing = [
+    { asked: scaleBar, drawn: "mp-scale", why: "No scale bar was drawn: one scale does not hold for the whole of this map." },
+    { asked: compass, drawn: "mp-compass", why: "No north arrow was drawn: north is not straight up everywhere on this map." },
+  ].filter(({ asked, drawn }) => asked && !has(svg, drawn));
+  const found = new Map<string, string>();
+  for (const projection of FLAT) {
+    if (found.size === missing.length) break;
+    const bare = { region, size, padding, detail, theme, scaleBar, compass, projection, disputed: false, layers: ONLY_FURNITURE };
+    const other = await (await masen(bare)).render();
+    for (const { drawn } of missing) if (!found.has(drawn) && has(other, drawn)) found.set(drawn, projection);
+  }
+  return missing.map(({ drawn, why }) => `${why} ${found.has(drawn) ? `With ${found.get(drawn)} it is drawn.` : "No flat projection has one here."}`);
+}
+
 async function notesOn(map: MapResult, svg: string, options: MapOptions): Promise<string[]> {
   const notes: string[] = [];
   const say = (list: readonly string[], note: (names: string) => string): void => {
     if (list.length > 0) notes.push(note([...new Set(list)].join(", ")));
   };
   const named = new Map((await countryTable("50m")).map(({ code, name }) => [code, name]));
-  const call = (codes: readonly string[]): string[] => codes.map((code) => named.get(code) ?? code);
+  const call = (codes: readonly string[]): string[] => codes.map((code) => named.get(code) ?? inWords.of(code) ?? code);
 
   // Countries.
   // A raised country is a prism and not a shape of its own.
@@ -50,9 +98,12 @@ async function notesOn(map: MapResult, svg: string, options: MapOptions): Promis
   const asked = [...numbers, ...(options.highlight ?? []), ...(options.stripe ?? [])];
   say(call(asked.filter((code) => !drawn.has(code))), (names) => `Not shown, because they are not on this map: ${names}.`);
   if (numbers.length > 0) {
-    const bare = [...drawn].filter((code) => !numbers.includes(code) && !(options.stripe ?? []).includes(code));
-    say(call(bare), (names) => `No number was given for: ${names}. They have the plain land colour.`);
+    // One that is highlighted or hatched was left without on purpose.
+    const marked = new Set([...numbers, ...(options.stripe ?? []), ...(options.highlight ?? [])]);
+    const colour = options.fill === undefined ? " They have the plain land colour." : "";
+    say(call([...drawn].filter((code) => !marked.has(code))), (names) => `No number was given for: ${names}.${colour}`);
   }
+  notes.push(...groupsOn(svg));
   const { absent, unseen } = map.omissions();
   say(call(absent), (names) => `Left out, because this level of detail does not have them: ${names}.`);
   say(call(unseen), (names) => `Too small to see: ${names}.`);
@@ -92,8 +143,7 @@ async function notesOn(map: MapResult, svg: string, options: MapOptions): Promis
   if (options.values !== undefined && options.projection === "mercator") {
     notes.push("mercator makes northern countries look bigger than they are. For numbers, equal-earth or albers is fairer.");
   }
-  if (options.scaleBar && !has(svg, "mp-scale")) notes.push("No scale bar was drawn: one scale does not hold for the whole of this map.");
-  if (options.compass && !has(svg, "mp-compass")) notes.push("No north arrow was drawn: north is not straight up everywhere on this map.");
+  notes.push(...(await leftOut(svg, options)));
   return notes;
 }
 

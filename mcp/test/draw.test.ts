@@ -78,6 +78,94 @@ describe("what masen keeps quiet about", () => {
   });
 });
 
+describe("the numbers each colour covers", () => {
+  const GROUPS = { region: ["PT", "ES", "FR", "IT"], values: { PT: 6.2, ES: 10.4, FR: 7.5, IT: 6.4 } } as const;
+  const said = async (options: Partial<MapOptions>): Promise<string | undefined> =>
+    (await draw({ ...quick, ...options })).notes.find((note) => note.startsWith("The numbers each colour covers"));
+
+  it("are said, lowest first", async () => {
+    expect(await said({ ...GROUPS, bins: 2 })).toBe(
+      "The numbers each colour covers: --bin-1 is 6.2 to 6.4 (2 countries), --bin-2 is 7.5 to 10.4 (2 countries). The map has no key, so write this down.",
+    );
+  });
+
+  it("are the ones on the map, which has each country in the colour that was said", async () => {
+    const values = Object.fromEntries((await countryTable("110m")).map(({ code }, index) => [code, (index * 37) % 101]));
+    const { svg, notes: all } = await draw({ region: "world", detail: "110m", values });
+    const note = all.find((one) => one.startsWith("The numbers each colour covers")) ?? "";
+    const ranges = [...note.matchAll(/--bin-(\d) is (\d+) to (\d+) \((\d+) countries\)/g)].map((found) => found.slice(1).map(Number));
+    expect(ranges.map(([bin]) => bin)).toEqual([1, 2, 3, 4, 5]);
+    for (const [bin, low, high, count] of ranges as [number, number, number, number][]) {
+      const inside = [...svg.matchAll(new RegExp(`data-iso="([^"]*)"[^>]*data-bin="${bin}"`, "g"))].map(([, code]) => values[code as string] as number);
+      expect([Math.min(...inside), Math.max(...inside), inside.length]).toEqual([low, high, count]);
+    }
+  });
+
+  it("are said for raised countries, and for one alone", async () => {
+    expect(await said({ region: ["IT", "FR"], extrude: { values: { IT: 3, FR: 9 }, height: 40 }, bins: 2 })).toMatch(
+      /--bin-1 is 3 \(1 country\), --bin-2 is 9 \(1 country\)/,
+    );
+  });
+
+  it("leave out a country that is not on the map", async () => {
+    expect(await said({ ...GROUPS, values: { ...GROUPS.values, US: 99 }, bins: 1 })).toMatch(/--bin-1 is 6.2 to 10.4 \(4 countries\)/);
+  });
+
+  it("come with a warning when one colour has gains and losses", async () => {
+    const mixed = { region: GROUPS.region, values: { PT: -3, ES: 1, FR: 2, IT: 4 }, bins: 2 } as const;
+    expect(await notes(mixed)).toMatch(/--bin-1 has numbers below and above zero/);
+    expect(await notes({ ...mixed, values: { PT: -3, ES: -1, FR: 2, IT: 4 } })).not.toMatch(/below and above zero/);
+    expect(await notes({ ...mixed, values: { PT: 0, ES: 1, FR: 2, IT: 4 } })).not.toMatch(/below and above zero/);
+  });
+});
+
+describe("a country without a number", () => {
+  const some = { region: ["IT", "FR", "ES"], values: { IT: 1 } } as const;
+
+  // It was said to have the plain land colour, in bright red.
+  it("is not mentioned when it is highlighted or hatched on purpose", async () => {
+    expect(await notes({ ...some, highlight: ["FR"] })).toMatch(/No number was given for: Spain\. They have the plain land colour/);
+    expect(await notes({ ...some, highlight: ["FR"], stripe: ["ES"] })).not.toMatch(/No number/);
+  });
+
+  it("is not said to be plain when the map gives every country a colour", async () => {
+    const said = await notes({ ...some, fill: "political" });
+    expect(said).toMatch(/No number was given for: France, Spain|No number was given for: Spain, France/);
+    expect(said).not.toMatch(/plain/);
+  });
+
+  it("has its name even when masen has no shape for it", async () => {
+    expect(await notes({ values: { IT: 1, TV: 2 } })).toMatch(/not on this map: Tuvalu/);
+  });
+});
+
+describe("a scale bar or an arrow that is left out", () => {
+  const nepal = { region: { bbox: [80, 26, 89, 30.6] }, size: [1000, 620] } as const;
+  const projectionIn = (said: string): string | undefined => /With ([a-z-]+) it is drawn/.exec(said)?.[1];
+
+  it.each([
+    ["a scale bar", { ...nepal, scaleBar: true }, "mp-scale"],
+    ["a scale bar from a globe", { region: ["US"], size: [1000, 1000], projection: "orthographic", center: [-100, 40], scaleBar: true }, "mp-scale"],
+    ["a north arrow", { region: "west-europe", compass: true }, "mp-compass"],
+  ] as [string, Partial<MapOptions>, string][])("comes with a projection that does draw %s", async (_, options, className) => {
+    const projection = projectionIn(await notes(options)) as MapOptions["projection"];
+    expect(projection).toBeDefined();
+    const { center: _center, ...rest } = options;
+    const { svg, notes: then } = await draw({ ...quick, ...rest, projection } as MapOptions);
+    expect(svg).toContain(`class="${className}"`);
+    expect(then.join()).not.toMatch(/No scale bar|No north arrow/);
+  });
+
+  it("finds one for each when both are left out", async () => {
+    const said = await notes({ region: "west-europe", scaleBar: true, compass: true });
+    expect(said).toMatch(/No scale bar.*With albers it is drawn\.\nNo north arrow.*With mercator it is drawn\./);
+  });
+
+  it("says when no flat map has one", async () => {
+    expect(await notes({ region: "world", scaleBar: true })).toMatch(/No scale bar was drawn.*No flat projection has one here/);
+  });
+});
+
 describe("every country", () => {
   it("is found by the name masen gives it, or asked about", async () => {
     const table = await countryTable("50m");

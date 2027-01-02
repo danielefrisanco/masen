@@ -29,6 +29,14 @@ describe("the texts", () => {
     for (const { name, status } of TOKENS) expect(listed(name), name).toBe(status === "live");
   });
 
+  // Groups of equal size do not stop at zero, so the text has to give a way.
+  it("has a way to show gains and losses that keeps them apart", async () => {
+    expect(body("values")).toMatch(/went down in `highlight`.*went up in `values`/);
+    const values = { ES: 1, FR: 2, IT: 3, DE: 4, AT: 5, CH: 6 };
+    const { svg } = await draw({ region: ["PT", ...Object.keys(values)], detail: "110m", values, highlight: ["PT"] });
+    expect(svg).toMatch(/class="mp-country is-highlighted" data-iso="PT"(?![^>]*data-bin)/);
+  });
+
   it("keeps each line in the list to one short paragraph", () => {
     for (const { name, summary } of TEXTS) expect(summary.length, name).toBeLessThan(160);
   });
@@ -37,6 +45,6 @@ describe("the texts", () => {
   it.each(TEXTS.map((text) => [text.name, text] as const))("has an example for %s that draws as it should", async (_, { example }) => {
     const { options } = await resolveCountries(check(example));
     const { notes } = await draw(options);
-    expect(notes.filter((note) => !/^(Too small to see|Shown without a name|No number was given)/.test(note))).toEqual([]);
+    expect(notes.filter((note) => !/^(Too small to see|Shown without a name|No number was given|The numbers each colour covers)/.test(note))).toEqual([]);
   }, 20_000);
 });
