@@ -18,6 +18,15 @@ signature — themes in the wild depend on those names.
 
 ## [Unreleased]
 
+### Added
+
+- **`matchCountries()`: from the names in a table to country codes.** It knows
+  long, formal, former and everyday names, three-letter codes and ISO numbers,
+  so "Ivory Coast", "Korea, Rep." and "GBR" all find their country. It never
+  guesses: "Congo" comes back with the two countries it could be, and a name it
+  does not know comes back unmatched. The names are in `data/names.json`, read
+  only when it is called.
+
 ## [0.23.0] — 2027-01-02
 
 **A weather chart can be traced, and a map framed by a box.**

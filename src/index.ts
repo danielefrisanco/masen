@@ -67,6 +67,7 @@ import type {
 } from "./types.js";
 
 export { isoTable, resolveId, type IsoEntry } from "./iso.js";
+export { matchCountries, type CountryMatch } from "./names.js";
 
 /** A country that can be named in `region`, with the name it draws under. */
 export interface CountryName {
