@@ -484,6 +484,33 @@ describe("the Weather tab's list", () => {
   });
 });
 
+describe("the pressure lines", () => {
+  it("says what each control does, as a description and not as its name", () => {
+    build({}, { tab: "weather" });
+    const controls = [...host.querySelectorAll<HTMLInputElement>(".explained input")];
+    const said = controls.map((input) => host.querySelector(`#${input.getAttribute("aria-describedby")}`)?.textContent);
+    expect(said).toEqual([
+      "Hectopascals between lines. Four is the synoptic convention",
+      "Deeper toward each low and high. Near normal pressure stays bare",
+      "Along the isobars, anticlockwise round a low in the north. Longer where the lines crowd",
+    ]);
+    // A label holding the explanation would be read out as one long name.
+    expect(controls.map((input) => input.closest("label")?.textContent)).toEqual([
+      "Isobar every, hPa",
+      "Colour the field",
+      "Wind arrows",
+    ]);
+  });
+
+  it("still changes the map from the controls it explains", () => {
+    const changes = build({}, { tab: "weather" });
+    for (const box of host.querySelectorAll<HTMLInputElement>(".explained input[type=checkbox]")) box.click();
+    expect(changes.mock.calls).toEqual([[{ shading: !DEFAULTS.shading }], [{ wind: !DEFAULTS.wind }]]);
+    enter("Isobar every, hPa", "2");
+    expect(changes).toHaveBeenLastCalledWith({ isobarInterval: 2 });
+  });
+});
+
 describe("the mark list", () => {
   const pins = [
     { at: [2.35, 48.86] as [number, number], kind: "airport" },

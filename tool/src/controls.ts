@@ -8,7 +8,7 @@ import { SURROUNDS } from "../../src/index.js";
 import { describe, FRONT_NAMES, highlightChips, letterOf, pinSize, sign, taskPanel } from "./doing.js";
 import type { Doing, Editing, Sign } from "./doing.js";
 import { markCount, readCoordinate } from "./marks.js";
-import { button, checkbox, field, named, numberField, remove, select, slider } from "./parts.js";
+import { button, checkbox, explained, field, named, numberField, remove, select, slider } from "./parts.js";
 import { buildPicker } from "./picker.js";
 
 /**
@@ -501,9 +501,15 @@ function weatherGroups(config: Config, onChange: Change, editing: Editing): read
     ]),
     section("On the map", [weatherList(config, onChange, editing)]),
     section("Pressure lines", [
-      interval,
-      checkbox("Colour the field", config.shading, (on) => onChange({ shading: on })),
-      checkbox("Wind arrows", config.wind, (on) => onChange({ wind: on })),
+      explained(interval, "Hectopascals between lines. Four is the synoptic convention"),
+      explained(
+        checkbox("Colour the field", config.shading, (on) => onChange({ shading: on })),
+        "Deeper toward each low and high. Near normal pressure stays bare",
+      ),
+      explained(
+        checkbox("Wind arrows", config.wind, (on) => onChange({ wind: on })),
+        "Along the isobars, anticlockwise round a low in the north. Longer where the lines crowd",
+      ),
     ]),
   ];
 }
